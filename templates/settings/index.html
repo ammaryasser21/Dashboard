@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>الإعدادات - Dashboard</title>
+    <link rel="manifest" href="../manifest.json" />
+    <link rel="icon" href="../../assets/icon.png" />
+
+    <link rel="stylesheet" href="../../base/reset.css" />
+    <link rel="stylesheet" href="../../base/tokens.css" />
+    <link rel="stylesheet" href="../../base/utilities.css" />
+    <link rel="stylesheet" href="../../base/typography.css" />
+
+    <link rel="stylesheet" href="../../components/header.css" />
+    <link rel="stylesheet" href="../../components/sidebar.css" />
+    <link rel="stylesheet" href="../../components/page-header.css" />
+    <link rel="stylesheet" href="../../components/cards.css" />
+    <link rel="stylesheet" href="../../components/buttons.css" />
+    <link rel="stylesheet" href="../../components/file-upload.css" />
+    <link rel="stylesheet" href="./styles.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+
+<body>
+    <y-navbar></y-navbar>
+
+    <main class="y-sidebar-layout settings-page">
+        <y-sidebar></y-sidebar>
+        <div class="main-content">
+            <div class="page-container">
+                <div class="page-header">
+                    <div class="page-header-content">
+                        <h1 class="page-title">الإعدادات</h1>
+                        <p class="page-subtitle">قم بإدارة وتخصيص إعدادات متجرك الإلكتروني</p>
+                    </div>
+                    <div class="page-header-meta">
+                        <span class="page-date">الاثنين، 12 يناير 2026</span>
+                        <span class="page-update">آخر تحديث: منذ 10 دقائق</span>
+                    </div>
+                </div>
+                <div class="white-card">
+                    <h3 class="section-title">الإعدادات العامة</h3>
+                    
+                    <form id="settingsForm" class="settings-form">
+                        <div class="form-field">
+                            <label>اسم الموقع *</label>
+                            <input type="text" id="siteName" name="siteName" placeholder="Yamamah Store">
+                        </div>
+
+                        <div class="form-field">
+                            <label>الوصف</label>
+                            <input type="text" id="siteDesc" name="siteDesc" placeholder="وصف المتجر">
+                        </div>
+
+                        <div class="form-field">
+                            <label>أيقونة الموقع *</label>
+                            <div class="icon-upload-container">
+                                <div class="upload-box">
+                                    <input type="file" id="iconInput" name="siteIcon" accept="image/*" hidden>
+                                    <label for="iconInput" class="upload-label">
+                                        <div class="upload-content">
+                                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                                            <span id="iconFileName">تغيير الأيقونة</span>
+                                        </div>
+                                        <span class="main-button mini-button">اختر ملف</span>
+                                    </label>
+                                </div>
+                                <div class="current-icon">
+                                    <img id="iconPreview" src="../../assets/icon.png" alt="Site Icon">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <label>عنوان الموقع *</label>
+                            <input type="text" id="siteUrl" name="siteUrl" placeholder="https://example.com">
+                        </div>
+
+                        <div class="form-field">
+                            <label>عنوان البريد الإلكتروني *</label>
+                            <input type="text" id="siteEmail" name="siteEmail" placeholder="admin@example.com">
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" id="saveGeneralSettingsBtn" class="main-button">حفظ التغييرات</button>
+                            <button type="button" id="cancelGeneralSettingsBtn" class="black-outline-button">إلغاء</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="white-card">
+                    <div class="title-and-subtitle">
+                      <h3 class="small-title">تواصل معنا</h3>
+                      <p class="small-subtitle">لإضافة أي شيء تواصل مع الدعم الفني</p>
+                    </div>
+                    <div class="addons-items">
+                      <div class="addon-item border-card">
+                        <div class="title-and-subtitle-parent">
+                          <i class="fa-solid fa-envelope green bg-green"></i>
+                          <div class="title-and-subtitle">
+                            <p class="small-subtitle"><strong>البريد الإلكتروني</strong></p>
+                            <p class="small-subtitle">Support@yamama.store.com</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="addon-item border-card">
+                        <div class="title-and-subtitle-parent">
+                          <i class="fa-solid fa-mobile-screen-button green bg-green"></i>
+                          <div class="title-and-subtitle">
+                            <p class="small-subtitle"><strong>رقم الهاتف</strong></p>
+                            <p class="small-subtitle">+966 50 123 4567</p>
+                            <p class="small-subtitle">السبت - الخميس، 9 صباحاً - 6 مساءً</p>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="addon-item border-card">
+                        <div class="title-and-subtitle-parent">
+                          <i class="fa-solid fa-clock green bg-green"></i>
+                          <div class="title-and-subtitle">
+                            <p class="small-subtitle"><strong>ساعات العمل</strong></p>
+                            <p class="small-subtitle">9:00 ص - 6:00 م</p>
+                            <p class="small-subtitle">من السبت إلى الخميس</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../../js/y-app-init.js"></script>
+    <script src="../../js/file-upload.js"></script>
+    <script src="../../js/validation.js"></script>
+    <script src="../../js/pages/settings.js"></script>
+</body>
+
+</html>

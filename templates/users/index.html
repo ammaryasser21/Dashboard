@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>المستخدمين - Dashboard</title>
+    <link rel="manifest" href="../manifest.json" />
+    <link rel="icon" href="../../assets/icon.png" />
+
+    <link rel="stylesheet" href="../../base/reset.css" />
+    <link rel="stylesheet" href="../../base/tokens.css" />
+    <link rel="stylesheet" href="../../base/utilities.css" />
+    <link rel="stylesheet" href="../../base/typography.css" />
+
+    <link rel="stylesheet" href="../../components/header.css" />
+    <link rel="stylesheet" href="../../components/sidebar.css" />
+    <link rel="stylesheet" href="../../components/page-header.css" />
+    <link rel="stylesheet" href="../../components/buttons.css" />
+    <link rel="stylesheet" href="../../components/tables.css" />
+    <link rel="stylesheet" href="../../components/filter.css" />
+    <link rel="stylesheet" href="../../components/status.css" />
+    <link rel="stylesheet" href="../../components/forms.css" />
+    <link rel="stylesheet" href="../../components/cards.css" />
+    <link rel="stylesheet" href="../../components/status-popup.css" />
+
+    <link rel="stylesheet" href="./styles.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+
+<body>
+    <y-navbar></y-navbar>
+
+    <main class="y-sidebar-layout">
+        <y-sidebar></y-sidebar>
+
+        <div class="main-content tags-dashboard">
+            <div class="page-container">
+
+                <div class="y-page-header">
+                    <div class="y-page-header-content">
+                        <h1 class="y-page-title">المستخدمين</h1>
+                        <p class="y-page-subtitle">تحكم في أدوار المستخدمين الذين تريدهم</p>
+                    </div>
+                    <div class="y-page-header-meta">
+                        <span class="page-date">الاثنين، 12 يناير 2026</span>
+                        <span class="page-update">آخر تحديث: منذ 10 دقائق</span>
+                    </div>
+                </div>
+
+                <div class="y-filter-bar">
+                    <div class="y-filter-group">
+                        <button class="main-button" onclick="toggleModal('userModal')">
+                            إضافة مستخدم
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+
+                    <div class="y-filter-group">
+                        <div class="y-filter-group">
+                            <div class="custom-dropdown">
+                                <div class="dropdown-trigger btn-white">
+                                    <span>نفذ الأمر</span>
+                                    <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+                                </div>
+                                <ul class="dropdown-options">
+                                    <li>حذف</li>
+                                    <li>تعديل</li>
+                                </ul>
+                            </div>
+                            <button class="btn-filter">تطبيق</button>
+                        </div>
+
+                        <div class="y-filter-group">
+                            <div class="y-search-container">
+                                <input type="text" placeholder="بحث" class="y-search-input">
+                                <i class="fa-solid fa-magnifying-glass y-search-icon"></i>
+                            </div>
+                            <button class="btn-filter">بحث</button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="white-card">
+                    <div class="table-container">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th class="checkbox-cell">
+                                        <input type="checkbox" class="custom-checkbox" id="selectAllUsers">
+                                        الاسم
+                                    </th>
+                                    <th>البريد الإلكتروني</th>
+                                    <th>الدور</th>
+                                    <th>الحالة</th>
+                                    <th>إجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><div class="fw-bold checkbox-cell">
+                                        <input type="checkbox" class="custom-checkbox">
+                                        احمد محمد
+                                    </div></td>
+                                    <td>ahmed@example.com</td>
+                                    <td>مدير</td>
+                                    <td><span class="y-status-pill y-status-active">نشط</span></td>
+                                    <td>
+                                        <div class="actions-cell">
+                                            <button class="action-btn-icon"><i class="fa-regular fa-eye"></i></button>
+                                            <button class="action-btn-icon"><i class="fa-solid fa-pen"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><div class="fw-bold checkbox-cell">
+                                        <input type="checkbox" class="custom-checkbox">
+                                        احمد محمد
+                                    </div></td>
+                                    <td>ahmed@example.com</td>
+                                    <td>مدير</td>
+                                    <td><span class="y-status-pill y-status-active">نشط</span></td>
+                                    <td>
+                                        <div class="actions-cell">
+                                            <button class="action-btn-icon"><i class="fa-regular fa-eye"></i></button>
+                                            <button class="action-btn-icon"><i class="fa-solid fa-pen"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><div class="fw-bold checkbox-cell">
+                                        <input type="checkbox" class="custom-checkbox">
+                                        احمد محمد
+                                    </div></td>
+                                    <td>ahmed@example.com</td>
+                                    <td>مدير</td>
+                                    <td><span class="y-status-pill y-status-active">نشط</span></td>
+                                    <td>
+                                        <div class="actions-cell">
+                                            <button class="action-btn-icon"><i class="fa-regular fa-eye"></i></button>
+                                            <button class="action-btn-icon"><i class="fa-solid fa-pen"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><div class="fw-bold checkbox-cell">
+                                        <input type="checkbox" class="custom-checkbox">
+                                        احمد محمد
+                                    </div></td>
+                                    <td>ahmed@example.com</td>
+                                    <td>مدير</td>
+                                    <td><span class="y-status-pill y-status-active">نشط</span></td>
+                                    <td>
+                                        <div class="actions-cell">
+                                            <button class="action-btn-icon"><i class="fa-regular fa-eye"></i></button>
+                                            <button class="action-btn-icon"><i class="fa-solid fa-pen"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><div class="fw-bold checkbox-cell">
+                                        <input type="checkbox" class="custom-checkbox">
+                                        احمد محمد
+                                    </div></td>
+                                    <td>ahmed@example.com</td>
+                                    <td>مشرف</td>
+                                    <td><span class="y-status-pill y-status-inactive">غير نشط</span></td>
+                                    <td>
+                                        <div class="actions-cell">
+                                            <button class="action-btn-icon"><i class="fa-regular fa-eye"></i></button>
+                                            <button class="action-btn-icon"><i class="fa-solid fa-pen"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><div class="fw-bold checkbox-cell">
+                                        <input type="checkbox" class="custom-checkbox">
+                                        احمد محمد
+                                    </div></td>
+                                    <td>ahmed@example.com</td>
+                                    <td>مشرف</td>
+                                    <td><span class="y-status-pill y-status-inactive">غير نشط</span></td>
+                                    <td>
+                                        <div class="actions-cell">
+                                            <button class="action-btn-icon"><i class="fa-regular fa-eye"></i></button>
+                                            <button class="action-btn-icon"><i class="fa-solid fa-pen"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><div class="fw-bold checkbox-cell">
+                                        <input type="checkbox" class="custom-checkbox">
+                                        احمد محمد
+                                    </div></td>
+                                    <td>ahmed@example.com</td>
+                                    <td>مشرف</td>
+                                    <td><span class="y-status-pill y-status-inactive">غير نشط</span></td>
+                                    <td>
+                                        <div class="actions-cell">
+                                            <button class="action-btn-icon"><i class="fa-regular fa-eye"></i></button>
+                                            <button class="action-btn-icon"><i class="fa-solid fa-pen"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><div class="fw-bold checkbox-cell">
+                                        <input type="checkbox" class="custom-checkbox">
+                                        احمد محمد
+                                    </div></td>
+                                    <td>ahmed@example.com</td>
+                                    <td>مشرف</td>
+                                    <td><span class="y-status-pill y-status-inactive">غير نشط</span></td>
+                                    <td>
+                                        <div class="actions-cell">
+                                            <button class="action-btn-icon"><i class="fa-regular fa-eye"></i></button>
+                                            <button class="action-btn-icon"><i class="fa-solid fa-pen"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><div class="fw-bold checkbox-cell">
+                                        <input type="checkbox" class="custom-checkbox">
+                                        احمد محمد
+                                    </div></td>
+                                    <td>ahmed@example.com</td>
+                                    <td>مشرف</td>
+                                    <td><span class="y-status-pill y-status-inactive">غير نشط</span></td>
+                                    <td>
+                                        <div class="actions-cell">
+                                            <button class="action-btn-icon"><i class="fa-regular fa-eye"></i></button>
+                                            <button class="action-btn-icon"><i class="fa-solid fa-pen"></i></button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div id="userModal" class="status-popup-overlay">
+            <div class="status-popup-card category-form-card">
+
+                <div class="popup-header">
+                    <h3>إضافة مستخدم جديد</h3>
+                    <button class="close-icon-btn" onclick="toggleModal('userModal')">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <div class="popup-body">
+                    <form id="userForm">
+                        <div class="form-group">
+                            <label class="input-label">اسم المستخدم <span class="required">*</span></label>
+                            <input type="text" id="userName" name="userName" class="form-input" placeholder="أدخل اسم المستخدم" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="input-label">البريد الإلكتروني <span class="required">*</span></label>
+                            <input type="email" id="userEmail" name="userEmail" class="form-input" placeholder="example@example.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="input-label">كلمة المرور <span class="required">*</span></label>
+                            <div class="input-wrapper">
+                                <input type="password" id="userPass" name="userPass" class="form-input with-icon" required>
+                                <i class="fa-solid fa-eye-slash field-icon toggle-password"></i>
+                            </div>
+                            <div class="generate-btn-wrapper">
+                                <button type="button" class="main-button">
+                                    إنشاء تلقائي
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="input-label">الدور <span class="required">*</span></label>
+                            <div class="custom-dropdown">
+                                <div class="dropdown-trigger btn-white y-u-justify-between">
+                                    <span>اختر الدور</span>
+                                    <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+                                </div>
+                                <ul class="dropdown-options">
+                                    <li data-value="admin">مدير</li>
+                                    <li data-value="moderator">مشرف</li>
+                                    <li data-value="user">مستخدم</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="popup-footer footer-end">
+                            <button type="submit" class="main-button">إضافة</button>
+                            <button type="button" class="black-outline-button" onclick="toggleModal('userModal')">إلغاء</button>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script src="../../js/y-app-init.js"></script>
+    <script src="../../js/dropdown.js"></script>
+    <script src="../../js/products.js"></script>
+    <script src="../../js/overlay.js"></script>
+    <script src="https://unpkg.com/just-validate@latest/dist/just-validate.production.min.js"></script>
+    <script src="../../js/validation.js"></script>
+    <script src="../../js/pages/users.js"></script>
+</body>
+
+</html>

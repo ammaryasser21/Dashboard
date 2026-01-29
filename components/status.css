@@ -1,0 +1,86 @@
+
+
+.y-status-pill,
+.y-status-badge {
+  padding: var(--y-space-4) var(--y-space-12);
+  border-radius: 50px;
+  font-size: var(--font-s);
+  font-weight: var(--y-text-medium);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--y-space-6);
+  width: fit-content;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.y-status-pill i,
+.y-status-badge i {
+  font-size: var(--font-s);
+}
+
+.y-status-delivered,
+.y-status-available,
+.y-status-approved,
+.y-status-active {
+  background-color: var(--y-dash-bg-delivered);
+  color: var(--y-dash-txt-delivered);
+}
+
+.y-status-shipping,
+.y-status-on-way {
+  background-color: var(--y-dash-bg-pending-ship);
+  color: var(--y-dash-txt-pending-ship);
+}
+
+.y-status-pending,
+.y-status-low,
+.y-status-processing {
+  background-color: var(--y-dash-bg-pending);
+  color: var(--y-dash-txt-pending);
+}
+
+.y-status-cancelled,
+.y-status-out,
+.y-status-rejected,
+.y-status-expired {
+  background-color: var(--y-dash-bg-cancelled);
+  color: var(--y-dash-txt-cancelled);
+}
+
+.y-status-archived,
+.y-status-inactive,
+.y-status-warned {
+  background-color: var(--y-dash-bg-pending);
+  color: var(--y-dash-txt-pending);
+  
+}
+
+.y-status-badge-dot {
+  gap: var(--y-space-8);
+}
+
+.y-status-badge-dot::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  background-color: currentColor;
+}
+
+@media (max-width: 768px) {
+  .y-status-pill,
+  .y-status-badge {
+    padding: var(--y-space-4) var(--y-space-10);
+    font-size: var(--font-xs);
+  }
+}
+
+@media (max-width: 480px) {
+  .y-status-pill,
+  .y-status-badge {
+    padding: var(--y-space-2) var(--y-space-8);
+    font-size: 0.65rem;
+  }
+}

@@ -1,0 +1,247 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+/* Global Scrollbar Styling */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--y-color-border) transparent;
+}
+
+/* Chrome, Edge, and Safari */
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background-color: var(--y-color-border);
+  border-radius: 20px;
+
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--y-color-primary);
+  border-radius: 20px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: var(--y-color-muted);
+}
+
+body {
+  margin: 0;
+  line-height: var(--y-line-normal);
+  background: var(--y-color-bg);
+  color: var(--y-color-txt);
+  font-family: var(--y-font-sans);
+  font-size: var(--y-text-md);
+  overflow-x: hidden;
+}
+
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* Remove Number Input Spinners */
+input[type=number]::-webkit-outer-spin-button,
+input[type=number]::-webkit-inner-spin-button {
+  -webkit-appearance: none !important;
+  margin: 0;
+}
+
+input[type=number] {
+  -moz-appearance: textfield !important;
+  appearance: none !important;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure {
+  margin: 0;
+}
+
+table {
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+:where(a,
+  button,
+  input,
+  select,
+  textarea,
+  [tabindex]:not([tabindex="-1"])):focus-visible {
+  outline: 2px solid var(--y-color-primary);
+  outline-offset: 2px;
+}
+
+main,
+section {
+  margin: 0 auto;
+}
+
+section {
+  margin-bottom: var(--y-space-96);
+}
+
+section:first-child {
+  margin-top: var(--y-space-32);
+  padding-top: var(--y-space-96);
+}
+
+@media (max-width: 768px) {
+  section:first-child {
+    margin-top: var(--y-space-50);
+  }
+
+  section {
+    margin-bottom: var(--y-space-32);
+  }
+}
+
+section h2 {
+  padding-bottom: var(--y-space-16);
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: var(--y-space-16);
+}
+
+.divider {
+  width: 100%;
+  height: 1px;
+  background-color: var(--y-color-border);
+  margin: var(--y-space-16) 0;
+}
+
+.page-container {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  min-width: 0;
+}
+
+
+.page-date {
+  font-size: 0.95rem;
+  color: var(--y-color-txt);
+  font-weight: var(--y-text-medium);
+}
+
+.page-update {
+  font-size: var(--font-xs);
+  color: var(--y-color-border);
+}
+
+@media (max-width: 1024px) {
+
+  .page-date {
+    font-size: 0.85rem;
+  }
+
+  .page-update {
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .page-container {
+    padding: var(--y-space-0);
+  }
+
+  .page-date {
+    font-size: 0.8rem;
+  }
+
+  .page-update {
+    font-size: 0.65rem;
+  }
+
+  .page-header-content {
+    gap: var(--y-space-2);
+  }
+
+  .page-header-meta {
+    gap: var(--y-space-2);
+  }
+}
+
+@media (max-width: 480px) {
+
+  .page-date {
+    font-size: 0.75rem;
+  }
+
+  .page-update {
+    font-size: 0.6rem;
+  }
+}
+
+.products-actions .toggle-btn:hover {
+  color: var(--y-color-txt);
+}
+
+input::placeholder {
+  text-align: right;
+}

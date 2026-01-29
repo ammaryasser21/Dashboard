@@ -1,0 +1,87 @@
+
+
+.y-action-bar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--y-space-16);
+  margin-bottom: var(--y-space-24);
+  width: 100%;
+}
+
+.y-primary-action-row {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: var(--y-space-8);
+}
+
+.y-toolbar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--y-space-12);
+  flex-wrap: wrap;
+}
+
+.y-toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: var(--y-space-12);
+  flex-wrap: wrap;
+}
+
+.y-toolbar-right {
+  justify-content: flex-end;
+}
+
+.y-view-toggles {
+  display: flex;
+  gap: var(--y-space-4);
+  background-color: var(--y-color-bg);
+  padding: var(--y-space-4);
+  border-radius: var(--y-radius-m);
+  border: 1px solid var(--y-color-border-white);
+  width: fit-content;
+}
+
+.y-toggle-btn {
+  border: none;
+  background: transparent;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--y-color-muted);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: var(--y-radius-s);
+  font-size: var(--font-m);
+}
+
+.y-toggle-btn.active {
+  color: var(--y-color-primary);
+  background-color: var(--y-color-card-bg);
+  box-shadow: var(--y-color-shadow-sm);
+}
+
+.y-toggle-btn:hover:not(.active) {
+  color: var(--y-color-txt);
+  background-color: var(--y-color-card-bg-hover);
+}
+
+@media (max-width: 768px) {
+  .y-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .y-toolbar-group {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .y-primary-action-row .main-button {
+    width: 100%;
+  }
+}

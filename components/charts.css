@@ -1,0 +1,84 @@
+.chart-card-container {
+    background-color: var(--y-color-card-bg);
+    border-radius: var(--y-radius-s);
+    padding: var(--y-space-24);
+    box-shadow: var(--y-color-shadow);
+    margin-bottom: var(--y-space-32);
+    height: auto;
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.chart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--y-space-24);
+}
+
+.chart-canvas-wrapper {
+    position: relative;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    display: block;
+}
+
+.chart-canvas-wrapper canvas {
+    display: block;
+    width: 100%;
+    min-width: 700px;
+}
+
+@media (max-width: 768px) {
+    .chart-canvas-wrapper canvas {
+        min-width: 600px;
+    }
+}
+
+.h-300 {
+    height: 300px;
+}
+
+.h-350 {
+    height: 350px;
+}
+
+.h-400 {
+    height: 400px;
+}
+
+.h-450 {
+    height: 450px;
+}
+
+.h-500 {
+    height: 500px;
+}
+
+@media (max-width: 768px) {
+
+    
+    .chart-header {
+        flex-wrap: wrap;
+        align-items: flex-start;
+        gap: var(--y-space-16);
+    }
+
+    
+    .h-300,
+    .h-350,
+    .h-400,
+    .h-450,
+    .h-500 {
+        height: 250px;
+        
+    }
+
+    
+    .chart-card-container {
+        padding: var(--y-space-16);
+        
+    }
+}

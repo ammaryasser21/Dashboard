@@ -1,0 +1,179 @@
+.btn {
+  font-size: var(--font-m);
+  font-weight: var(--y-text-bold);
+  padding: var(--y-space-10) var(--y-space-64);
+  border-radius: var(--y-radius-m);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: none;
+  width: fit-content;
+  appearance: none;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--y-space-8);
+}
+
+.btn.fw {
+  width: 100%;
+}
+
+.succend-button {
+  background: var(--y-color-bg);
+  color: var(--y-color-txt);
+  border: 1px solid var(--y-color-primary);
+}
+
+.succend-button:hover {
+  filter: brightness(0.8);
+}
+
+.btn.outline-button {
+  background-color: var(--y-color-white-80);
+  backdrop-filter: blur(10px);
+  color: var(--y-color-text);
+  border: 1px solid var(--y-color-primary);
+}
+
+.btn.outline-button:hover {
+  background-color: var(--y-color-primary);
+  color: var(--y-color-bg);
+}
+
+.btn.rounded {
+  border-radius: var(--y-space-64);
+}
+
+.btn.center {
+  margin: 0 auto;
+}
+
+.btn.outline-button {
+  background-color: var(--y-color-white-80);
+  backdrop-filter: blur(10px);
+  color: var(--y-color-primary);
+  border: 1px solid var(--y-color-primary);
+}
+
+.btn.outline-button:hover {
+  background-color: var(--y-color-primary);
+  color: var(--y-color-text);
+}
+
+.btn.fit-width {
+  width: fit-content;
+  padding: var(--y-space-8) var(--y-space-16);
+}
+
+.btn.round {
+  border-radius: var(--y-radius-f);
+}
+
+.btn.center {
+  margin: auto;
+}
+
+.btn.outline {
+  background: transparent !important;
+  color: var(--y-color-txt);
+  border: 2px solid var(--y-color-primary);
+}
+
+.btn.outline:hover {
+  background-color: var(--y-color-btn) !important;
+  color: var(--y-color-bg) !important;
+}
+
+.main-button {
+  background: var(--y-color-btn);
+  color: var(--y-color-bg);
+  border: 1px solid var(--y-color-btn);
+  padding: var(--y-space-8) var(--y-space-16);
+  border-radius: var(--y-radius-m);
+  transition: var(--y-transition);
+}
+
+.black-outline-button {
+  background-color: transparent;
+  color: var(--y-color-txt);
+  border: 1px solid var(--y-color-txt);
+  padding: var(--y-space-8) var(--y-space-32);
+  border-radius: var(--y-radius-m);
+  transition: var(--y-transition);
+}
+
+.black-outline-button:hover {
+  background-color: var(--y-color-txt);
+  color: var(--y-color-bg);
+}
+
+.main-button:hover {
+  background-color: var(--y-color-primary-dark);
+}
+
+.btn-white {
+  background: var(--y-color-card-bg);
+  border: 1px solid var(--y-color-border-white);
+  color: var(--y-color-txt);
+  padding: var(--y-space-8) var(--y-space-24);
+  border-radius: var(--y-radius-m);
+  font-weight: var(--y-text-medium);
+  display: flex;
+  align-items: center;
+  gap: var(--y-space-8);
+  font-size: var(--font-s);
+  cursor: pointer;
+  transition: var(--y-transition);
+  font-family: var(--y-font-sans);
+}
+
+.btn-white:hover {
+  border-color: var(--y-color-primary);
+  color: var(--y-color-primary);
+}
+
+.btn-filter {
+  background: var(--y-color-card-bg);
+  border: 1px solid var(--y-color-primary);
+  color: var(--y-color-primary);
+  padding: var(--y-space-8) var(--y-space-24);
+  border-radius: var(--y-radius-s);
+  font-weight: var(--y-text-medium);
+  cursor: pointer;
+  transition: var(--y-transition);
+}
+
+.btn-filter:hover {
+  background: var(--y-dash-subtle-success);
+}
+
+@media (max-width: 768px) {
+  .btn {
+    font-size: var(--font-s) !important;
+  }
+
+  .btn-filter {
+    border-radius: var(--y-radius-xs);
+  }
+
+  .form-actions button {
+    font-size: var(--font-s) !important;
+    padding: var(--y-space-8) var(--y-space-16) !important;
+    border-radius: var(--y-radius-s) !important;
+}
+}
+
+@media (max-width: 480px) {
+  .form-actions button {
+    font-size: var(--font-xs) !important;
+    padding: var(--y-space-8) var(--y-space-16) !important;
+    border-radius: var(--y-radius-s) !important;
+}
+.main-button,.btn-white,.btn-filter,.black-outline-button{
+  font-size: var(--font-xs) !important;
+  padding: var(--y-space-8) var(--y-space-16) !important;
+  border-radius: var(--y-radius-s) !important;
+}
+
+}

@@ -1,0 +1,440 @@
+
+
+.y-quill-editor {
+    width: 100%;
+    border: 1px solid var(--y-color-border-white);
+    border-radius: var(--y-radius-s);
+    background: var(--y-color-card-bg);
+    transition: var(--y-transition);
+    position: relative;
+}
+
+.y-quill-editor:hover {
+    border-color: var(--y-color-border);
+}
+
+.y-quill-editor:focus-within {
+    border-color: var(--y-color-primary);
+    box-shadow: 0 0 0 3px var(--y-color-primary-subtle);
+}
+
+.y-quill-editor .ql-snow.ql-toolbar,
+.y-quill-editor .ql-snow .ql-toolbar {
+    border: none !important;
+}
+
+.y-quill-editor .ql-snow.ql-container {
+    border: none !important;
+}
+
+.y-quill-editor .ql-toolbar.ql-snow,
+.y-quill-editor .ql-container.ql-snow {
+    border: none;
+}
+
+.y-quill-editor .ql-toolbar.ql-snow {
+    background: var(--y-color-bg);
+    padding: var(--y-space-8) var(--y-space-12);
+    border-bottom: 1px solid var(--y-color-border-white);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--y-space-4);
+    position: relative;
+    z-index: 10;
+    border-radius: var(--y-radius-s) var(--y-radius-s) 0 0;
+}
+
+.y-quill-editor .ql-toolbar .ql-formats {
+    margin-left: var(--y-space-8);
+    margin-right: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--y-space-2);
+}
+
+.y-quill-editor .ql-toolbar button {
+    width: 20px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--y-radius-xs);
+    transition: var(--y-transition);
+    background: transparent;
+}
+
+.y-quill-editor .ql-toolbar button:hover {
+    background: var(--y-color-border-white);
+}
+
+.y-quill-editor .ql-toolbar button.ql-active {
+    background: var(--y-dash-subtle-success);
+}
+
+.y-quill-editor .ql-toolbar .ql-stroke {
+    stroke: var(--y-color-txt);
+}
+
+.y-quill-editor .ql-toolbar .ql-fill {
+    fill: var(--y-color-txt);
+}
+
+.y-quill-editor .ql-toolbar .ql-picker {
+    color: var(--y-color-txt);
+}
+
+.y-quill-editor .ql-toolbar button:hover .ql-stroke,
+.y-quill-editor .ql-toolbar button.ql-active .ql-stroke {
+    stroke: var(--y-color-primary);
+}
+
+.y-quill-editor .ql-toolbar button:hover .ql-fill,
+.y-quill-editor .ql-toolbar button.ql-active .ql-fill {
+    fill: var(--y-color-primary);
+}
+
+.y-quill-editor .ql-toolbar .ql-picker {
+    height: 32px;
+    position: relative;
+}
+
+.y-quill-editor .ql-toolbar .ql-picker-label {
+    border: 1px solid var(--y-color-border-white);
+    border-radius: var(--y-radius-xs);
+    padding: var(--y-space-4) var(--y-space-10);
+    transition: var(--y-transition);
+    font-family: var(--y-font-sans);
+    background: var(--y-color-card-bg);
+    display: flex;
+    align-items: center;
+    height: 32px;
+}
+
+.y-quill-editor .ql-toolbar .ql-picker-label:hover {
+    border-color: var(--y-color-border);
+}
+
+.y-quill-editor .ql-toolbar .ql-picker.ql-expanded .ql-picker-label {
+    border-color: var(--y-color-primary);
+    box-shadow: 0 0 0 2px var(--y-color-primary-subtle);
+}
+
+.y-quill-editor .ql-toolbar .ql-picker-label .ql-stroke {
+    stroke: var(--y-color-muted);
+}
+
+.y-quill-editor .ql-toolbar .ql-picker.ql-expanded .ql-picker-label .ql-stroke {
+    stroke: var(--y-color-primary);
+}
+
+.y-quill-editor .ql-toolbar .ql-picker-options {
+    background: var(--y-color-card-bg);
+    border: 1px solid var(--y-color-border-white);
+    border-radius: var(--y-radius-s);
+    box-shadow: var(--y-color-shadow);
+    padding: var(--y-space-8);
+    margin-top: var(--y-space-6);
+    min-width: 120px;
+    z-index: 100;
+    position: absolute;
+    top: 100%;
+}
+
+.y-quill-editor .ql-toolbar .ql-picker-item {
+    padding: var(--y-space-10) var(--y-space-14);
+    border-radius: var(--y-radius-xs);
+    color: var(--y-color-txt) !important;
+    font-family: var(--y-font-sans);
+    transition: var(--y-transition);
+}
+
+.y-quill-editor .ql-toolbar .ql-picker-item:hover,
+.y-quill-editor .ql-snow .ql-picker-item:hover {
+    background: var(--y-dash-subtle-success) !important;
+    color: var(--y-color-primary) !important;
+}
+
+.y-quill-editor .ql-toolbar .ql-picker-item.ql-selected,
+.y-quill-editor .ql-snow .ql-picker-item.ql-selected {
+    color: var(--y-color-primary) !important;
+    background: var(--y-dash-subtle-success) !important;
+    font-weight: var(--y-text-medium);
+}
+
+.y-quill-editor .ql-toolbar .ql-header .ql-picker-label::before,
+.y-quill-editor .ql-toolbar .ql-header .ql-picker-item::before {
+    font-family: var(--y-font-sans);
+}
+
+.y-quill-editor .ql-toolbar .ql-header .ql-picker-label[data-value="1"]::before,
+.y-quill-editor .ql-toolbar .ql-header .ql-picker-item[data-value="1"]::before {
+    content: 'عنوان 1';
+}
+
+.y-quill-editor .ql-toolbar .ql-header .ql-picker-label[data-value="2"]::before,
+.y-quill-editor .ql-toolbar .ql-header .ql-picker-item[data-value="2"]::before {
+    content: 'عنوان 2';
+}
+
+.y-quill-editor .ql-toolbar .ql-header .ql-picker-label[data-value="3"]::before,
+.y-quill-editor .ql-toolbar .ql-header .ql-picker-item[data-value="3"]::before {
+    content: 'عنوان 3';
+}
+
+.y-quill-editor .ql-toolbar .ql-header .ql-picker-label:not([data-value])::before, .y-quill-editor .ql-toolbar .ql-header .ql-picker-item:not([data-value])::before {
+    content: 'نص عادي';
+    margin-right: var(--y-space-12);
+}
+
+.y-quill-editor .ql-toolbar .ql-header .ql-picker-label:not([data-value])::before:hover, .y-quill-editor .ql-toolbar .ql-header .ql-picker-item:not([data-value])::before:hover {
+color: var(--y-color-primary) !important;
+}
+.ql-snow.ql-toolbar button:hover, .ql-snow .ql-toolbar button:hover, .ql-snow.ql-toolbar button:focus, .ql-snow .ql-toolbar button:focus, .ql-snow.ql-toolbar button.ql-active, .ql-snow .ql-toolbar button.ql-active, .ql-snow.ql-toolbar .ql-picker-label:hover, .ql-snow .ql-toolbar .ql-picker-label:hover, .ql-snow.ql-toolbar .ql-picker-label.ql-active, .ql-snow .ql-toolbar .ql-picker-label.ql-active, .ql-snow.ql-toolbar .ql-picker-item:hover, .ql-snow .ql-toolbar .ql-picker-item:hover, .ql-snow.ql-toolbar .ql-picker-item.ql-selected, .ql-snow .ql-toolbar .ql-picker-item.ql-selected {
+    color: var(--y-color-primary) !important;
+}
+.ql-snow.ql-toolbar button:hover .ql-stroke, .ql-snow .ql-toolbar button:hover .ql-stroke, .ql-snow.ql-toolbar button:focus .ql-stroke, .ql-snow .ql-toolbar button:focus .ql-stroke, .ql-snow.ql-toolbar button.ql-active .ql-stroke, .ql-snow .ql-toolbar button.ql-active .ql-stroke, .ql-snow.ql-toolbar .ql-picker-label:hover .ql-stroke, .ql-snow .ql-toolbar .ql-picker-label:hover .ql-stroke, .ql-snow.ql-toolbar .ql-picker-label.ql-active .ql-stroke, .ql-snow .ql-toolbar .ql-picker-label.ql-active .ql-stroke, .ql-snow.ql-toolbar .ql-picker-item:hover .ql-stroke, .ql-snow .ql-toolbar .ql-picker-item:hover .ql-stroke, .ql-snow.ql-toolbar .ql-picker-item.ql-selected .ql-stroke, .ql-snow .ql-toolbar .ql-picker-item.ql-selected .ql-stroke, .ql-snow.ql-toolbar button:hover .ql-stroke-miter, .ql-snow .ql-toolbar button:hover .ql-stroke-miter, .ql-snow.ql-toolbar button:focus .ql-stroke-miter, .ql-snow .ql-toolbar button:focus .ql-stroke-miter, .ql-snow.ql-toolbar button.ql-active .ql-stroke-miter, .ql-snow .ql-toolbar button.ql-active .ql-stroke-miter, .ql-snow.ql-toolbar .ql-picker-label:hover .ql-stroke-miter, .ql-snow .ql-toolbar .ql-picker-label:hover .ql-stroke-miter, .ql-snow.ql-toolbar .ql-picker-label.ql-active .ql-stroke-miter, .ql-snow .ql-toolbar .ql-picker-label.ql-active .ql-stroke-miter, .ql-snow.ql-toolbar .ql-picker-item:hover .ql-stroke-miter, .ql-snow .ql-toolbar .ql-picker-item:hover .ql-stroke-miter, .ql-snow.ql-toolbar .ql-picker-item.ql-selected .ql-stroke-miter, .ql-snow .ql-toolbar .ql-picker-item.ql-selected .ql-stroke-miter {
+    stroke: var(--y-color-primary) !important;
+}
+
+.y-quill-editor .ql-toolbar .ql-align .ql-picker-label {
+    padding: var(--y-space-4) var(--y-space-8);
+}
+
+.y-quill-editor .ql-toolbar .ql-align .ql-picker-item {
+    padding: var(--y-space-8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.y-quill-editor .ql-container {
+    font-family: var(--y-font-sans);
+    font-size: 1rem;
+    background: var(--y-color-card-bg);
+}
+
+.y-quill-editor .ql-editor {
+    min-height: 150px;
+    padding: var(--y-space-16);
+    color: var(--y-color-txt);
+    line-height: 1.7;
+    direction: rtl;
+    text-align: right;
+}
+
+.y-quill-editor .ql-editor.ql-blank::before {
+    color: var(--y-color-muted);
+    font-style: normal;
+    right: var(--y-space-16);
+    left: auto;
+}
+
+.y-quill-editor .ql-editor p {
+    margin-bottom: var(--y-space-12);
+}
+
+.y-quill-editor .ql-editor p:last-child {
+    margin-bottom: 0;
+}
+
+.y-quill-editor .ql-editor a {
+    color: var(--y-color-primary);
+    text-decoration: underline;
+}
+
+.y-quill-editor .ql-editor a:hover {
+    color: var(--y-color-primary-dark);
+}
+
+.y-quill-editor .ql-editor blockquote {
+    border-right: 4px solid var(--y-color-primary);
+    border-left: none;
+    padding: var(--y-space-12) var(--y-space-16);
+    padding-left: 0;
+    margin: var(--y-space-12) 0;
+    background: var(--y-dash-subtle-success);
+    border-radius: 0 var(--y-radius-xs) var(--y-radius-xs) 0;
+    color: var(--y-color-txt);
+}
+
+.y-quill-editor .ql-editor pre.ql-syntax {
+    background: var(--y-color-bg);
+    border: 1px solid var(--y-color-border-white);
+    border-radius: var(--y-radius-xs);
+    padding: var(--y-space-16);
+    direction: ltr;
+    text-align: left;
+    font-family: monospace;
+    font-size: 0.9rem;
+    overflow-x: auto;
+}
+
+.y-quill-editor .ql-editor ol,
+.y-quill-editor .ql-editor ul {
+    padding-right: var(--y-space-32) !important;
+    padding-left: 0 !important;
+    margin: var(--y-space-12) 0;
+}
+
+.y-quill-editor .ql-editor li {
+    margin-bottom: var(--y-space-8);
+    line-height: 1.8;
+    padding-right: var(--y-space-12) !important;
+    padding-left: 0 !important;
+}
+
+.y-quill-editor .ql-editor li::before {
+    margin-left: var(--y-space-10) !important;
+    margin-right: 0 !important;
+    text-align: right !important;
+}
+
+.y-quill-editor .ql-editor li[data-list="ordered"] {
+    padding-right: var(--y-space-12) !important;
+}
+
+.y-quill-editor .ql-editor li[data-list="ordered"]::before {
+    color: var(--y-color-primary) !important;
+    font-weight: var(--y-text-medium);
+    width: auto !important;
+    text-align: right !important;
+}
+
+.y-quill-editor .ql-editor li[data-list="bullet"] {
+    padding-right: var(--y-space-12) !important;
+}
+
+.y-quill-editor .ql-editor li[data-list="bullet"]::before {
+    content: "●" !important;
+    color: var(--y-color-primary) !important;
+    font-size: 0.7em;
+    width: auto !important;
+}
+
+.y-quill-editor .ql-editor .ql-indent-1 {
+    padding-right: var(--y-space-40) !important;
+    padding-left: 0 !important;
+}
+
+.y-quill-editor .ql-editor .ql-indent-2 {
+    padding-right: var(--y-space-56) !important;
+    padding-left: 0 !important;
+}
+
+.y-quill-editor .ql-editor .ql-indent-3 {
+    padding-right: var(--y-space-64) !important;
+    padding-left: 0 !important;
+}
+
+.y-quill-editor .ql-editor h1 {
+    font-size: 1.75rem;
+    font-weight: var(--y-text-bold);
+    margin-bottom: var(--y-space-16);
+}
+
+.y-quill-editor .ql-editor h2 {
+    font-size: 1.5rem;
+    font-weight: var(--y-text-bold);
+    margin-bottom: var(--y-space-12);
+}
+
+.y-quill-editor .ql-editor h3 {
+    font-size: 1.25rem;
+    font-weight: var(--y-text-bold);
+    margin-bottom: var(--y-space-10);
+}
+
+.y-quill-editor .ql-tooltip {
+    background: var(--y-color-card-bg);
+    border: 1px solid var(--y-color-border-white);
+    border-radius: var(--y-radius-s);
+    box-shadow: var(--y-color-shadow);
+    padding: var(--y-space-12) var(--y-space-16);
+    color: var(--y-color-txt);
+    z-index: 100;
+    font-family: var(--y-font-sans);
+}
+
+.y-quill-editor .ql-tooltip::before {
+    color: var(--y-color-txt);
+    font-size: 0.9rem;
+}
+
+.y-quill-editor .ql-tooltip input[type="text"] {
+    border: 1px solid var(--y-color-border-white);
+    border-radius: var(--y-radius-xs);
+    padding: var(--y-space-8) var(--y-space-12);
+    background: var(--y-color-bg);
+    color: var(--y-color-txt);
+    font-family: var(--y-font-sans);
+    font-size: 0.9rem;
+    outline: none;
+    width: 200px;
+    transition: var(--y-transition);
+}
+
+.y-quill-editor .ql-tooltip input[type="text"]:focus {
+    border-color: var(--y-color-primary);
+    box-shadow: 0 0 0 2px var(--y-color-primary-subtle);
+}
+
+.y-quill-editor .ql-tooltip a {
+    color: var(--y-color-primary);
+    font-weight: var(--y-text-medium);
+    margin-right: var(--y-space-8);
+}
+
+.y-quill-editor .ql-tooltip a:hover {
+    text-decoration: underline;
+}
+
+.y-quill-editor .ql-tooltip a.ql-action::after {
+    border-left: none;
+    border-right: 1px solid var(--y-color-border-white);
+    padding-left: 0;
+    padding-right: var(--y-space-8);
+    margin-right: var(--y-space-8);
+    margin-left: 0;
+}
+
+.y-quill-editor .ql-snow .ql-tooltip a.ql-preview {
+    color: var(--y-color-primary);
+    max-width: 180px;
+}
+
+.y-quill-editor .ql-snow .ql-tooltip.ql-editing a.ql-preview {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .y-quill-editor .ql-toolbar.ql-snow {
+        padding: var(--y-space-6) var(--y-space-8);
+    }
+
+    .y-quill-editor .ql-toolbar .ql-formats {
+        margin-left: var(--y-space-4);
+    }
+
+    .y-quill-editor .ql-editor {
+        min-height: 120px;
+        padding: var(--y-space-12);
+    }
+
+    .y-quill-editor .ql-tooltip {
+        left: 0 !important;
+        right: 0 !important;
+        margin: var(--y-space-8);
+        width: fit-content !important;
+    }
+
+}
+
+@media (max-width: 500px) {
+    .y-quill-editor .ql-toolbar .ql-formats {
+        margin-left: var(--y-space-2);
+    }
+
+    .y-quill-editor .ql-toolbar button {
+        width: 20px;
+    }
+}
