@@ -1,10 +1,10 @@
-<span class="y-status-pill y-status-active">{{ text }}</span> <!-- green/success -->
-<span class="y-status-pill y-status-processing">{{ text }}</span> <!-- yellow/warning -->
-<span class="y-status-pill y-status-cancelled">{{ text }}</span> <!-- red/danger -->
-<span class="y-status-pill y-status-shipping">{{ text }}</span> <!-- blue/info -->  
-<span class="y-status-pill y-status-disabled">{{ text }}</span> <!-- gray/muted --> 
-<span class="y-status-badge y-status-badge-dot y-status-processing">{{ text }}</span> <!-- with dot -->
-
+<span class="y-status-pill {y-status-badge-dot|---} y-status-{active | processing | cancelled | shipping | disabled}">{{ text }}</span> <!-- green/success -->
+<!-- active : means green/success -->
+<!-- processing : means yellow/warning -->
+<!-- cancelled : means red/danger -->
+<!-- shipping : means blue/info -->
+<!-- disabled : means gray/muted -->
+<!-- y-status-badge-dot : means with dot -->
 
 <!-- the related css file is status.css -->
 <link rel="stylesheet" href="../../components/status.css">
