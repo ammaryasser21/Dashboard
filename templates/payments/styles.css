@@ -1,0 +1,18 @@
+.btn-white {
+    width: 150px;
+    justify-content: space-between;
+}
+
+.y-filter-bar {
+    margin: var(--y-space-16) 0;
+}
+
+.y-actions-group {
+    margin: var(--y-space-24) 0;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.y-search-input {
+    min-width: var(--y-space-300);
+}

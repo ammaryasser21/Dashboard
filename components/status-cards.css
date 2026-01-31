@@ -7,14 +7,17 @@
   margin-top: var(--y-space-24);
   width: 100%;
 }
+
 /* Option 0: Default (auto-fit) */
 .stats-cards.default {
   grid-template-columns: repeat(auto-fit, minmax(228px, 1fr));
 }
+
 /* Option 1: Three cards */
 .stats-cards.three-cards {
   grid-template-columns: repeat(3, 1fr);
 }
+
 /* Option 2: Four cards */
 .stats-cards.four-cards {
   grid-template-columns: repeat(4, 1fr);
@@ -58,10 +61,21 @@
 }
 
 /* Value color by status (optional, use when value reflects status) */
-.stat-value.green { color: var(--y-color-success); }
-.stat-value.blue { color: var(--y-dash-blue); }
-.stat-value.warning { color: var(--y-color-warning); }
-.stat-value.danger { color: var(--y-color-danger); }
+.stat-value.green {
+  color: var(--y-color-success);
+}
+
+.stat-value.blue {
+  color: var(--y-dash-blue);
+}
+
+.stat-value.warning {
+  color: var(--y-color-warning);
+}
+
+.stat-value.danger {
+  color: var(--y-color-danger);
+}
 
 .stat-footer {
   font-size: 0.9rem;
@@ -127,11 +141,23 @@
   color: var(--y-color-danger);
 }
 
+/* Custom Status Icon Colors (Matching the specific design shades) */
+.stat-icon-container.icon-gray {
+  background-color: #f3f4f6;
+  color: #6b7280;
+}
+
+.stat-icon-container.icon-red-light {
+  background-color: #fee2e2;
+  color: #ef4444;
+}
+
 @media (max-width: 992px) {
   .stats-cards {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
 @media (max-width: 768px) {
   .stats-cards {
     display: flex;
@@ -145,6 +171,7 @@
     min-width: 240px;
   }
 }
+
 @media (max-width: 600px) {
   .stats-cards {
     grid-template-columns: 1fr;

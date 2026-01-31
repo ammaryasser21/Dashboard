@@ -12,20 +12,24 @@
     <link rel="stylesheet" href="../../base/tokens.css" />
     <link rel="stylesheet" href="../../base/utilities.css" />
     <link rel="stylesheet" href="../../base/typography.css" />
+
     <link rel="stylesheet" href="../../components/header.css" />
     <link rel="stylesheet" href="../../components/sidebar.css" />
     <link rel="stylesheet" href="../../components/buttons.css" />
     <link rel="stylesheet" href="../../components/filter.css" />
-    <link rel="stylesheet" href="../../components/tables.css" />
     <link rel="stylesheet" href="../../components/cards.css" />
+    <link rel="stylesheet" href="../../components/status-cards.css" />
+    <link rel="stylesheet" href="../../components/status.css" />
     <link rel="stylesheet" href="../../components/page-header.css" />
+    <link rel="stylesheet" href="../../components/tables.css" />
+
+
     <link rel="stylesheet" href="./styles.css" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-
 </head>
 
 <body>
@@ -37,17 +41,365 @@
         <div class="main-content">
             <div class="page-container">
 
-                <div class="page-header">
-                    <div class="page-header-content">
-                        <h1 class="page-title">المدفوعات</h1>
-                        <p class="page-subtitle">أكمل البيانات المطلوبة لإعداد حساب الدفع</p>
+                <div class="y-page-header">
+                    <div class="y-page-header-content">
+                        <h1 class="y-page-title">المدفوعات</h1>
+                        <p class="y-page-subtitle">إدارة ومراقبة جميع المدفوعات</p>
                     </div>
-                    <div class="page-header-meta">
-                        <span class="page-date">الاثنين، 12 يناير 2026</span>
-                        <span class="page-update">آخر تحديث منذ 10 دقائق</span>
+                    <div class="y-page-header-meta">
+                        <span class="y-page-date">الاثنين، 12 يناير 2026</span>
+                        <span class="y-page-update">آخر تحديث: منذ 15 دقائق</span>
                     </div>
                 </div>
 
+                <div class="stats-cards four-cards">
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3 class="stat-label">اجمالي المدفوعات</h3>
+                            <div class="stat-value green">120,787,908 ريال</div>
+                            <div class="stat-footer">
+                                <span class="stat-trend positive">
+                                    <i class="fa-solid fa-arrow-up"></i>
+                                    12% هذا الشهر
+                                </span>
+                            </div>
+                        </div>
+                        <div class="stat-icon-container green">
+                            <i class="fa-regular fa-user"></i>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3 class="stat-label">العمليات المدفوعة</h3>
+                            <div class="stat-value green">120,787,908 ريال</div>
+                            <div class="stat-footer">
+                                <span class="stat-trend positive">
+                                    <i class="fa-solid fa-arrow-up"></i>
+                                    5% هذا الشهر
+                                </span>
+                            </div>
+                        </div>
+                        <div class="stat-icon-container green">
+                            <i class="fa-regular fa-circle-check"></i>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3 class="stat-label">العمليات غير المدفوعة</h3>
+                            <div class="stat-value warning">120,78 ريال</div>
+                            <div class="stat-footer">
+                                <span class="stat-trend neutral">مستقر حاليا</span>
+                            </div>
+                        </div>
+                        <div class="stat-icon-container icon-gray">
+                            <i class="fa-solid fa-hourglass-half"></i>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3 class="stat-label">العمليات المتأخرة</h3>
+                            <div class="stat-value danger">120,787 ريال</div>
+                            <div class="stat-footer">
+                                <span class="stat-trend negative">
+                                    <i class="fa-solid fa-arrow-down"></i>
+                                    -2% تزايد بمعدل
+                                </span>
+                            </div>
+                        </div>
+                        <div class="stat-icon-container icon-red-light">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="page-actions-toolbar">
+                    <button class="btn-primary main-button">
+                        إضافة طلب دفع
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                </div>
+
+                <div class="y-filter-bar">
+                    <div class="y-filter-group">
+                        <div class="custom-dropdown">
+                            <div class="dropdown-trigger btn-white">
+                                <span>الحالة</span>
+                                <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+                            </div>
+                            <ul class="dropdown-options">
+                                <li><a href="#">الكل</a></li>
+                                <li><a href="#">تم السداد</a></li>
+                                <li><a href="#">قيد الانتظار</a></li>
+                                <li><a href="#">متأخر</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="custom-dropdown">
+                            <div class="dropdown-trigger btn-white">
+                                <span>التاريخ</span>
+                                <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+                            </div>
+                            <ul class="dropdown-options">
+                                <li><a href="#">الكل</a></li>
+                                <li><a href="#">اليوم</a></li>
+                                <li><a href="#">أمس</a></li>
+                                <li><a href="#">هذا الأسبوع</a></li>
+                                <li><a href="#">هذا الشهر</a></li>
+                            </ul>
+                        </div>
+
+                        <button class="btn-filter">تطبيق</button>
+                    </div>
+
+                    <div class="y-filter-group">
+                        <div class="y-search-container">
+                            <input type="text" placeholder="البحث برقم العملية أو اسم المتجر ..."
+                                class="y-search-input">
+                            <i class="fa-solid fa-magnifying-glass y-search-icon"></i>
+                        </div>
+                        <button class="btn-filter">بحث</button>
+                    </div>
+                </div>
+
+                <div class="y-actions-group">
+                    <button class="black-outline-button">
+                        <i class="fa-solid fa-download"></i>
+                        تصدير بصيغة CSV
+                    </button>
+                </div>
+
+                <div class="card table-container white-card">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>
+                                    <div class="checkbox-cell">
+                                        <input type="checkbox" class="custom-checkbox" id="selectAllTags">
+                                        رقم الاشتراك
+                                    </div>
+                                </th>
+                                <th>المستخدم</th>
+                                <th>المتجر</th>
+                                <th>الحالة</th>
+                                <th>المبلغ</th>
+                                <th>تاريخ الاستحقاق</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="checkbox-cell">
+                                        <input type="checkbox" class="custom-checkbox">
+                                        #54685
+                                    </div>
+                                </td>
+                                <td>أحمد محمد</td>
+                                <td>خطى للأحذية</td>
+                                <td><span class="y-status-pill y-status-active">تم السداد</span></td>
+                                <td>500 ريال</td>
+                                <td>2/4/2024</td>
+                                <td>
+                                    <div class="actions-cell action-icons-colored">
+                                        <button class="action-btn-icon action-view"><i
+                                                class="fa-regular fa-eye"></i></button>
+                                        <button class="action-btn-icon action-edit"><i
+                                                class="fa-solid fa-pen"></i></button>
+                                        <button class="action-btn-icon action-delete"><i
+                                                class="fa-solid fa-trash"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="checkbox-cell">
+                                        <input type="checkbox" class="custom-checkbox">
+                                        #54685
+                                    </div>
+                                </td>
+                                <td>أحمد محمد</td>
+                                <td>خطى للأحذية</td>
+                                <td><span class="y-status-pill y-status-active">تم السداد</span></td>
+                                <td>500 ريال</td>
+                                <td>2/4/2024</td>
+                                <td>
+                                    <div class="actions-cell action-icons-colored">
+                                        <button class="action-btn-icon action-view"><i
+                                                class="fa-regular fa-eye"></i></button>
+                                        <button class="action-btn-icon action-edit"><i
+                                                class="fa-solid fa-pen"></i></button>
+                                        <button class="action-btn-icon action-delete"><i
+                                                class="fa-solid fa-trash"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="checkbox-cell">
+                                        <input type="checkbox" class="custom-checkbox">
+                                        #54685
+                                    </div>
+                                </td>
+                                <td>أحمد محمد</td>
+                                <td>خطى للأحذية</td>
+                                <td><span class="y-status-pill y-status-disabled">قيد الانتظار</span></td>
+                                <td>500 ريال</td>
+                                <td>2/4/2024</td>
+                                <td>
+                                    <div class="actions-cell action-icons-colored">
+                                        <button class="action-btn-icon action-view"><i
+                                                class="fa-regular fa-eye"></i></button>
+                                        <button class="action-btn-icon action-edit"><i
+                                                class="fa-solid fa-pen"></i></button>
+                                        <button class="action-btn-icon action-delete"><i
+                                                class="fa-solid fa-trash"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="checkbox-cell">
+                                        <input type="checkbox" class="custom-checkbox">
+                                        #54685
+                                    </div>
+                                </td>
+                                <td>أحمد محمد</td>
+                                <td>خطى للأحذية</td>
+                                <td><span class="y-status-pill y-status-active">تم السداد</span></td>
+                                <td>500 ريال</td>
+                                <td>2/4/2024</td>
+                                <td>
+                                    <div class="actions-cell action-icons-colored">
+                                        <button class="action-btn-icon action-view"><i
+                                                class="fa-regular fa-eye"></i></button>
+                                        <button class="action-btn-icon action-edit"><i
+                                                class="fa-solid fa-pen"></i></button>
+                                        <button class="action-btn-icon action-delete"><i
+                                                class="fa-solid fa-trash"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="checkbox-cell">
+                                        <input type="checkbox" class="custom-checkbox">
+                                        #54685
+                                    </div>
+                                </td>
+                                <td>أحمد محمد</td>
+                                <td>خطى للأحذية</td>
+                                <td><span class="y-status-pill y-status-cancelled">متأخر</span></td>
+                                <td>500 ريال</td>
+                                <td>2/4/2024</td>
+                                <td>
+                                    <div class="actions-cell action-icons-colored">
+                                        <button class="action-btn-icon action-view"><i
+                                                class="fa-regular fa-eye"></i></button>
+                                        <button class="action-btn-icon action-edit"><i
+                                                class="fa-solid fa-pen"></i></button>
+                                        <button class="action-btn-icon action-delete"><i
+                                                class="fa-solid fa-trash"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="checkbox-cell">
+                                        <input type="checkbox" class="custom-checkbox">
+                                        #54685
+                                    </div>
+                                </td>
+                                <td>أحمد محمد</td>
+                                <td>خطى للأحذية</td>
+                                <td><span class="y-status-pill y-status-disabled">قيد الانتظار</span></td>
+                                <td>500 ريال</td>
+                                <td>2/4/2024</td>
+                                <td>
+                                    <div class="actions-cell action-icons-colored">
+                                        <button class="action-btn-icon action-view"><i
+                                                class="fa-regular fa-eye"></i></button>
+                                        <button class="action-btn-icon action-edit"><i
+                                                class="fa-solid fa-pen"></i></button>
+                                        <button class="action-btn-icon action-delete"><i
+                                                class="fa-solid fa-trash"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="checkbox-cell">
+                                        <input type="checkbox" class="custom-checkbox">
+                                        #54685
+                                    </div>
+                                </td>
+                                <td>أحمد محمد</td>
+                                <td>خطى للأحذية</td>
+                                <td><span class="y-status-pill y-status-cancelled">متأخر</span></td>
+                                <td>500 ريال</td>
+                                <td>2/4/2024</td>
+                                <td>
+                                    <div class="actions-cell action-icons-colored">
+                                        <button class="action-btn-icon action-view"><i
+                                                class="fa-regular fa-eye"></i></button>
+                                        <button class="action-btn-icon action-edit"><i
+                                                class="fa-solid fa-pen"></i></button>
+                                        <button class="action-btn-icon action-delete"><i
+                                                class="fa-solid fa-trash"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="checkbox-cell">
+                                        <input type="checkbox" class="custom-checkbox">
+                                        #54685
+                                    </div>
+                                </td>
+                                <td>أحمد محمد</td>
+                                <td>خطى للأحذية</td>
+                                <td><span class="y-status-pill y-status-disabled">قيد الانتظار</span></td>
+                                <td>500 ريال</td>
+                                <td>2/4/2024</td>
+                                <td>
+                                    <div class="actions-cell action-icons-colored">
+                                        <button class="action-btn-icon action-view"><i
+                                                class="fa-regular fa-eye"></i></button>
+                                        <button class="action-btn-icon action-edit"><i
+                                                class="fa-solid fa-pen"></i></button>
+                                        <button class="action-btn-icon action-delete"><i
+                                                class="fa-solid fa-trash"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="checkbox-cell">
+                                        <input type="checkbox" class="custom-checkbox">
+                                        #54685
+                                    </div>
+                                </td>
+                                <td>أحمد محمد</td>
+                                <td>خطى للأحذية</td>
+                                <td><span class="y-status-pill y-status-active">تم السداد</span></td>
+                                <td>500 ريال</td>
+                                <td>2/4/2024</td>
+                                <td>
+                                    <div class="actions-cell action-icons-colored">
+                                        <button class="action-btn-icon action-view"><i
+                                                class="fa-regular fa-eye"></i></button>
+                                        <button class="action-btn-icon action-edit"><i
+                                                class="fa-solid fa-pen"></i></button>
+                                        <button class="action-btn-icon action-delete"><i
+                                                class="fa-solid fa-trash"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
 
             </div>
         </div>
@@ -59,6 +411,7 @@
     <script src="../../js/validation.js"></script>
     <script src="../../js/file-upload.js"></script>
     <script src="../../js/pages/payments.js"></script>
+    <script src="../../js/checkbox.js"></script>
 </body>
 
 </html>
