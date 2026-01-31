@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>باقات المتجر - Store Packages</title>
+    <link rel="manifest" href="../manifest.json" />
+    <link rel="icon" href="../../assets/icon.png" />
+
+    <link rel="stylesheet" href="../../base/reset.css" />
+    <link rel="stylesheet" href="../../base/tokens.css" />
+    <link rel="stylesheet" href="../../base/utilities.css" />
+    <link rel="stylesheet" href="../../base/typography.css" />
+
+    <link rel="stylesheet" href="../../components/header.css" />
+    <link rel="stylesheet" href="../../components/sidebar.css" />
+    <link rel="stylesheet" href="../../components/page-header.css" />
+    <link rel="stylesheet" href="../../components/buttons.css" />
+    <link rel="stylesheet" href="../../components/tables.css" />
+    <link rel="stylesheet" href="../../components/status.css" />
+    <link rel="stylesheet" href="../../components/cards.css" />
+    <link rel="stylesheet" href="../../components/status-cards.css" />
+
+    <link rel="stylesheet" href="./styles.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+
+<body>
+    <y-navbar></y-navbar>
+
+    <main class="y-sidebar-layout">
+        <y-sidebar></y-sidebar>
+
+        <div class="main-content">
+            <div class="page-container">
+
+                <div class="y-page-header">
+                    <div class="y-page-header-content">
+                        <h1 class="y-page-title">باقة متجر الإلكترونيات</h1>
+                        <p class="y-page-subtitle">رقم المتجر: 54685</p>
+                    </div>
+                    <div class="y-page-header-meta">
+                        <a href="../stores/index.html" class="back-link">
+                            العودة للخلف
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="alert-banner">
+                    <div class="alert-icon">
+                        <i class="fa-solid fa-circle-exclamation"></i>
+                    </div>
+                    <p class="alert-text">
+                        هذه الباقات خاصة بالمتجر ومستقلة تماما عن اشتراكات المنصة
+                    </p>
+                </div>
+
+                <div class="stats-cards three-cards">
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <p class="stat-label">اجمالي الباقات</p>
+                            <div class="stat-value">3</div>
+                        </div>
+                        <div class="stat-icon-container green">
+                            <i class="fa-solid fa-box-open"></i>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <p class="stat-label">باقات نشطة</p>
+                            <div class="stat-value">2</div>
+                        </div>
+                        <div class="stat-icon-container green">
+                            <i class="fa-solid fa-check-circle"></i>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <p class="stat-label">باقات غير نشطة</p>
+                            <div class="stat-value">1</div>
+                        </div>
+                        <div class="stat-icon-container green">
+                            <i class="fa-solid fa-circle-xmark"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="page-actions-toolbar">
+                    <button class="btn main-button">
+                        إضافة باقة جديدة
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                </div>
+
+                <div class="white-card y-u-mt-16">
+                    <div class="table-container">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th class="checkbox-cell">
+                                        <input type="checkbox" class="custom-checkbox" id="selectAll">
+                                        اسم الباقة
+                                    </th>
+                                    <th>المميزات</th>
+                                    <th>الحدود</th>
+                                    <th>الحالة</th>
+                                    <th>الإجراء</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="checkbox-cell">
+                                        <input type="checkbox" class="custom-checkbox">
+                                        <span>الباقة الأساسية</span>
+                                    </td>
+                                    <td>
+                                        <div class="features-list">
+                                            <span class="feature-tag">عرض منتجات</span>
+                                            <span class="feature-tag">سلة شراء</span>
+                                            <span class="feature-tag">دفع إلكتروني</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="limits-info">
+                                            <span>50 منتج</span>
+                                            <span class="separator">•</span>
+                                            <span>100 طلب/شهر</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="y-status-badge y-status-active">
+                                            <i class="fa-solid fa-circle"></i>
+                                            نشط
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="actions-cell">
+                                            <button class="btn-white">
+                                                <i class="fa-solid fa-pen"></i>
+                                                تعديل
+                                            </button>
+                                            <button class="btn-white">
+                                                <i class="fa-solid fa-pen"></i>
+                                                تعطيل
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td class="checkbox-cell">
+                                        <input type="checkbox" class="custom-checkbox">
+                                        <span>الباقة المتقدمة</span>
+                                    </td>
+                                    <td>
+                                        <div class="features-list">
+                                            <span class="feature-tag">كل مميزات الأساسية</span>
+                                            <span class="feature-tag">تقارير المبيعات</span>
+                                            <span class="feature-tag">دعم فني</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="limits-info">
+                                            <span>200 منتج</span>
+                                            <span class="separator">•</span>
+                                            <span>500 طلب/شهر</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="y-status-badge y-status-active">
+                                            <i class="fa-solid fa-circle"></i>
+                                            نشط
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="actions-cell">
+                                            <button class="btn-white">
+                                                <i class="fa-solid fa-pen"></i>
+                                                تعديل
+                                            </button>
+                                            <button class="btn-white">
+                                                <i class="fa-solid fa-pen"></i>
+                                                تعطيل
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td class="checkbox-cell">
+                                        <input type="checkbox" class="custom-checkbox">
+                                        <span>الباقة التجريبية</span>
+                                    </td>
+                                    <td>
+                                        <div class="features-list">
+                                            <span class="feature-tag">عرض منتجات</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <div class="limits-info">
+                                            <span>10 منتجات</span>
+                                            <span class="separator">•</span>
+                                            <span>20 طلب/شهر</span>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="y-status-badge y-status-active">
+                                            <i class="fa-solid fa-circle"></i>
+                                            نشط
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <div class="actions-cell">
+                                            <button class="btn-white">
+                                                <i class="fa-solid fa-pen"></i>
+                                                تعديل
+                                            </button>
+                                            <button class="btn-white">
+                                                <i class="fa-solid fa-pen"></i>
+                                                تعطيل
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script src="../../js/y-app-init.js"></script>
+    <script src="../../js/checkbox.js"></script>
+</body>
+
+</html>
