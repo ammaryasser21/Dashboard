@@ -2,274 +2,416 @@
 <html lang="ar" dir="rtl">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>المدفوعات - Dashboard</title>
-  <link rel="manifest" href="../manifest.json" />
-  <link rel="icon" href="../../assets/icon.png" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>المدفوعات - Dashboard</title>
+    <link rel="manifest" href="../manifest.json" />
+    <link rel="icon" href="../../assets/icon.png" />
 
-  <link rel="stylesheet" href="../../base/reset.css" />
-  <link rel="stylesheet" href="../../base/tokens.css" />
-  <link rel="stylesheet" href="../../base/utilities.css" />
-  <link rel="stylesheet" href="../../base/typography.css" />
-  <link rel="stylesheet" href="../../components/header.css" />
-  <link rel="stylesheet" href="../../components/sidebar.css" />
-  <link rel="stylesheet" href="../../components/buttons.css" />
-  <link rel="stylesheet" href="../../components/filter.css" />
-  <link rel="stylesheet" href="../../components/tables.css" />
-  <link rel="stylesheet" href="../../components/cards.css" />
-  <link rel="stylesheet" href="../../components/page-header.css" />
-  <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="../../base/reset.css" />
+    <link rel="stylesheet" href="../../base/tokens.css" />
+    <link rel="stylesheet" href="../../base/utilities.css" />
+    <link rel="stylesheet" href="../../base/typography.css" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="../../components/header.css" />
+    <link rel="stylesheet" href="../../components/sidebar.css" />
+    <link rel="stylesheet" href="../../components/buttons.css" />
+    <link rel="stylesheet" href="../../components/filter.css" />
+    <link rel="stylesheet" href="../../components/cards.css" />
+    <link rel="stylesheet" href="../../components/status-cards.css" />
+    <link rel="stylesheet" href="../../components/status.css" />
+    <link rel="stylesheet" href="../../components/page-header.css" />
+    <link rel="stylesheet" href="../../components/tables.css" />
 
+
+    <link rel="stylesheet" href="./styles.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 </head>
 
 <body>
-  <y-navbar></y-navbar>
+    <y-navbar></y-navbar>
 
-  <main class="y-sidebar-layout Dashboard-page">
-    <y-sidebar></y-sidebar>
+    <main class="y-sidebar-layout Dashboard-page">
+        <y-sidebar></y-sidebar>
 
-    <div class="main-content">
-      <div class="page-container">
-                
-        <div class="page-header">
-            <div class="page-header-content">
-                <h1 class="page-title">المدفوعات</h1>
-                <p class="page-subtitle">أكمل البيانات المطلوبة لإعداد حساب الدفع</p>
-            </div>
-            <div class="page-header-meta">
-                <span class="page-date">الاثنين، 12 يناير 2026</span>
-                <span class="page-update">آخر تحديث منذ 10 دقائق</span>
+        <div class="main-content">
+            <div class="page-container">
+
+                <div class="y-page-header">
+                    <div class="y-page-header-content">
+                        <h1 class="y-page-title">المدفوعات</h1>
+                        <p class="y-page-subtitle">إدارة ومراقبة جميع المدفوعات</p>
+                    </div>
+                    <div class="y-page-header-meta">
+                        <span class="y-page-date">الاثنين، 12 يناير 2026</span>
+                        <span class="y-page-update">آخر تحديث: منذ 15 دقائق</span>
+                    </div>
+                </div>
+
+                <div class="stats-cards four-cards">
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3 class="stat-label">اجمالي المدفوعات</h3>
+                            <div class="stat-value green">120,787,908 ريال</div>
+                            <div class="stat-footer">
+                                <span class="stat-trend positive">
+                                    <i class="fa-solid fa-arrow-up"></i>
+                                    12% هذا الشهر
+                                </span>
+                            </div>
+                        </div>
+                        <div class="stat-icon-container green">
+                            <i class="fa-regular fa-user"></i>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3 class="stat-label">العمليات المدفوعة</h3>
+                            <div class="stat-value green">120,787,908 ريال</div>
+                            <div class="stat-footer">
+                                <span class="stat-trend positive">
+                                    <i class="fa-solid fa-arrow-up"></i>
+                                    5% هذا الشهر
+                                </span>
+                            </div>
+                        </div>
+                        <div class="stat-icon-container green">
+                            <i class="fa-regular fa-circle-check"></i>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3 class="stat-label">العمليات غير المدفوعة</h3>
+                            <div class="stat-value warning">120,78 ريال</div>
+                            <div class="stat-footer">
+                                <span class="stat-trend neutral">مستقر حاليا</span>
+                            </div>
+                        </div>
+                        <div class="stat-icon-container icon-gray">
+                            <i class="fa-solid fa-hourglass-half"></i>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <h3 class="stat-label">العمليات المتأخرة</h3>
+                            <div class="stat-value danger">120,787 ريال</div>
+                            <div class="stat-footer">
+                                <span class="stat-trend negative">
+                                    <i class="fa-solid fa-arrow-down"></i>
+                                    -2% تزايد بمعدل
+                                </span>
+                            </div>
+                        </div>
+                        <div class="stat-icon-container icon-red-light">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="page-actions-toolbar">
+                    <button class="btn-primary main-button">
+                        إضافة طلب دفع
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                </div>
+
+                <div class="y-filter-bar">
+                    <div class="y-filter-group">
+                        <div class="custom-dropdown">
+                            <div class="dropdown-trigger btn-white">
+                                <span>الحالة</span>
+                                <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+                            </div>
+                            <ul class="dropdown-options">
+                                <li><a href="#">الكل</a></li>
+                                <li><a href="#">تم السداد</a></li>
+                                <li><a href="#">قيد الانتظار</a></li>
+                                <li><a href="#">متأخر</a></li>
+                            </ul>
+                        </div>
+
+                        <div class="custom-dropdown">
+                            <div class="dropdown-trigger btn-white">
+                                <span>التاريخ</span>
+                                <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+                            </div>
+                            <ul class="dropdown-options">
+                                <li><a href="#">الكل</a></li>
+                                <li><a href="#">اليوم</a></li>
+                                <li><a href="#">أمس</a></li>
+                                <li><a href="#">هذا الأسبوع</a></li>
+                                <li><a href="#">هذا الشهر</a></li>
+                            </ul>
+                        </div>
+
+                        <button class="btn-filter">تطبيق</button>
+                    </div>
+
+                    <div class="y-filter-group">
+                        <div class="y-search-container">
+                            <input type="text" placeholder="البحث برقم العملية أو اسم المتجر ..."
+                                class="y-search-input">
+                            <i class="fa-solid fa-magnifying-glass y-search-icon"></i>
+                        </div>
+                        <button class="btn-filter">بحث</button>
+                    </div>
+                </div>
+
+                <div class="y-actions-group">
+                    <button class="black-outline-button">
+                        <i class="fa-solid fa-download"></i>
+                        تصدير بصيغة CSV
+                    </button>
+                </div>
+
+                <div class="card table-container white-card">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>
+                                    <div class="checkbox-cell">
+                                        <input type="checkbox" class="custom-checkbox" id="selectAllTags">
+                                        رقم الاشتراك
+                                    </div>
+                                </th>
+                                <th>المستخدم</th>
+                                <th>المتجر</th>
+                                <th>الحالة</th>
+                                <th>المبلغ</th>
+                                <th>تاريخ الاستحقاق</th>
+                                <th>الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="checkbox-cell">
+                                        <input type="checkbox" class="custom-checkbox">
+                                        #54685
+                                    </div>
+                                </td>
+                                <td>أحمد محمد</td>
+                                <td>خطى للأحذية</td>
+                                <td><span class="y-status-pill y-status-active">تم السداد</span></td>
+                                <td>500 ريال</td>
+                                <td>2/4/2024</td>
+                                <td>
+                                    <div class="actions-cell action-icons-colored">
+                                        <button class="action-btn-icon action-view"><i
+                                                class="fa-regular fa-eye"></i></button>
+                                        <button class="action-btn-icon action-edit"><i
+                                                class="fa-solid fa-pen"></i></button>
+                                        <button class="action-btn-icon action-delete"><i
+                                                class="fa-solid fa-trash"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="checkbox-cell">
+                                        <input type="checkbox" class="custom-checkbox">
+                                        #54685
+                                    </div>
+                                </td>
+                                <td>أحمد محمد</td>
+                                <td>خطى للأحذية</td>
+                                <td><span class="y-status-pill y-status-active">تم السداد</span></td>
+                                <td>500 ريال</td>
+                                <td>2/4/2024</td>
+                                <td>
+                                    <div class="actions-cell action-icons-colored">
+                                        <button class="action-btn-icon action-view"><i
+                                                class="fa-regular fa-eye"></i></button>
+                                        <button class="action-btn-icon action-edit"><i
+                                                class="fa-solid fa-pen"></i></button>
+                                        <button class="action-btn-icon action-delete"><i
+                                                class="fa-solid fa-trash"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="checkbox-cell">
+                                        <input type="checkbox" class="custom-checkbox">
+                                        #54685
+                                    </div>
+                                </td>
+                                <td>أحمد محمد</td>
+                                <td>خطى للأحذية</td>
+                                <td><span class="y-status-pill y-status-disabled">قيد الانتظار</span></td>
+                                <td>500 ريال</td>
+                                <td>2/4/2024</td>
+                                <td>
+                                    <div class="actions-cell action-icons-colored">
+                                        <button class="action-btn-icon action-view"><i
+                                                class="fa-regular fa-eye"></i></button>
+                                        <button class="action-btn-icon action-edit"><i
+                                                class="fa-solid fa-pen"></i></button>
+                                        <button class="action-btn-icon action-delete"><i
+                                                class="fa-solid fa-trash"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="checkbox-cell">
+                                        <input type="checkbox" class="custom-checkbox">
+                                        #54685
+                                    </div>
+                                </td>
+                                <td>أحمد محمد</td>
+                                <td>خطى للأحذية</td>
+                                <td><span class="y-status-pill y-status-active">تم السداد</span></td>
+                                <td>500 ريال</td>
+                                <td>2/4/2024</td>
+                                <td>
+                                    <div class="actions-cell action-icons-colored">
+                                        <button class="action-btn-icon action-view"><i
+                                                class="fa-regular fa-eye"></i></button>
+                                        <button class="action-btn-icon action-edit"><i
+                                                class="fa-solid fa-pen"></i></button>
+                                        <button class="action-btn-icon action-delete"><i
+                                                class="fa-solid fa-trash"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="checkbox-cell">
+                                        <input type="checkbox" class="custom-checkbox">
+                                        #54685
+                                    </div>
+                                </td>
+                                <td>أحمد محمد</td>
+                                <td>خطى للأحذية</td>
+                                <td><span class="y-status-pill y-status-cancelled">متأخر</span></td>
+                                <td>500 ريال</td>
+                                <td>2/4/2024</td>
+                                <td>
+                                    <div class="actions-cell action-icons-colored">
+                                        <button class="action-btn-icon action-view"><i
+                                                class="fa-regular fa-eye"></i></button>
+                                        <button class="action-btn-icon action-edit"><i
+                                                class="fa-solid fa-pen"></i></button>
+                                        <button class="action-btn-icon action-delete"><i
+                                                class="fa-solid fa-trash"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="checkbox-cell">
+                                        <input type="checkbox" class="custom-checkbox">
+                                        #54685
+                                    </div>
+                                </td>
+                                <td>أحمد محمد</td>
+                                <td>خطى للأحذية</td>
+                                <td><span class="y-status-pill y-status-disabled">قيد الانتظار</span></td>
+                                <td>500 ريال</td>
+                                <td>2/4/2024</td>
+                                <td>
+                                    <div class="actions-cell action-icons-colored">
+                                        <button class="action-btn-icon action-view"><i
+                                                class="fa-regular fa-eye"></i></button>
+                                        <button class="action-btn-icon action-edit"><i
+                                                class="fa-solid fa-pen"></i></button>
+                                        <button class="action-btn-icon action-delete"><i
+                                                class="fa-solid fa-trash"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="checkbox-cell">
+                                        <input type="checkbox" class="custom-checkbox">
+                                        #54685
+                                    </div>
+                                </td>
+                                <td>أحمد محمد</td>
+                                <td>خطى للأحذية</td>
+                                <td><span class="y-status-pill y-status-cancelled">متأخر</span></td>
+                                <td>500 ريال</td>
+                                <td>2/4/2024</td>
+                                <td>
+                                    <div class="actions-cell action-icons-colored">
+                                        <button class="action-btn-icon action-view"><i
+                                                class="fa-regular fa-eye"></i></button>
+                                        <button class="action-btn-icon action-edit"><i
+                                                class="fa-solid fa-pen"></i></button>
+                                        <button class="action-btn-icon action-delete"><i
+                                                class="fa-solid fa-trash"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="checkbox-cell">
+                                        <input type="checkbox" class="custom-checkbox">
+                                        #54685
+                                    </div>
+                                </td>
+                                <td>أحمد محمد</td>
+                                <td>خطى للأحذية</td>
+                                <td><span class="y-status-pill y-status-disabled">قيد الانتظار</span></td>
+                                <td>500 ريال</td>
+                                <td>2/4/2024</td>
+                                <td>
+                                    <div class="actions-cell action-icons-colored">
+                                        <button class="action-btn-icon action-view"><i
+                                                class="fa-regular fa-eye"></i></button>
+                                        <button class="action-btn-icon action-edit"><i
+                                                class="fa-solid fa-pen"></i></button>
+                                        <button class="action-btn-icon action-delete"><i
+                                                class="fa-solid fa-trash"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="checkbox-cell">
+                                        <input type="checkbox" class="custom-checkbox">
+                                        #54685
+                                    </div>
+                                </td>
+                                <td>أحمد محمد</td>
+                                <td>خطى للأحذية</td>
+                                <td><span class="y-status-pill y-status-active">تم السداد</span></td>
+                                <td>500 ريال</td>
+                                <td>2/4/2024</td>
+                                <td>
+                                    <div class="actions-cell action-icons-colored">
+                                        <button class="action-btn-icon action-view"><i
+                                                class="fa-regular fa-eye"></i></button>
+                                        <button class="action-btn-icon action-edit"><i
+                                                class="fa-solid fa-pen"></i></button>
+                                        <button class="action-btn-icon action-delete"><i
+                                                class="fa-solid fa-trash"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
             </div>
         </div>
+    </main>
 
-        <form id="paymentsForm" class="payments-section y-u-flex y-u-flex-col y-u-gap-32">
-            <div class="entity-type-group">
-                <div class="y-u-flex y-u-justify-between y-u-items-center y-u-m-b-16">
-                    <h3 class="small-title">نوع الكيان</h3>
-                </div>
-                <div class="entity-type-grid">
-                                        <input type="radio" name="entity_type" id="entity-individual" value="individual" checked hidden>
-                    <label for="entity-individual" class="entity-card">
-                        <div class="entity-icon"><i class="fa-solid fa-user"></i></div>
-                        <span class="entity-name">فرد</span>
-                        <span class="entity-desc">رخصة العمل الحر</span>
-                    </label>
-                   
-
-                    <input type="radio" name="entity_type" id="entity-institution" value="institution" hidden>
-                    <label for="entity-institution" class="entity-card">
-                        <div class="entity-icon"><i class="fa-solid fa-building"></i></div>
-                        <span class="entity-name">مؤسسة</span>
-                        <span class="entity-desc">السجل التجاري</span>
-                    </label>
-                    <input type="radio" name="entity_type" id="entity-company" value="company" hidden>
-                    <label for="entity-company" class="entity-card">
-                        <div class="entity-icon"><i class="fa-solid fa-file-invoice"></i></div>
-                        <span class="entity-name">شركة</span>
-                        <span class="entity-desc">السجل التجاري + عقد التأسيس</span>
-                    </label>
-
-                </div>
-            </div>
-
-            <div class="documents-section">
-                <div class="section-divider-title">
-                    <h3 class="small-title">المستندات المطلوبة</h3>
-                </div>
-
-                <div class="changable-docs-content y-u-m-t-24">
-                    
-                    <div class="doc-content-individual">
-                        <div class="upload-field-wrapper" data-file-upload data-max-size="10">
-                            <input type="file" id="freelance-license" name="freelance_license" accept=".pdf" hidden>
-                            <label for="freelance-license" class="document-upload-area">
-                                <div class="upload-label-group">
-                                    <i class="fa-solid fa-arrow-up-from-bracket upload-icon"></i>
-                                    <span class="upload-label-text">رخصة العمل الحر</span>
-                                </div>
-                                <div class="upload-btn-group">
-                                    <span class="main-button upload-trigger">اختر ملف</span>
-                                </div>
-                                
-                            </label>
-                            <div class="upload-file-meta">
-                                <span class="upload-file-name" data-file-name>لم يتم اختيار ملف</span>
-                                <button type="button" class="upload-file-remove" data-file-remove>حذف</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="doc-content-institution">
-                        <div class="upload-field-wrapper" data-file-upload data-max-size="10">
-                            <input type="file" id="commercial-reg-inst" name="commercial_reg_inst" accept=".pdf" hidden>
-                            <label for="commercial-reg-inst" class="document-upload-area">
-                                <div class="upload-label-group">
-                                    <i class="fa-solid fa-arrow-up-from-bracket upload-icon"></i>
-                                    <span class="upload-label-text">السجل التجاري للمؤسسة</span>
-                                </div>
-                                <div class="upload-btn-group">
-                                    <span class="main-button upload-trigger">اختر ملف</span>
-                                </div>
-                                
-                            </label>
-                            <div class="upload-file-meta">
-                                <span class="upload-file-name" data-file-name>لم يتم اختيار ملف</span>
-                                <button type="button" class="upload-file-remove" data-file-remove>حذف</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="doc-content-company y-u-flex y-u-flex-col y-u-gap-16">
-                        <div class="upload-field-wrapper" data-file-upload data-max-size="10">
-                            <input type="file" id="commercial-reg-comp" name="commercial_reg_comp" accept=".pdf" hidden>
-                            <label for="commercial-reg-comp" class="document-upload-area">
-                                <div class="upload-label-group">
-                                    <i class="fa-solid fa-arrow-up-from-bracket upload-icon"></i>
-                                    <span class="upload-label-text">السجل التجاري للشركة</span>
-                                </div>
-                                <div class="upload-btn-group">
-                                    <span class="main-button upload-trigger">اختر ملف</span>
-                                </div>
-                                
-                            </label>
-                            <div class="upload-file-meta">
-                                <span class="upload-file-name" data-file-name>لم يتم اختيار ملف</span>
-                                <button type="button" class="upload-file-remove" data-file-remove>حذف</button>
-                            </div>
-                        </div>
-                        <div class="upload-field-wrapper" data-file-upload data-max-size="10">
-                            <input type="file" id="articles-of-assoc" name="articles_of_assoc" accept=".pdf" hidden>
-                            <label for="articles-of-assoc" class="document-upload-area">
-                                <div class="upload-label-group">
-                                    <i class="fa-solid fa-arrow-up-from-bracket upload-icon"></i>
-                                    <span class="upload-label-text">عقد التأسيس</span>
-                                </div>
-                                <div class="upload-btn-group">
-                                    <span class="main-button upload-trigger">اختر ملف</span>
-                                </div>
-                                
-                            </label>
-                            <div class="upload-file-meta">
-                                <span class="upload-file-name" data-file-name>لم يتم اختيار ملف</span>
-                                <button type="button" class="upload-file-remove" data-file-remove>حذف</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="account-statement-section">
-                <div class="section-divider-title">
-                    <h3 class="small-title">بيان الحساب</h3>
-                </div>
-
-                <div class="y-u-flex y-u-flex-col y-u-gap-24 y-u-m-t-24">
-                    <div class="form-field">
-                        <label>الرقم الضريبي *</label>
-                        <input type="number" id="taxNumber" name="taxNumber" placeholder="أدخل الرقم الضريبي">
-                    </div>
-                    <div class="section-divider-title toggle-trigger" data-target="national-address-fields">
-                        <div class="y-u-flex y-u-justify-between y-u-items-center">
-                            <h3 class="small-title">العنوان الوطني</h3>
-                            <i class="fas fa-chevron-down toggle-icon"></i>
-                        </div>
-                    </div>
-                    <div id="national-address-fields" class="toggleable-content y-u-flex y-u-flex-col y-u-gap-16">
-                        <div class="form-field">
-                            <label>رقم المبنى و اسم الشارع</label>
-                            <input type="text" id="national-address-building" name="building_street" placeholder="ادخل رقم المبنى و اسم الشارع">
-                        </div>
-                        <div class="form-field">
-                            <label>الحي</label>
-                            <input type="text" id="national-address-district" name="district" placeholder="ادخل اسم الحي">
-                        </div>
-                        <div class="form-field">
-                            <label>المدينة</label>
-                            <input type="text" id="national-address-city" name="city" placeholder="ادخل اسم المدينة">
-                        </div>
-                        <div class="form-field">
-                            <label>الرمز البريدي</label>
-                            <input type="number" min="4" max="5" id="national-address-postal" name="postal_code" placeholder="ادخل الرمز البريدي">
-                        </div>
-                    </div>
-                    <div class="upload-field-wrapper" data-file-upload data-max-size="10">
-                        <input type="file" id="national-address" name="national_address" accept=".pdf" hidden>
-                        <label for="national-address" class="document-upload-area">
-                            <div class="upload-label-group">
-                                <i class="fa-solid fa-arrow-up-from-bracket upload-icon"></i>
-                                <span class="upload-label-text">العنوان الوطني</span>
-                            </div>
-                            <div class="upload-btn-group">
-                                <span class="main-button upload-trigger">اختر ملف</span>
-                            </div>
-                            
-                        </label>
-                        <div class="upload-file-meta">
-                            <span class="upload-file-name" data-file-name>لم يتم اختيار ملف</span>
-                            <button type="button" class="upload-file-remove" data-file-remove>حذف</button>
-                        </div>
-                    </div>
-
-                    <div class="upload-field-wrapper" data-file-upload data-max-size="10">
-                        <input type="file" id="iban-number" name="iban_number" accept=".pdf" hidden>
-                        <label for="iban-number" class="document-upload-area">
-                            <div class="upload-label-group">
-                                <i class="fa-solid fa-arrow-up-from-bracket upload-icon"></i>
-                                <span class="upload-label-text">رقم الآيبان (IBAN)</span>
-                            </div>
-                            <div class="upload-btn-group">
-                                <span class="main-button upload-trigger">اختر ملف</span>
-                            </div>
-                            
-                        </label>
-                        <div class="upload-file-meta">
-                            <span class="upload-file-name" data-file-name>لم يتم اختيار ملف</span>
-                            <button type="button" class="upload-file-remove" data-file-remove>حذف</button>
-                        </div>
-                    </div>
-                    <div class="form-field">
-                        <label> البريد الإلكتروني الشخصي *</label>
-                        <input type="email" id="personalEmail" name="personalEmail" placeholder="example@gmail.com">
-                    </div>
-                    <div class="form-field">
-                        <label> البريد الإلكتروني التقني *</label>
-                        <input type="email" id="technicalEmail" name="technicalEmail" placeholder="example@gmail.com">
-                    </div>
-
-                    <div class="form-field">
-                        <label>رقم الجوال الشخصي *</label>
-                        <input type="number" min="9" max="10" id="phoneNumber" name="phoneNumber" placeholder="05**** ****">
-                        <p class="field-help">يجب أن يبدأ الرقم بـ 0966 أو 00966 أو 966 أو 05</p>
-                    </div>
-                    <div class="form-field">
-                        <label>رقم الجوال المفوض *</label>
-                        <input type="number" min="9" max="10" id="authorizedPhoneNumber" name="authorizedPhoneNumber" placeholder="05**** ****">
-                        <p class="field-help">يجب أن يبدأ الرقم بـ 0966 أو 00966 أو 966 أو 05</p>
-                    </div>
-
-                    <div class="form-actions y-u-m-t-16">
-                        <button type="submit" class="main-button submit-btn">إرسال البيانات</button>
-                    </div>
-                </div>
-            </div>
-        </form>
-
-      </div>
-    </div>
-  </main>
-
-  <script src="../../js/y-app-init.js"></script>
-  <script src="../../js/dropdown.js"></script>
-  <script src="https://unpkg.com/just-validate@latest/dist/just-validate.production.min.js"></script>
+    <script src="../../js/y-app-init.js"></script>
+    <script src="../../js/dropdown.js"></script>
+    <script src="https://unpkg.com/just-validate@latest/dist/just-validate.production.min.js"></script>
     <script src="../../js/validation.js"></script>
     <script src="../../js/file-upload.js"></script>
     <script src="../../js/pages/payments.js"></script>
+    <script src="../../js/checkbox.js"></script>
 </body>
 
 </html>

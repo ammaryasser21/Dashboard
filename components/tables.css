@@ -61,13 +61,14 @@
 }
 
 @media (max-width: 1024px) {
+
     .table-container::-webkit-scrollbar,
     .table-responsive::-webkit-scrollbar,
     .chart-canvas-wrapper::-webkit-scrollbar {
         height: 6px;
         display: block;
     }
-    
+
     .table-container::-webkit-scrollbar-thumb,
     .table-responsive::-webkit-scrollbar-thumb,
     .chart-canvas-wrapper::-webkit-scrollbar-thumb {
@@ -92,7 +93,7 @@
 
 .custom-table {
     width: 100%;
-    min-width: 800px; 
+    min-width: 800px;
     border-collapse: collapse;
     white-space: nowrap;
     font-family: var(--y-font-sans);
@@ -207,6 +208,7 @@
     border-color: var(--y-color-border-white);
     background: transparent;
 }
+
 .actions-cell.action-text-icon-muted .action-btn {
     display: flex;
     width: fit-content;
@@ -216,38 +218,44 @@
     color: var(--y-color-muted);
     border-color: var(--y-color-border-white);
     border-radius: var(--y-radius-s);
-  background: transparent;
-  padding: var(--y-space-8) var(--y-space-12);
-  transition: var(--y-transition);
-  cursor: pointer;
-  margin: auto;
-  font-size: var(--font-s);
+    background: transparent;
+    padding: var(--y-space-8) var(--y-space-12);
+    transition: var(--y-transition);
+    cursor: pointer;
+    margin: auto;
+    font-size: var(--font-s);
 }
+
 .actions-cell.action-text-icon-muted .action-btn.action-view:hover {
     color: var(--y-dash-blue);
     border-color: var(--y-dash-blue);
     background-color: var(--y-dash-subtle-blue);
 }
+
 .actions-cell.action-text-icon-muted .action-btn.action-edit:hover {
     color: var(--y-color-warning);
     border-color: var(--y-color-warning);
     background-color: var(--y-dash-subtle-warning);
 }
+
 .actions-cell.action-text-icon-muted .action-btn.action-delete:hover {
     color: var(--y-color-danger);
     border-color: var(--y-color-danger);
     background-color: var(--y-dash-subtle-danger);
 }
+
 .actions-cell.action-icons-muted .action-btn-icon.action-view:hover {
     color: var(--y-dash-blue);
     border-color: var(--y-dash-blue);
     background-color: var(--y-dash-subtle-blue);
 }
+
 .actions-cell.action-icons-muted .action-btn-icon.action-edit:hover {
     color: var(--y-color-warning);
     border-color: var(--y-color-warning);
     background-color: var(--y-dash-subtle-warning);
 }
+
 .actions-cell.action-icons-muted .action-btn-icon.action-delete:hover {
     color: var(--y-color-danger);
     border-color: var(--y-color-danger);
@@ -259,26 +267,31 @@
     border-color: var(--y-dash-blue);
     background: var(--y-dash-subtle-blue);
 }
+
 .actions-cell.action-icons-colored .action-btn-icon.action-view:hover {
     color: #fff;
     border-color: var(--y-dash-blue);
     background-color: var(--y-dash-blue);
 }
+
 .actions-cell.action-icons-colored .action-btn-icon.action-edit {
     color: var(--y-color-warning);
     border-color: var(--y-color-warning);
     background: var(--y-dash-subtle-warning);
 }
+
 .actions-cell.action-icons-colored .action-btn-icon.action-edit:hover {
     color: #fff;
     border-color: var(--y-color-warning);
     background-color: var(--y-color-warning);
 }
+
 .actions-cell.action-icons-colored .action-btn-icon.action-delete {
     color: var(--y-color-danger);
     border-color: var(--y-color-danger);
     background: var(--y-dash-subtle-danger);
 }
+
 .actions-cell.action-icons-colored .action-btn-icon.action-delete:hover {
     color: #fff;
     border-color: var(--y-color-danger);
@@ -295,7 +308,9 @@
     gap: var(--y-space-8);
 }
 
+
 @media (max-width: 1024px) {
+
     .custom-table th,
     .custom-table td {
         padding: var(--y-space-12) var(--y-space-16);
@@ -375,6 +390,7 @@
 }
 
 @media (max-width: 480px) {
+
     .custom-table th,
     .custom-table td {
         padding: var(--y-space-8) var(--y-space-10);

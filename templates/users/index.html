@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>المستخدمين - Dashboard</title>
+    <title>إدارة المستخدمين - Dashboard</title>
     <link rel="manifest" href="../manifest.json" />
     <link rel="icon" href="../../assets/icon.png" />
 
@@ -22,7 +22,9 @@
     <link rel="stylesheet" href="../../components/status.css" />
     <link rel="stylesheet" href="../../components/forms.css" />
     <link rel="stylesheet" href="../../components/cards.css" />
+    <link rel="stylesheet" href="../../components/status-cards.css" />
     <link rel="stylesheet" href="../../components/status-popup.css" />
+    <link rel="stylesheet" href="../../components/action-bar.css" />
 
     <link rel="stylesheet" href="./styles.css" />
 
@@ -30,6 +32,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <style>
+
+    </style>
 </head>
 
 <body>
@@ -43,8 +49,8 @@
 
                 <div class="y-page-header">
                     <div class="y-page-header-content">
-                        <h1 class="y-page-title">المستخدمين</h1>
-                        <p class="y-page-subtitle">تحكم في أدوار المستخدمين الذين تريدهم</p>
+                        <h1 class="y-page-title">إدارة المستخدمين</h1>
+                        <p class="y-page-subtitle">إدارة ومراقبة جميع المستخدمين</p>
                     </div>
                     <div class="y-page-header-meta">
                         <span class="page-date">الاثنين، 12 يناير 2026</span>
@@ -52,38 +58,69 @@
                     </div>
                 </div>
 
-                <div class="y-filter-bar">
-                    <div class="y-filter-group">
-                        <button class="main-button" onclick="toggleModal('userModal')">
-                            إضافة مستخدم
-                            <i class="fa-solid fa-plus"></i>
-                        </button>
+                <div class="stats-cards three-cards">
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <span class="stat-label">اجمالي المستخدمين</span>
+                            <div class="stat-value green">
+                                20
+                            </div>
+                        </div>
+                        <div class="stat-icon-container green">
+                            <i class="fa-regular fa-user"></i>
+                        </div>
                     </div>
 
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <span class="stat-label">اجمالي المتاجر</span>
+                            <div class="stat-value green">
+                                50
+                            </div>
+                        </div>
+                        <div class="stat-icon-container green">
+                            <i class="fa-solid fa-store"></i>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <span class="stat-label">مستخدمين نشطين</span>
+                            <div class="stat-value green">
+                                10
+                            </div>
+                        </div>
+                        <div class="stat-icon-container green">
+                            <i class="fa-solid fa-user-check"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="y-primary-action-row">
+                    <button class="main-button" onclick="toggleModal('userModal')">
+                        إضافة مستخدم جديد
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                </div>
+
+                <div class="y-filter-bar">
                     <div class="y-filter-group">
                         <div class="y-filter-group">
-                            <div class="custom-dropdown">
-                                <div class="dropdown-trigger btn-white">
-                                    <span>نفذ الأمر</span>
-                                    <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
-                                </div>
-                                <ul class="dropdown-options">
-                                    <li>حذف</li>
-                                    <li>تعديل</li>
-                                </ul>
-                            </div>
-                            <button class="btn-filter">تطبيق</button>
-                        </div>
-
-                        <div class="y-filter-group">
                             <div class="y-search-container">
-                                <input type="text" placeholder="بحث" class="y-search-input">
+                                <input type="text" placeholder="البحث بالاسم أو البريد الإلكتروني..."
+                                    class="y-search-input">
                                 <i class="fa-solid fa-magnifying-glass y-search-icon"></i>
                             </div>
                             <button class="btn-filter">بحث</button>
                         </div>
                     </div>
 
+                    <div class="y-filter-group">
+                        <button class="btn-white">
+                            تصدير بصيغة CSV
+                            <i class="fa-solid fa-download"></i>
+                        </button>
+                    </div>
                 </div>
 
                 <div class="white-card">
@@ -91,149 +128,168 @@
                         <table class="custom-table">
                             <thead>
                                 <tr>
-                                    <th class="checkbox-cell">
-                                        <input type="checkbox" class="custom-checkbox" id="selectAllUsers">
-                                        الاسم
+                                    <th>
+                                        <div class="checkbox-cell">
+                                            <input type="checkbox" class="custom-checkbox" id="selectAllTags">
+                                            رقم المستخدم
+                                        </div>
                                     </th>
+                                    <th>اسم المستخدم</th>
                                     <th>البريد الإلكتروني</th>
-                                    <th>الدور</th>
-                                    <th>الحالة</th>
-                                    <th>إجراءات</th>
+                                    <th>عدد المتاجر</th>
+                                    <th>الإجراءات</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
-                                    <td><div class="fw-bold checkbox-cell">
-                                        <input type="checkbox" class="custom-checkbox">
-                                        احمد محمد
-                                    </div></td>
-                                    <td>ahmed@example.com</td>
-                                    <td>مدير</td>
-                                    <td><span class="y-status-pill y-status-active">نشط</span></td>
+                                    <td>
+                                        <div class="checkbox-cell">
+                                            <input type="checkbox" class="custom-checkbox">
+                                            #54685
+                                        </div>
+                                    </td>
+                                    <td class="fw-bold">أحمد محمد</td>
+                                    <td>ahmed@gmail.com</td>
+                                    <td>3</td>
                                     <td>
                                         <div class="actions-cell">
-                                            <button class="action-btn-icon"><i class="fa-regular fa-eye"></i></button>
-                                            <button class="action-btn-icon"><i class="fa-solid fa-pen"></i></button>
+                                            <button class="btn-view-stores">
+                                                عرض المتاجر
+                                                <i class="fa-regular fa-eye"></i>
+                                            </button>
                                         </div>
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td><div class="fw-bold checkbox-cell">
-                                        <input type="checkbox" class="custom-checkbox">
-                                        احمد محمد
-                                    </div></td>
-                                    <td>ahmed@example.com</td>
-                                    <td>مدير</td>
-                                    <td><span class="y-status-pill y-status-active">نشط</span></td>
+                                    <td>
+                                        <div class="checkbox-cell">
+                                            <input type="checkbox" class="custom-checkbox">
+                                            #54685
+                                        </div>
+                                    </td>
+                                    <td class="fw-bold">أحمد محمد</td>
+                                    <td>ahmed@gmail.com</td>
+                                    <td>3</td>
                                     <td>
                                         <div class="actions-cell">
-                                            <button class="action-btn-icon"><i class="fa-regular fa-eye"></i></button>
-                                            <button class="action-btn-icon"><i class="fa-solid fa-pen"></i></button>
+                                            <button class="btn-view-stores">
+                                                عرض المتاجر
+                                                <i class="fa-regular fa-eye"></i>
+                                            </button>
                                         </div>
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td><div class="fw-bold checkbox-cell">
-                                        <input type="checkbox" class="custom-checkbox">
-                                        احمد محمد
-                                    </div></td>
-                                    <td>ahmed@example.com</td>
-                                    <td>مدير</td>
-                                    <td><span class="y-status-pill y-status-active">نشط</span></td>
+                                    <td>
+                                        <div class="checkbox-cell">
+                                            <input type="checkbox" class="custom-checkbox">
+                                            #54685
+                                        </div>
+                                    </td>
+                                    <td class="fw-bold">أحمد محمد</td>
+                                    <td>ahmed@gmail.com</td>
+                                    <td>3</td>
                                     <td>
                                         <div class="actions-cell">
-                                            <button class="action-btn-icon"><i class="fa-regular fa-eye"></i></button>
-                                            <button class="action-btn-icon"><i class="fa-solid fa-pen"></i></button>
+                                            <button class="btn-view-stores">
+                                                عرض المتاجر
+                                                <i class="fa-regular fa-eye"></i>
+                                            </button>
                                         </div>
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td><div class="fw-bold checkbox-cell">
-                                        <input type="checkbox" class="custom-checkbox">
-                                        احمد محمد
-                                    </div></td>
-                                    <td>ahmed@example.com</td>
-                                    <td>مدير</td>
-                                    <td><span class="y-status-pill y-status-active">نشط</span></td>
+                                    <td>
+                                        <div class="checkbox-cell">
+                                            <input type="checkbox" class="custom-checkbox">
+                                            #54685
+                                        </div>
+                                    </td>
+                                    <td class="fw-bold">أحمد محمد</td>
+                                    <td>ahmed@gmail.com</td>
+                                    <td>3</td>
                                     <td>
                                         <div class="actions-cell">
-                                            <button class="action-btn-icon"><i class="fa-regular fa-eye"></i></button>
-                                            <button class="action-btn-icon"><i class="fa-solid fa-pen"></i></button>
+                                            <button class="btn-view-stores">
+                                                عرض المتاجر
+                                                <i class="fa-regular fa-eye"></i>
+                                            </button>
                                         </div>
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td><div class="fw-bold checkbox-cell">
-                                        <input type="checkbox" class="custom-checkbox">
-                                        احمد محمد
-                                    </div></td>
-                                    <td>ahmed@example.com</td>
-                                    <td>مشرف</td>
-                                    <td><span class="y-status-pill y-status-inactive">غير نشط</span></td>
+                                    <td>
+                                        <div class="checkbox-cell">
+                                            <input type="checkbox" class="custom-checkbox">
+                                            #54685
+                                        </div>
+                                    </td>
+                                    <td class="fw-bold">أحمد محمد</td>
+                                    <td>ahmed@gmail.com</td>
+                                    <td>3</td>
                                     <td>
                                         <div class="actions-cell">
-                                            <button class="action-btn-icon"><i class="fa-regular fa-eye"></i></button>
-                                            <button class="action-btn-icon"><i class="fa-solid fa-pen"></i></button>
+                                            <button class="btn-view-stores">
+                                                عرض المتاجر
+                                                <i class="fa-regular fa-eye"></i>
+                                            </button>
                                         </div>
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td><div class="fw-bold checkbox-cell">
-                                        <input type="checkbox" class="custom-checkbox">
-                                        احمد محمد
-                                    </div></td>
-                                    <td>ahmed@example.com</td>
-                                    <td>مشرف</td>
-                                    <td><span class="y-status-pill y-status-inactive">غير نشط</span></td>
+                                    <td>
+                                        <div class="checkbox-cell">
+                                            <input type="checkbox" class="custom-checkbox">
+                                            #54685
+                                        </div>
+                                    </td>
+                                    <td class="fw-bold">أحمد محمد</td>
+                                    <td>ahmed@gmail.com</td>
+                                    <td>3</td>
                                     <td>
                                         <div class="actions-cell">
-                                            <button class="action-btn-icon"><i class="fa-regular fa-eye"></i></button>
-                                            <button class="action-btn-icon"><i class="fa-solid fa-pen"></i></button>
+                                            <button class="btn-view-stores">
+                                                عرض المتاجر
+                                                <i class="fa-regular fa-eye"></i>
+                                            </button>
                                         </div>
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td><div class="fw-bold checkbox-cell">
-                                        <input type="checkbox" class="custom-checkbox">
-                                        احمد محمد
-                                    </div></td>
-                                    <td>ahmed@example.com</td>
-                                    <td>مشرف</td>
-                                    <td><span class="y-status-pill y-status-inactive">غير نشط</span></td>
+                                    <td>
+                                        <div class="checkbox-cell">
+                                            <input type="checkbox" class="custom-checkbox">
+                                            #54685
+                                        </div>
+                                    </td>
+                                    <td class="fw-bold">أحمد محمد</td>
+                                    <td>ahmed@gmail.com</td>
+                                    <td>3</td>
                                     <td>
                                         <div class="actions-cell">
-                                            <button class="action-btn-icon"><i class="fa-regular fa-eye"></i></button>
-                                            <button class="action-btn-icon"><i class="fa-solid fa-pen"></i></button>
+                                            <button class="btn-view-stores">
+                                                عرض المتاجر
+                                                <i class="fa-regular fa-eye"></i>
+                                            </button>
                                         </div>
                                     </td>
                                 </tr>
                                 <tr>
-                                    <td><div class="fw-bold checkbox-cell">
-                                        <input type="checkbox" class="custom-checkbox">
-                                        احمد محمد
-                                    </div></td>
-                                    <td>ahmed@example.com</td>
-                                    <td>مشرف</td>
-                                    <td><span class="y-status-pill y-status-inactive">غير نشط</span></td>
                                     <td>
-                                        <div class="actions-cell">
-                                            <button class="action-btn-icon"><i class="fa-regular fa-eye"></i></button>
-                                            <button class="action-btn-icon"><i class="fa-solid fa-pen"></i></button>
+                                        <div class="checkbox-cell">
+                                            <input type="checkbox" class="custom-checkbox">
+                                            #54685
                                         </div>
                                     </td>
-                                </tr>
-                                <tr>
-                                    <td><div class="fw-bold checkbox-cell">
-                                        <input type="checkbox" class="custom-checkbox">
-                                        احمد محمد
-                                    </div></td>
-                                    <td>ahmed@example.com</td>
-                                    <td>مشرف</td>
-                                    <td><span class="y-status-pill y-status-inactive">غير نشط</span></td>
+                                    <td class="fw-bold">أحمد محمد</td>
+                                    <td>ahmed@gmail.com</td>
+                                    <td>3</td>
                                     <td>
                                         <div class="actions-cell">
-                                            <button class="action-btn-icon"><i class="fa-regular fa-eye"></i></button>
-                                            <button class="action-btn-icon"><i class="fa-solid fa-pen"></i></button>
+                                            <button class="btn-view-stores">
+                                                عرض المتاجر
+                                                <i class="fa-regular fa-eye"></i>
+                                            </button>
                                         </div>
                                     </td>
                                 </tr>
@@ -244,6 +300,7 @@
 
             </div>
         </div>
+
         <div id="userModal" class="status-popup-overlay">
             <div class="status-popup-card category-form-card">
 
@@ -258,18 +315,21 @@
                     <form id="userForm">
                         <div class="form-group">
                             <label class="input-label">اسم المستخدم <span class="required">*</span></label>
-                            <input type="text" id="userName" name="userName" class="form-input" placeholder="أدخل اسم المستخدم" required>
+                            <input type="text" id="userName" name="userName" class="form-input"
+                                placeholder="أدخل اسم المستخدم" required>
                         </div>
 
                         <div class="form-group">
                             <label class="input-label">البريد الإلكتروني <span class="required">*</span></label>
-                            <input type="email" id="userEmail" name="userEmail" class="form-input" placeholder="example@example.com" required>
+                            <input type="email" id="userEmail" name="userEmail" class="form-input"
+                                placeholder="example@example.com" required>
                         </div>
 
                         <div class="form-group">
                             <label class="input-label">كلمة المرور <span class="required">*</span></label>
                             <div class="input-wrapper">
-                                <input type="password" id="userPass" name="userPass" class="form-input with-icon" required>
+                                <input type="password" id="userPass" name="userPass" class="form-input with-icon"
+                                    required>
                                 <i class="fa-solid fa-eye-slash field-icon toggle-password"></i>
                             </div>
                             <div class="generate-btn-wrapper">
@@ -296,7 +356,8 @@
 
                         <div class="popup-footer footer-end">
                             <button type="submit" class="main-button">إضافة</button>
-                            <button type="button" class="black-outline-button" onclick="toggleModal('userModal')">إلغاء</button>
+                            <button type="button" class="black-outline-button"
+                                onclick="toggleModal('userModal')">إلغاء</button>
                         </div>
                     </form>
                 </div>
@@ -312,6 +373,7 @@
     <script src="https://unpkg.com/just-validate@latest/dist/just-validate.production.min.js"></script>
     <script src="../../js/validation.js"></script>
     <script src="../../js/pages/users.js"></script>
+    <script src="../../js/checkbox.js"></script>
 </body>
 
 </html>
