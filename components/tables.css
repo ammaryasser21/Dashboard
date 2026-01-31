@@ -190,20 +190,70 @@
     height: var(--y-space-32);
     border-radius: var(--y-radius-f);
     border: 1px solid var(--y-color-border-white);
-    background: transparent;
+    /* background: transparent; */
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--y-color-muted);
+    /* color: var(--y-color-muted); */
     transition: var(--y-transition);
     cursor: pointer;
     margin: auto;
 }
 
-.action-btn-icon:hover {
-    border-color: var(--y-color-primary);
-    color: var(--y-color-primary);
-    background-color: var(--y-color-primary-light);
+
+
+/* ---- Action icons variants: parent = action-icons-muted | action-icons-colored ---- */
+
+.actions-cell.action-icons-muted .action-btn-icon {
+    color: var(--y-color-muted);
+    border-color: var(--y-color-border-white);
+    background: transparent;
+}
+.actions-cell.action-icons-muted .action-btn-icon.action-view:hover {
+    color: var(--y-dash-blue);
+    border-color: var(--y-dash-blue);
+    background-color: var(--y-dash-subtle-blue);
+}
+.actions-cell.action-icons-muted .action-btn-icon.action-edit:hover {
+    color: var(--y-color-warning);
+    border-color: var(--y-color-warning);
+    background-color: var(--y-dash-subtle-warning);
+}
+.actions-cell.action-icons-muted .action-btn-icon.action-delete:hover {
+    color: var(--y-color-danger);
+    border-color: var(--y-color-danger);
+    background-color: var(--y-dash-subtle-danger);
+}
+
+.actions-cell.action-icons-colored .action-btn-icon.action-view {
+    color: var(--y-dash-blue);
+    border-color: var(--y-dash-blue);
+    background: var(--y-dash-subtle-blue);
+}
+.actions-cell.action-icons-colored .action-btn-icon.action-view:hover {
+    color: #fff;
+    border-color: var(--y-dash-blue);
+    background-color: var(--y-dash-blue);
+}
+.actions-cell.action-icons-colored .action-btn-icon.action-edit {
+    color: var(--y-color-warning);
+    border-color: var(--y-color-warning);
+    background: var(--y-dash-subtle-warning);
+}
+.actions-cell.action-icons-colored .action-btn-icon.action-edit:hover {
+    color: #fff;
+    border-color: var(--y-color-warning);
+    background-color: var(--y-color-warning);
+}
+.actions-cell.action-icons-colored .action-btn-icon.action-delete {
+    color: var(--y-color-danger);
+    border-color: var(--y-color-danger);
+    background: var(--y-dash-subtle-danger);
+}
+.actions-cell.action-icons-colored .action-btn-icon.action-delete:hover {
+    color: #fff;
+    border-color: var(--y-color-danger);
+    background-color: var(--y-color-danger);
 }
 
 .overflow-table {
