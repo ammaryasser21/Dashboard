@@ -19,6 +19,8 @@
   <link rel="stylesheet" href="../../components/status-cards.css" />
   <link rel="stylesheet" href="../../components/cards.css" />
   <link rel="stylesheet" href="../../components/page-header.css" />
+  <link rel="stylesheet" href="../../components/tables.css" />
+  <link rel="stylesheet" href="../../components/filter.css" />
   <link rel="stylesheet" href="./styles.css" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -34,7 +36,6 @@
     <y-sidebar></y-sidebar>
     <div class="main-content">
       <div class="page-container coupons-dashboard">
-        <div class="subscriptions-section">
 
           <div class="stats-cards">
             <div class="stat-card">
@@ -88,7 +89,129 @@
                 </div>
               </div>  
           </div>
+          <div class="y-filter-bar y-u-p-16">
+
+                <div class="y-filter-group">
+                    <div class="custom-dropdown">
+                        <div class="dropdown-trigger btn-white">
+                            <span> جميع الانواع</span>
+                            <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+                        </div>
+                        <ul class="dropdown-options">
+                            <li>الإشتراكات النشطة</li>
+                            <li>الإشتراكات غير النشطة</li>
+                            <li>الإشتراكات المنتهية</li>
+                        </ul>
+                    </div>
+                    <div class="custom-dropdown">
+                      <div class="dropdown-trigger btn-white">
+                          <span> جميع الحالات</span>
+                          <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+                      </div>
+                      <ul class="dropdown-options">
+                          <li>نشط</li>
+                          <li>غير نشط</li>
+                          <li>منتهي</li>
+                      </ul>
+                  </div>
+                    <button class="btn-filter">تطبيق</button>
+                </div>
+
+                <div class="y-filter-group">
+                    <div class="y-search-container">
+                        <input type="text" placeholder="بحث" class="y-search-input">
+                        <i class="fa-solid fa-magnifying-glass y-search-icon"></i>
+                    </div>
+                    <button class="btn-filter">بحث  </button>
+                </div>
+
         </div>
+
+        <div class="card table-container white-card">
+            <table class="custom-table">
+                <thead>
+                    <tr>
+                        <th><input type="checkbox" class="custom-checkbox" id="selectAllTags"></th>
+                        <th>رقم الاشتراك</th>
+                        <th>المستخدم</th>
+                        <th> نوع الاشتراك</th>
+                        <th> الحالة</th>
+                        <th>تاريخ البدء</th>
+                        <th>تاريخ الانتهاء</th>
+                        <th>إجراءات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><input type="checkbox" class="custom-checkbox"></td>
+                        <td>
+                            <div class="col-amount">1234567890</div>
+                        </td>
+                        <td>محمد عبد الله</td>
+                        <td>اشتراك سنوي</td>
+                        <td>
+                            <span class="y-status-pill y-status-active">
+                                نشط
+                            </span>
+                        </td>
+                        <td>12/12/2025</td>
+                        <td>12/12/2026</td>
+                        <td>
+                          <div class="actions-cell">  
+                            <button class="action-btn-icon"><i class="fa-regular fa-eye"></i></button>
+                            <button class="action-btn-icon"><i class="fa-solid fa-pen"></i></button>
+                            <button class="action-btn-icon"><i class="fa-solid fa-trash"></i></button>
+                          </div>
+                        </td>
+                    </tr>
+                    <tr>
+                      <td><input type="checkbox" class="custom-checkbox"></td>
+                      <td>
+                          <div class="col-amount">1234567890</div>
+                      </td>
+                      <td>محمد عبد الله</td>
+                      <td>اشتراك سنوي</td>
+                      <td>
+                          <span class="y-status-pill y-status-inactive">
+                              غير نشط
+                          </span>
+                      </td>
+                      <td>12/12/2025</td>
+                      <td>12/12/2026</td>
+                      <td>
+                        <div class="actions-cell">  
+                          <button class="action-btn-icon"><i class="fa-regular fa-eye"></i></button>
+                          <button class="action-btn-icon"><i class="fa-solid fa-pen"></i></button>
+                          <button class="action-btn-icon"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                      </td>
+                  </tr>
+                  <tr>
+                    <td><input type="checkbox" class="custom-checkbox"></td>
+                    <td>
+                        <div class="col-amount">1234567890</div>
+                    </td>
+                    <td>محمد عبد الله</td>
+                    <td>اشتراك سنوي</td>
+                    <td>
+                        <span class="y-status-pill y-status-expired">
+                            متأخر
+                        </span>
+                    </td>
+                    <td>12/12/2025</td>
+                    <td>12/12/2026</td>
+                    <td>
+                        <div class="actions-cell">  
+                          <button class="action-btn-icon"><i class="fa-regular fa-eye"></i></button>
+                          <button class="action-btn-icon"><i class="fa-solid fa-pen"></i></button>
+                          <button class="action-btn-icon"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                      </td>
+                  </tr>
+                </tbody>
+            </table>
+        </div>
+
 
       </div>
     </div>
@@ -96,6 +219,7 @@
 
   <script src="../../js/y-app-init.js"></script>
   <script src="../../js/dropdown.js"></script>
+  <script src="../../js/checkbox.js"></script>
 </body>
 
 </html>
