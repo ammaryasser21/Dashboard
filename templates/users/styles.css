@@ -1,39 +1,20 @@
-
-
-.input-wrapper {
-    position: relative;
-    width: 100%;
-}
-
-.form-input.with-icon {
-    padding-left: 40px;
-    
-}
-
-.field-icon {
-    position: absolute;
-    left: 12px;
-    top: 27px; 
-    transform: translateY(-50%);
-    color: var(--y-color-muted);
-    cursor: pointer;
-    font-size: var(--font-s);
-    z-index: 2;
-}
-
-.generate-btn-wrapper {
-    display: flex;
+.y-primary-action-row {
     justify-content: flex-start;
-    margin-top: 8px;
+    margin-top: var(--y-space-24);
 }
 
-
-.select-wrapper.full-width {
-    width: 100%;
+/* Ensure search input matches the wide look in the image */
+.y-search-container input {
+    min-width: var(--y-space-312);
 }
 
-
-.form-select option {
-    color: var(--y-color-txt);
+/* Adjust filter bar to push export button to the left (end) */
+.y-filter-bar {
+    justify-content: space-between;
 }
 
+/* Checkbox cell styling */
+.checkbox-cell {
+    width: var(--y-space-50);
+    text-align: center;
+}

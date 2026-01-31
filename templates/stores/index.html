@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>المتاجر - Stores</title>
+    <link rel="manifest" href="../manifest.json" />
+    <link rel="icon" href="../../assets/icon.png" />
+
+    <link rel="stylesheet" href="../../base/reset.css" />
+    <link rel="stylesheet" href="../../base/tokens.css" />
+    <link rel="stylesheet" href="../../base/utilities.css" />
+    <link rel="stylesheet" href="../../base/typography.css" />
+
+    <link rel="stylesheet" href="../../components/header.css" />
+    <link rel="stylesheet" href="../../components/sidebar.css" />
+    <link rel="stylesheet" href="../../components/page-header.css" />
+    <link rel="stylesheet" href="../../components/buttons.css" />
+    <link rel="stylesheet" href="../../components/tables.css" />
+    <link rel="stylesheet" href="../../components/status.css" />
+    <link rel="stylesheet" href="../../components/cards.css" />
+    <link rel="stylesheet" href="../../components/status-cards.css" />
+
+    <link rel="stylesheet" href="./styles.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+
+<body>
+    <y-navbar></y-navbar>
+
+    <main class="y-sidebar-layout">
+        <y-sidebar></y-sidebar>
+
+        <div class="main-content">
+            <div class="page-container">
+
+                <div class="y-page-header">
+                    <div class="y-page-header-content">
+                        <h1 class="y-page-title">متاجر أحمد محمد</h1>
+                        <p class="y-page-subtitle">رقم المستخدم: 54685</p>
+                    </div>
+                    <div class="y-page-header-meta">
+                        <a href="#" class="back-link">
+                            العودة للخلف
+                            <i class="fa-solid fa-arrow-left"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="stats-cards three-cards">
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <p class="stat-label">إجمالي المتاجر</p>
+                            <div class="stat-value">3</div>
+                        </div>
+                        <div class="stat-icon-container green">
+                            <i class="fa-solid fa-store"></i>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <p class="stat-label">متاجر نشطة</p>
+                            <div class="stat-value">2</div>
+                        </div>
+                        <div class="stat-icon-container green">
+                            <i class="fa-solid fa-basket-shopping"></i>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-info">
+                            <p class="stat-label">متاجر غير نشطة</p>
+                            <div class="stat-value">1</div>
+                        </div>
+                        <div class="stat-icon-container green">
+                            <i class="fa-solid fa-basket-shopping"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="page-actions-toolbar">
+                    <button class="btn main-button">
+                        إضافة متجر جديد
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                </div>
+
+                <div class="white-card">
+                    <div class="table-container">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th class="checkbox-cell">
+                                        <input type="checkbox" class="custom-checkbox" id="selectAllStores">
+                                        رقم المتجر
+                                    </th>
+                                    <th>اسم المتجر</th>
+                                    <th>النوع / النموذج</th>
+                                    <th>الحالة</th>
+                                    <th>الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="checkbox-cell">
+                                        <input type="checkbox" class="custom-checkbox">
+                                        #54685
+                                    </td>
+                                    <td>متجر إلكترونيات</td>
+                                    <td>تجارة إلكترونية</td>
+                                    <td>
+                                        <span class="y-status-badge y-status-active">
+                                            <i class="fa-solid fa-circle"></i>
+                                            نشط
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <button class="btn-white center">
+                                            <i class="fa-regular fa-eye"></i>
+                                            عرض الباقات
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td class="checkbox-cell">
+                                        <input type="checkbox" class="custom-checkbox">
+                                        #54685
+                                    </td>
+                                    <td>متجر ملابس</td>
+                                    <td>أزياء</td>
+                                    <td>
+                                        <span class="y-status-badge y-status-active">
+                                            <i class="fa-solid fa-circle"></i>
+                                            نشط
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <button class="btn-white center">
+                                            <i class="fa-regular fa-eye"></i>
+                                            عرض الباقات
+                                        </button>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td class="checkbox-cell">
+                                        <input type="checkbox" class="custom-checkbox">
+                                        #54685
+                                    </td>
+                                    <td>متجر أثاث</td>
+                                    <td>ديكور منزلي</td>
+                                    <td>
+                                        <span class="y-status-badge y-status-inactive">
+                                            <i class="fa-solid fa-circle"></i>
+                                            غير نشط
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <button class="btn-white center">
+                                            <i class="fa-regular fa-eye"></i>
+                                            عرض الباقات
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script src="../../js/y-app-init.js"></script>
+    <script src="../../js/checkbox.js"></script>
+</body>
+
+</html>
