@@ -1,17 +1,5 @@
 
-@media (max-width: 768px) {
-    .stats-cards {
-      display: flex;
-      overflow-x: auto;
-      gap: var(--y-space-16);
-      padding-bottom: var(--y-space-16);
-      -webkit-overflow-scrolling: touch;
-    }
-  
-    .stat-card {
-      min-width: 240px;
-    }
-  }
+
   
 
   

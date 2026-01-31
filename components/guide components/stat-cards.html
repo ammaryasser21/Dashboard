@@ -1,0 +1,45 @@
+<!-- Option 1: Without trend -->
+<div class="stats-cards {default | three-cards | four-cards}">
+  <div class="stat-card">
+    <div class="stat-info">
+      <h3 class="stat-label">{label}</h3>
+      <div class="stat-value {green | blue | warning | danger}">{value}</div>
+    </div>
+    <div class="stat-icon-container {green | blue | warning | danger}">
+      <i class="fa-solid fa-{icon}"></i>
+    </div>
+  </div>
+</div>
+
+<!-- Option 2: With trend-->
+<div class="stats-cards {default | three-cards | four-cards}">
+  <div class="stat-card">
+    <div class="stat-info">
+      <h3 class="stat-label">{label}</h3>
+      <div class="stat-value {green | blue | warning | danger}">{value}</div>
+      <div class="stat-footer">
+        <span class="stat-trend {positive | negative | warning | neutral}">{trend}</span>
+      </div>
+    </div>
+    <div class="stat-icon-container {green | blue | warning | danger}">
+      <i class="fa-solid fa-{icon}"></i>
+    </div>
+  </div>
+</div>
+
+<!-- Option 2: Without trend (بدون الـ trend) — لا يوجد stat-footer -->
+<div class="stats-cards">
+  <div class="stat-card">
+    <div class="stat-info">
+      <h3 class="stat-label">{label}</h3>
+      <div class="stat-value {green | blue | warning | danger}">{value}</div>
+    </div>
+    <div class="stat-icon-container {green | blue | warning | danger}">
+      <i class="fa-solid fa-{icon}"></i>
+    </div>
+  </div>
+</div>
+
+<!-- the related css file is status-cards.css --> 
+<link rel="stylesheet" href="../../components/status-cards.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
