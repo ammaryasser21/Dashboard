@@ -1,0 +1,39 @@
+<div class="card table-container white-card">
+    <table class="custom-table">
+        <thead>
+            <tr>
+                <th><input type="checkbox" class="custom-checkbox" id="selectAllTags"></th>
+                <th> {{ column1 }}</th>
+                <th> {{ column2 }}</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><input type="checkbox" class="custom-checkbox"></td>
+                <td>
+                    <div class="col-amount"> {{ value1 }}</div>
+                </td>
+                <td> {{ value2 }}</td>
+                <td>
+                    <span class="y-status-pill y-status-active">
+                        {{ value4 }}
+                    </span>
+                </td>
+
+                <td>
+                  <div class="actions-cell">  
+                    <button class="action-btn-icon"><i class="fa-regular fa-eye"></i></button>
+                    <button class="action-btn-icon"><i class="fa-solid fa-pen"></i></button>
+                    <button class="action-btn-icon"><i class="fa-solid fa-trash"></i></button>
+                  </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- the related css file is tables.css -->
+<link rel="stylesheet" href="../../components/tables.css">
+
+<!-- the related js file is checkbox.js -->
+<script src="../../js/checkbox.js"></script>

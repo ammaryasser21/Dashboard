@@ -56,6 +56,10 @@
   
 }
 
+.y-status-disabled {
+  background-color: var(--y-color-header-sidebar);
+  color: var(--y-color-muted);
+}
 .y-status-badge-dot {
   gap: var(--y-space-8);
 }

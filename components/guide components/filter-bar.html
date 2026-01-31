@@ -1,0 +1,28 @@
+<div class="y-filter-bar y-u-p-16">
+    <div class="y-filter-group">
+        <div class="custom-dropdown">
+          <div class="dropdown-trigger btn-white">
+              <span> {{ filter1 }}</span>
+              <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+          </div>
+          <ul class="dropdown-options">
+              <li> {{ filter1Option1 }}</li>
+              <li> {{ filter1Option2 }}</li>
+              <li> {{ filter1Option3 }}</li>
+          </ul>
+      </div>
+        <button class="btn-filter">{{ applyButtonText }}</button>
+    </div>
+
+    <div class="y-filter-group">
+        <div class="y-search-container">
+            <input type="text" placeholder="{{ searchPlaceholder }}" class="y-search-input">
+            <i class="fa-solid fa-magnifying-glass y-search-icon"></i>
+        </div>
+        <button class="btn-filter">{{ searchButtonText }}</button>
+    </div>
+</div>
+
+<!-- the related css file is filter.css -->
+<link rel="stylesheet" href="../../components/filter.css">
+
