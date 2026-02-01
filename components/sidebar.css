@@ -64,6 +64,17 @@
   width: 100%;
 }
 
+/* When network mode: hide default items, show network items */
+.sidebar-item-network {
+  display: none;
+}
+.sidebar.network-mode .sidebar-item-default {
+  display: none;
+}
+.sidebar.network-mode .sidebar-item-network {
+  display: list-item;
+}
+
 .sidebar-link-wrapper {
   display: flex;
   align-items: center;

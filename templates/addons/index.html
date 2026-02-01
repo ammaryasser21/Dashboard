@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الإضافات - Dashboard</title>
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="icon" href="../../assets/icon.png" />
+
+  <link rel="stylesheet" href="../../base/reset.css" />
+  <link rel="stylesheet" href="../../base/tokens.css" />
+  <link rel="stylesheet" href="../../base/utilities.css" />
+  <link rel="stylesheet" href="../../base/typography.css" />
+  <link rel="stylesheet" href="../../components/header.css" />
+  <link rel="stylesheet" href="../../components/sidebar.css" />
+  <link rel="stylesheet" href="../../components/buttons.css" />
+  <link rel="stylesheet" href="../../components/tables.css" />
+  <link rel="stylesheet" href="../../components/filter.css" />
+  <link rel="stylesheet" href="../../components/tabs.css" />
+  <link rel="stylesheet" href="../../components/cards.css" />
+  <link rel="stylesheet" href="../../components/page-header.css" />
+
+  <link rel="stylesheet" href="./styles.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+
+<body>
+  <y-navbar></y-navbar>
+
+  <main class="y-sidebar-layout addons-dashboard">
+    <y-sidebar></y-sidebar>
+    <div class="main-content">
+      <div class="page-container">
+        <div class="y-page-header">
+          <div class="y-page-header-content">
+            <h1 class="y-page-title">الإضافات الفعالة</h1>
+          </div>
+          <div class="y-page-header-meta">
+            <span class="y-page-date">الاثنين، 12 يناير 2026</span>
+            <span class="y-page-update">آخر تحديث: منذ 10 دقائق</span>
+          </div>
+        </div>
+        <div class="y-filter-bar">
+<div class="y-filter-group">
+    <a href="../add-addon/index.html" class="main-button">
+        إضافة Plugin
+        <i class="fa-solid fa-plus"></i>
+    </a>
+
+</div>
+        </div>
+        <div class="y-filter-bar">
+          <div class="y-filter-group">
+
+              <div class="y-search-container">
+                  <input type="text" placeholder="بحث" class="y-search-input">
+                  <i class="fa-solid fa-magnifying-glass y-search-icon"></i>
+              </div>
+              <button class="btn-filter">بحث</button>
+          </div>
+
+          <div class="y-filter-group">
+              <div class="custom-dropdown">
+                  <div class="dropdown-trigger btn-white">
+                      <span>نفذ الأمر</span>
+                      <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+                  </div>
+                  <ul class="dropdown-options">
+                      <li data-value="activate">تفعيل</li>
+                      <li data-value="deactivate">تعطيل</li>
+                      <li data-value="update">تحديث</li>
+                      <li data-value="delete">حذف</li>
+                  </ul>
+              </div>
+              <button class="btn-filter">تطبيق</button>
+          </div>
+      </div>
+
+      <div class="white-card">
+          <div class="list-header">
+              <div class="col-plugin">
+                  <input type="checkbox" class="custom-checkbox header-checkbox" id="selectAllAddons">
+                  <span>إضافة</span>
+              </div>
+              <div class="col-desc">
+                  <span>الوصف</span>
+              </div>
+          </div>
+
+          <div class="plugin-item">
+              <div class="plugin-main-info">
+                  <div class="check-col">
+                      <input type="checkbox" class="custom-checkbox">
+                  </div>
+                  <div class="info-col">
+                      <h3 class="plugin-name">Code Snippets</h3>
+                      <div class="plugin-actions">
+                          <a href="#">Settings</a>
+                          <span class="sep">|</span>
+                          <a href="#">Snippets</a>
+                          <span class="sep">|</span>
+                          <a href="#" class="danger">تعطيل</a>
+                          <span class="sep">|</span>
+                          <a href="#" class="upgrade">upgrade to pro</a>
+                      </div>
+                  </div>
+              </div>
+              <div class="plugin-desc-info">
+                  <p class="desc-text">
+                      An easy, clean and simple way to run code snippets on your site. No need to edit to your
+                      theme's functions.php file again
+                  </p>
+                  <div class="meta-row">
+                      <span class="copy-of">النسخة 3.9.3</span>
+                      <span class="sep">|</span>
+                      <span>بواسطة <a href="#">Code Snippets Pro</a></span>
+                      <span class="sep">|</span>
+                      <a href="#">عرض التفاصيل</a>
+                      <span class="sep">|</span>
+                      <a href="#">Community</a>
+                      <span class="sep">|</span>
+                      <a href="#">Docs and Support</a>
+                  </div>
+              </div>
+          </div>
+
+          <div class="plugin-item">
+              <div class="plugin-main-info">
+                  <div class="check-col">
+                      <input type="checkbox" class="custom-checkbox">
+                  </div>
+                  <div class="info-col">
+                      <h3 class="plugin-name">Code Snippets</h3>
+                      <div class="plugin-actions">
+                          <a href="#">Settings</a>
+                          <span class="sep">|</span>
+                          <a href="#">Snippets</a>
+                          <span class="sep">|</span>
+                          <a href="#" class="danger">تعطيل</a>
+                          <span class="sep">|</span>
+                          <a href="#" class="upgrade">upgrade to pro</a>
+                      </div>
+                  </div>
+              </div>
+              <div class="plugin-desc-info">
+                  <p class="desc-text">
+                      An easy, clean and simple way to run code snippets on your site. No need to edit to your
+                      theme's functions.php file again
+                  </p>
+                  <div class="meta-row">
+                      <span class="copy-of">النسخة 3.9.3</span>
+                      <span class="sep">|</span>
+                      <span>بواسطة <a href="#">Code Snippets Pro</a></span>
+                      <span class="sep">|</span>
+                      <a href="#">عرض التفاصيل</a>
+                      <span class="sep">|</span>
+                      <a href="#">Community</a>
+                      <span class="sep">|</span>
+                      <a href="#">Docs and Support</a>
+                  </div>
+              </div>
+          </div>
+
+          <div class="plugin-item">
+              <div class="plugin-main-info">
+                  <div class="check-col">
+                      <input type="checkbox" class="custom-checkbox">
+                  </div>
+                  <div class="info-col">
+                      <h3 class="plugin-name">Code Snippets</h3>
+                      <div class="plugin-actions">
+                          <a href="#">Settings</a>
+                          <span class="sep">|</span>
+                          <a href="#">Snippets</a>
+                          <span class="sep">|</span>
+                          <a href="#" class="danger">تعطيل</a>
+                          <span class="sep">|</span>
+                          <a href="#" class="upgrade">upgrade to pro</a>
+                      </div>
+                  </div>
+              </div>
+              <div class="plugin-desc-info">
+                  <p class="desc-text">
+                      An easy, clean and simple way to run code snippets on your site. No need to edit to your
+                      theme's functions.php file again
+                  </p>
+                  <div class="meta-row">
+                      <span class="copy-of">النسخة 3.9.3</span>
+                      <span class="sep">|</span>
+                      <span>بواسطة <a href="#">Code Snippets Pro</a></span>
+                      <span class="sep">|</span>
+                      <a href="#">عرض التفاصيل</a>
+                      <span class="sep">|</span>
+                      <a href="#">Community</a>
+                      <span class="sep">|</span>
+                      <a href="#">Docs and Support</a>
+                  </div>
+              </div>
+          </div>
+
+          <div class="plugin-item">
+              <div class="plugin-main-info">
+                  <div class="check-col">
+                      <input type="checkbox" class="custom-checkbox">
+                  </div>
+                  <div class="info-col">
+                      <h3 class="plugin-name">Code Snippets</h3>
+                      <div class="plugin-actions">
+                          <a href="#">Settings</a>
+                          <span class="sep">|</span>
+                          <a href="#">Snippets</a>
+                          <span class="sep">|</span>
+                          <a href="#" class="danger">تعطيل</a>
+                          <span class="sep">|</span>
+                          <a href="#" class="upgrade">upgrade to pro</a>
+                      </div>
+                  </div>
+              </div>
+              <div class="plugin-desc-info">
+                  <p class="desc-text">
+                      An easy, clean and simple way to run code snippets on your site. No need to edit to your
+                      theme's functions.php file again
+                  </p>
+                  <div class="meta-row">
+                      <span class="copy-of">النسخة 3.9.3</span>
+                      <span class="sep">|</span>
+                      <span>بواسطة <a href="#">Code Snippets Pro</a></span>
+                      <span class="sep">|</span>
+                      <a href="#">عرض التفاصيل</a>
+                      <span class="sep">|</span>
+                      <a href="#">Community</a>
+                      <span class="sep">|</span>
+                      <a href="#">Docs and Support</a>
+                  </div>
+              </div>
+          </div>
+
+          <div class="plugin-item">
+              <div class="plugin-main-info">
+                  <div class="check-col">
+                      <input type="checkbox" class="custom-checkbox">
+                  </div>
+                  <div class="info-col">
+                      <h3 class="plugin-name">Code Snippets</h3>
+                      <div class="plugin-actions">
+                          <a href="#">Settings</a>
+                          <span class="sep">|</span>
+                          <a href="#">Snippets</a>
+                          <span class="sep">|</span>
+                          <a href="#" class="danger">تعطيل</a>
+                          <span class="sep">|</span>
+                          <a href="#" class="upgrade">upgrade to pro</a>
+                      </div>
+                  </div>
+              </div>
+              <div class="plugin-desc-info">
+                  <p class="desc-text">
+                      An easy, clean and simple way to run code snippets on your site. No need to edit to your
+                      theme's functions.php file again
+                  </p>
+                  <div class="meta-row">
+                      <span class="copy-of">النسخة 3.9.3</span>
+                      <span class="sep">|</span>
+                      <span>بواسطة <a href="#">Code Snippets Pro</a></span>
+                      <span class="sep">|</span>
+                      <a href="#">عرض التفاصيل</a>
+                      <span class="sep">|</span>
+                      <a href="#">Community</a>
+                      <span class="sep">|</span>
+                      <a href="#">Docs and Support</a>
+                  </div>
+              </div>
+          </div>
+
+          <div class="plugin-item">
+              <div class="plugin-main-info">
+                  <div class="check-col">
+                      <input type="checkbox" class="custom-checkbox">
+                  </div>
+                  <div class="info-col">
+                      <h3 class="plugin-name">Code Snippets</h3>
+                      <div class="plugin-actions">
+                          <a href="#">Settings</a>
+                          <span class="sep">|</span>
+                          <a href="#">Snippets</a>
+                          <span class="sep">|</span>
+                          <a href="#" class="danger">تعطيل</a>
+                          <span class="sep">|</span>
+                          <a href="#" class="upgrade">upgrade to pro</a>
+                      </div>
+                  </div>
+              </div>
+              <div class="plugin-desc-info">
+                  <p class="desc-text">
+                      An easy, clean and simple way to run code snippets on your site. No need to edit to your
+                      theme's functions.php file again
+                  </p>
+                  <div class="meta-row">
+                      <span class="copy-of">النسخة 3.9.3</span>
+                      <span class="sep">|</span>
+                      <span>بواسطة <a href="#">Code Snippets Pro</a></span>
+                      <span class="sep">|</span>
+                      <a href="#">عرض التفاصيل</a>
+                      <span class="sep">|</span>
+                      <a href="#">Community</a>
+                      <span class="sep">|</span>
+                      <a href="#">Docs and Support</a>
+                  </div>
+              </div>
+          </div>
+
+      </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="../../js/y-app-init.js"></script>
+  <script src="../../js/checkbox.js"></script>
+  <script src="../../js/dropdown.js"></script>
+</body>
+
+</html>

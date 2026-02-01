@@ -126,6 +126,16 @@
     border-bottom: none;
 }
 
+.tag-badge {
+    display: inline-block;
+    padding: var(--y-space-2) var(--y-space-8);
+    border-radius: var(--y-radius-s);
+    background-color: transparent;
+    color: var(--y-color-txt);
+    border: 1px solid var(--y-color-border);
+    font-size: var(--font-xs);
+    margin-left: var(--y-space-4);
+}
 .custom-checkbox {
     appearance: none;
     -webkit-appearance: none;

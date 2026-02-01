@@ -3,5 +3,15 @@
 <button class="main-button">{{ text }}</button>
 <button class="black-outline-button">{{ text }}</button>
 
+<div class="y-u-flex {y-u-justify-end|y-u-justify-start} y-u-gap-8 y-u-items-center y-u-flex-wrap">
+    <button id="{save-btn-id}" class="main-button">
+        {save-text}
+        <i class="fa-solid fa-save"></i>
+    </button>
+    <button id="{cancel-btn-id}" class="black-outline-button" data-confirm-reset="true">
+        {cancel-text}
+    </button>
+</div>
+
 <!-- the related css file is buttons.css -->
 <link rel="stylesheet" href="../../components/buttons.css">

@@ -180,6 +180,7 @@ section h2 {
   width: 100%;
   margin: 0 auto;
   min-width: 0;
+  margin-bottom: var(--y-space-32);
 }
 
 

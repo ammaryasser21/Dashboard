@@ -80,7 +80,7 @@ canvas {
   justify-content: space-between;
 }
 .y-u-justify-end {
-  justify-content: flex-end;
+  justify-content: flex-end !important;
 }
 .y-u-flex-col {
   flex-direction: column;
@@ -145,18 +145,10 @@ canvas {
 }
 
 .y-u-grid-auto {
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
 }
 
-.y-u-grid-flow-row {
-  grid-auto-flow: row;
-}
-.y-u-grid-flow-col {
-  grid-auto-flow: column;
-}
-.y-u-grid-flow-dense {
-  grid-auto-flow: dense;
-}
+
 
 .y-u-place-items-start {
   place-items: start;
@@ -318,35 +310,38 @@ canvas {
 }
 
 .y-u-mx-auto {
-  margin-inline: auto;
+  margin-inline: auto !important;
 }
 .y-u-mx-8 {
-  margin-inline: var(--y-space-8);
+  margin-inline: var(--y-space-8) !important;
 }
 .y-u-mx-16 {
-  margin-inline: var(--y-space-16);
+  margin-inline: var(--y-space-16) !important;
 }
 .y-u-my-8 {
-  margin-block: var(--y-space-8);
+  margin-block: var(--y-space-8) !important;
 }
 .y-u-my-16 {
-  margin-block: var(--y-space-16);
+  margin-block: var(--y-space-16) !important;
 }
 
 .y-u-m-b-0 {
-  margin-bottom: var(--y-space-0);
+  margin-bottom: var(--y-space-0) !important;
 }
 .y-u-m-b-4 {
-  margin-bottom: var(--y-space-4);
+  margin-bottom: var(--y-space-4) !important;
 }
 .y-u-m-b-8 {
-  margin-bottom: var(--y-space-8);
+  margin-bottom: var(--y-space-8) !important;
 }
 .y-u-m-b-16 {
-  margin-bottom: var(--y-space-16);
+  margin-bottom: var(--y-space-16) !important;
 }
 .y-u-m-b-24 {
-  margin-bottom: var(--y-space-24);
+  margin-bottom: var(--y-space-24) !important;
+}
+.y-u-m-b-32 {
+  margin-bottom: var(--y-space-32) !important;
 }
 .y-u-m-t-4 {
   margin-top: var(--y-space-4);
@@ -609,6 +604,9 @@ canvas {
 .danger{
   color: var(--y-color-danger);
 }
+.grey{
+  color: var(--y-color-muted);
+}
 /*bg colors*/
 .bg-green{
   background: var(--y-dash-subtle-success);
@@ -624,4 +622,40 @@ canvas {
 }
 .bg-danger{
   background: var(--y-dash-subtle-danger);
+}
+.bg-grey{
+  background: var(--y-color-header-sidebar);
+}
+.y-u-font-b {
+  font-weight: var(--y-text-bold);
+}
+.y-u-font-m {
+  font-weight: var(--y-text-medium);
+}
+.y-u-font-n {
+  font-weight: var(--y-text-normal);
+}
+.y-u-font-l {
+  font-weight: var(--y-text-light);
+}
+.y-u-font-xs {
+  font-size: var(--font-xs);
+}
+.y-u-font-s {
+  font-size: var(--font-s);
+}
+.y-u-font-m {
+  font-size: var(--font-m);
+}
+.y-u-font-l {
+  font-size: var(--font-l);
+}
+.y-u-font-xl {
+  font-size: var(--font-xl);
+}
+.y-u-font-xxl {
+  font-size: var(--font-xxl);
+}
+.y-u-font-xxxl {
+  font-size: var(--font-xxxl);
 }

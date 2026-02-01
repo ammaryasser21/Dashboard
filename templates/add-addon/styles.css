@@ -1,0 +1,105 @@
+.add-addon-dashboard .addon-controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--y-space-16);
+    margin-bottom: var(--y-space-32);
+}
+
+.add-addon-dashboard .search-wrapper {
+    position: relative;
+}
+
+.add-addon-dashboard .search-wrapper .form-input {
+    padding-right: var(--y-space-40);
+    max-width: 400px;
+}
+
+.add-addon-dashboard .search-wrapper i {
+    position: absolute;
+    top: 50%;
+    right: var(--y-space-16);
+    transform: translateY(-50%);
+    color: var(--y-color-muted);
+    pointer-events: none;
+}
+
+
+.add-addon-dashboard .addon-controls .btn-filter {
+    padding: var(--y-space-10) var(--y-space-24);
+}
+
+
+.add-addon-dashboard .addons-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--y-space-24);
+}
+
+@media (max-width: 768px) {
+    .add-addon-dashboard .addons-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .add-addon-dashboard .addon-controls {
+        flex-wrap: wrap;
+        align-items: stretch;
+        justify-content: flex-start;
+    }
+}
+
+
+.add-addon-dashboard .addon-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+}
+
+.add-addon-dashboard .addon-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: var(--y-space-16);
+    gap: var(--y-space-16);
+}
+
+.add-addon-dashboard .addon-title {
+    max-width: 300px;
+    font-size: var(--font-l);
+    font-weight: var(--y-text-bold);
+    color: var(--y-color-txt);
+    line-height: 1.4;
+}
+
+.add-addon-dashboard .addon-logo {
+    width: var(--y-space-80);
+    height: var(--y-space-80);
+    background-color: var(--y-color-txt);
+    border-radius: var(--y-radius-s);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--y-color-white);
+    font-size: var(--font-xxxl);
+    font-family: serif;
+    flex-shrink: 0;
+}
+
+.add-addon-dashboard .addon-desc {
+    font-size: var(--font-s);
+    color: var(--y-color-txt);
+    line-height: 1.6;
+    margin-bottom: var(--y-space-24);
+}
+
+
+
+@media (max-width: 480px) {
+    .add-addon-dashboard .addon-title {
+        font-size: var(--font-s);
+    }
+    .add-addon-dashboard .addon-desc {
+        font-size: var(--font-xs);
+        margin-bottom: var(--y-space-16);
+    }
+}

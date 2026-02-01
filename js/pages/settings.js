@@ -1,19 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('.zone-checkbox').forEach(box => {
-        box.addEventListener('change', (e) => {
-            const statusBadge = e.target.closest('.zone-item').querySelector('.zone-status');
-            if (e.target.checked) {
-                statusBadge.classList.remove('inactive');
-                statusBadge.classList.add('active');
-                statusBadge.textContent = 'مفعل';
-            } else {
-                statusBadge.classList.remove('active');
-                statusBadge.classList.add('inactive');
-                statusBadge.textContent = 'غير مفعل';
-            }
-        });
-    });
-    
+
     const settingsForm = document.querySelector('#settingsForm');
     const saveBtn = document.getElementById('saveGeneralSettingsBtn');
     const cancelBtn = document.getElementById('cancelGeneralSettingsBtn');

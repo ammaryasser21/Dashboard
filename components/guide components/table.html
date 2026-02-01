@@ -5,6 +5,10 @@
                 <th><input type="checkbox" class="custom-checkbox" id="selectAllTags"></th>
                 <th> {{ column1 }}</th>
                 <th> {{ column2 }}</th>
+                <th> {{ column3 }}</th>
+                <th> {{ column4 }}</th>
+                <th> {{ column5 }}</th>
+                <th> {{ column6 }}</th>
             </tr>
         </thead>
         <tbody>
@@ -19,6 +23,10 @@
                         {{ value4 }}
                     </span>
                 </td>
+                <td>
+                    <span class="tag-badge"> {{ value3 }}</span>
+                </td>
+                <td> <div class="{class-name}">{{ value5 }}</div> </td>
                 <td>
                     <div class="actions-cell action-{icons-colored | icons-muted | text-icon-muted}">
                         <button type="button" class="action-btn action-{view | edit | delete}" aria-label="{view | edit | delete}">

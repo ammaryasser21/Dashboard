@@ -28,7 +28,6 @@
 .chart-canvas-wrapper canvas {
     display: block;
     width: 100%;
-    min-width: 700px;
 }
 
 @media (max-width: 768px) {

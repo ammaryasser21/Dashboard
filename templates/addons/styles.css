@@ -1,0 +1,146 @@
+.addons-dashboard .btn-white {
+    width: 170px;
+    justify-content: space-between;
+}
+
+.addons-dashboard .list-header {
+    display: flex;
+    padding: var(--y-space-12);
+    border-bottom: 1px solid var(--y-color-border-white);
+    font-weight: var(--y-text-bold);
+    font-size: var(--font-s);
+}
+
+.addons-dashboard .col-plugin {
+    flex: 0 0 35%;
+
+    display: flex;
+    align-items: center;
+    gap: var(--y-space-8);
+}
+
+.addons-dashboard .col-desc {
+    flex: 1;
+    padding-right: var(--y-space-16);
+}
+
+
+.addons-dashboard .plugin-item {
+    display: flex;
+    padding: var(--y-space-16) var(--y-space-12);
+    border-bottom: 1px solid var(--y-color-surface);
+}
+
+.addons-dashboard .plugin-item:last-child {
+    border-bottom: none;
+}
+
+
+.addons-dashboard .plugin-main-info {
+    flex: 0 0 35%;
+    display: flex;
+    align-items: center;
+    gap: var(--y-space-8);
+}
+
+.addons-dashboard .check-col {
+    padding-top: var(--y-space-4);
+}
+
+.addons-dashboard .info-col {
+    display: flex;
+    flex-direction: column;
+    gap: var(--y-space-4);
+}
+
+.addons-dashboard .plugin-name {
+    font-size: var(--font-s);
+    font-weight: var(--y-text-bold);
+    color: var(--y-color-txt);
+    margin: var(--y-space-0);
+}
+
+.addons-dashboard .plugin-actions {
+    display: flex;
+    gap: var(--y-space-4);
+    font-size: var(--font-xs);
+    flex-wrap: wrap;
+}
+
+.addons-dashboard .plugin-actions a {
+    text-decoration: none;
+    color: var(--y-dash-txt);
+}
+
+.addons-dashboard .plugin-actions a.danger {
+    color: var(--y-color-txt);
+}
+
+.addons-dashboard .plugin-actions .sep {
+    color: var(--y-color-border-white);
+}
+
+
+.addons-dashboard .plugin-desc-info {
+    flex: 1;
+    padding-right: var(--y-space-16);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--y-space-8);
+}
+
+.addons-dashboard .desc-text {
+    font-size: var(--font-s);
+    color: var(--y-color-txt);
+    line-height: 1.5;
+    margin: var(--y-space-0);
+}
+
+.addons-dashboard .meta-row {
+    font-size: var(--font-xs);
+    color: var(--y-color-txt);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--y-space-4);
+}
+
+.addons-dashboard .meta-row a {
+    color: var(--y-color-addons-info);
+    text-decoration: none;
+}
+
+.addons-dashboard .meta-row .copy-of {
+    font-weight: var(--y-text-bold);
+}
+
+.addons-dashboard .meta-row .sep {
+    color: var(--y-color-txt);
+}
+
+
+
+@media (max-width: 768px) {
+    .addons-dashboard .white-card {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .addons-dashboard .list-header,
+    .addons-dashboard .plugin-item {
+        min-width: 600px;
+    }
+
+    .addons-dashboard .plugin-name {
+        font-size: 0.85rem;
+    }
+
+    .addons-dashboard .desc-text {
+        font-size: 0.8rem;
+    }
+
+    .addons-dashboard .meta-row,
+    .addons-dashboard .plugin-actions {
+        font-size: 0.75rem;
+    }
+}

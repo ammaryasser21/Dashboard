@@ -2,143 +2,268 @@
 <html lang="ar" dir="rtl">
 
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>الإعدادات - Dashboard</title>
-    <link rel="manifest" href="../manifest.json" />
-    <link rel="icon" href="../../assets/icon.png" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الإعدادات - Dashboard</title>
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="icon" href="../../assets/icon.png" />
 
-    <link rel="stylesheet" href="../../base/reset.css" />
-    <link rel="stylesheet" href="../../base/tokens.css" />
-    <link rel="stylesheet" href="../../base/utilities.css" />
-    <link rel="stylesheet" href="../../base/typography.css" />
+  <link rel="stylesheet" href="../../base/reset.css" />
+  <link rel="stylesheet" href="../../base/tokens.css" />
+  <link rel="stylesheet" href="../../base/utilities.css" />
+  <link rel="stylesheet" href="../../base/typography.css" />
 
-    <link rel="stylesheet" href="../../components/header.css" />
-    <link rel="stylesheet" href="../../components/sidebar.css" />
-    <link rel="stylesheet" href="../../components/page-header.css" />
-    <link rel="stylesheet" href="../../components/cards.css" />
-    <link rel="stylesheet" href="../../components/buttons.css" />
-    <link rel="stylesheet" href="../../components/file-upload.css" />
-    <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="../../components/header.css" />
+  <link rel="stylesheet" href="../../components/sidebar.css" />
+  <link rel="stylesheet" href="../../components/page-header.css" />
+  <link rel="stylesheet" href="../../components/cards.css" />
+  <link rel="stylesheet" href="../../components/buttons.css" />
+  <link rel="stylesheet" href="../../components/forms.css" />
+  <link rel="stylesheet" href="../../components/filter.css" />
+  <link rel="stylesheet" href="../../components/status.css" />
+  <link rel="stylesheet" href="../../components/file-upload.css" />
+  <link rel="stylesheet" href="./styles.css" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 </head>
 
 <body>
-    <y-navbar></y-navbar>
+  <y-navbar></y-navbar>
 
-    <main class="y-sidebar-layout settings-page">
-        <y-sidebar></y-sidebar>
-        <div class="main-content">
-            <div class="page-container">
-                <div class="page-header">
-                    <div class="page-header-content">
-                        <h1 class="page-title">الإعدادات</h1>
-                        <p class="page-subtitle">قم بإدارة وتخصيص إعدادات متجرك الإلكتروني</p>
-                    </div>
-                    <div class="page-header-meta">
-                        <span class="page-date">الاثنين، 12 يناير 2026</span>
-                        <span class="page-update">آخر تحديث: منذ 10 دقائق</span>
-                    </div>
-                </div>
-                <div class="white-card">
-                    <h3 class="section-title">الإعدادات العامة</h3>
-                    
-                    <form id="settingsForm" class="settings-form">
-                        <div class="form-field">
-                            <label>اسم الموقع *</label>
-                            <input type="text" id="siteName" name="siteName" placeholder="Yamamah Store">
-                        </div>
-
-                        <div class="form-field">
-                            <label>الوصف</label>
-                            <input type="text" id="siteDesc" name="siteDesc" placeholder="وصف المتجر">
-                        </div>
-
-                        <div class="form-field">
-                            <label>أيقونة الموقع *</label>
-                            <div class="icon-upload-container">
-                                <div class="upload-box">
-                                    <input type="file" id="iconInput" name="siteIcon" accept="image/*" hidden>
-                                    <label for="iconInput" class="upload-label">
-                                        <div class="upload-content">
-                                            <i class="fa-solid fa-cloud-arrow-up"></i>
-                                            <span id="iconFileName">تغيير الأيقونة</span>
-                                        </div>
-                                        <span class="main-button mini-button">اختر ملف</span>
-                                    </label>
-                                </div>
-                                <div class="current-icon">
-                                    <img id="iconPreview" src="../../assets/icon.png" alt="Site Icon">
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="form-field">
-                            <label>عنوان الموقع *</label>
-                            <input type="text" id="siteUrl" name="siteUrl" placeholder="https://example.com">
-                        </div>
-
-                        <div class="form-field">
-                            <label>عنوان البريد الإلكتروني *</label>
-                            <input type="text" id="siteEmail" name="siteEmail" placeholder="admin@example.com">
-                        </div>
-
-                        <div class="form-actions">
-                            <button type="button" id="saveGeneralSettingsBtn" class="main-button">حفظ التغييرات</button>
-                            <button type="button" id="cancelGeneralSettingsBtn" class="black-outline-button">إلغاء</button>
-                        </div>
-                    </form>
-                </div>
-                <div class="white-card">
-                    <div class="title-and-subtitle">
-                      <h3 class="small-title">تواصل معنا</h3>
-                      <p class="small-subtitle">لإضافة أي شيء تواصل مع الدعم الفني</p>
-                    </div>
-                    <div class="addons-items">
-                      <div class="addon-item border-card">
-                        <div class="title-and-subtitle-parent">
-                          <i class="fa-solid fa-envelope green bg-green"></i>
-                          <div class="title-and-subtitle">
-                            <p class="small-subtitle"><strong>البريد الإلكتروني</strong></p>
-                            <p class="small-subtitle">Support@yamama.store.com</p>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="addon-item border-card">
-                        <div class="title-and-subtitle-parent">
-                          <i class="fa-solid fa-mobile-screen-button green bg-green"></i>
-                          <div class="title-and-subtitle">
-                            <p class="small-subtitle"><strong>رقم الهاتف</strong></p>
-                            <p class="small-subtitle">+966 50 123 4567</p>
-                            <p class="small-subtitle">السبت - الخميس، 9 صباحاً - 6 مساءً</p>
-                          </div>
-                        </div>
-                      </div>
-                      <div class="addon-item border-card">
-                        <div class="title-and-subtitle-parent">
-                          <i class="fa-solid fa-clock green bg-green"></i>
-                          <div class="title-and-subtitle">
-                            <p class="small-subtitle"><strong>ساعات العمل</strong></p>
-                            <p class="small-subtitle">9:00 ص - 6:00 م</p>
-                            <p class="small-subtitle">من السبت إلى الخميس</p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-            </div>
+  <main class="y-sidebar-layout settings-page">
+    <y-sidebar></y-sidebar>
+    <div class="main-content">
+      <div class="page-container y-u-m-b-32">
+        <div class="page-header">
+          <div class="page-header-content">
+            <h1 class="page-title">الإعدادات</h1>
+            <p class="page-subtitle">قم بإدارة وتخصيص إعدادات متجرك الإلكتروني</p>
+          </div>
+          <div class="page-header-meta">
+            <span class="page-date">الاثنين، 12 يناير 2026</span>
+            <span class="page-update">آخر تحديث: منذ 10 دقائق</span>
+          </div>
         </div>
-    </main>
+        <div class="y-u-grid y-u-grid-2 y-u-gap-16 y-u-items-stretch">
+          <div class="card white-card y-u-flex  y-u-flex-col y-u-justify-between">
+            <div class="card-header">
+              <h2 class="card-title">اعدادات اشتراكات المنصة</h2>
+              <button type="button" class="main-button">
+                <i class="fa-solid fa-plus"></i>
+                اضافة نوع جديد
+              </button>
+            </div>
+            <div class="y-u-flex y-u-flex-col y-u-gap-16">
+              <div class="form-row">
+                <div class="form-field">
+                  <label for="defaultSubscriptionDays">مدة الاشتراك الافتراضية (أيام)</label>
+                  <input type="number" id="defaultSubscriptionDays" value="30" min="1">
+                </div>
+                <div class="form-field">
+                  <label for="gracePeriodDays">فترة السماح (أيام)</label>
+                  <input type="number" id="gracePeriodDays" value="30" min="0">
+                </div>
+              </div>
 
-    <script src="../../js/y-app-init.js"></script>
-    <script src="../../js/file-upload.js"></script>
-    <script src="../../js/validation.js"></script>
-    <script src="../../js/pages/settings.js"></script>
+              <div class="parent-switch">
+                <div class="status-text-container">
+                  <span class="status-text not-colored"
+                  data-active-text="تفعيل التجديد تلقائي"
+                  data-inactive-text="تعطيل التجديد تلقائي"></span>
+                  <div class="input-helper">تطبيق قواعد الحالة تلقائي  عند انتهاء الفاتورة</div>
+                </div>
+                
+                <label class="switch">
+                  <input type="checkbox" id="autoRenew" checked>
+                  <span class="slider round"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="card white-card y-u-flex  y-u-flex-col y-u-justify-between">
+            <h2 class="card-title y-u-m-b-32">قواعد باقات المتجر</h2>
+            <div class="y-u-flex y-u-flex-col y-u-gap-16 y-u-justify-end" >
+              <div class="parent-switch">
+                <span class="status-text not-colored" data-active-text="السماح بتعدد الباقات للمتجر الواحد"
+                  data-inactive-text="عدم السماح بتعدد الباقات للمتجر الواحد"></span>
+                <label class="switch">
+                  <input type="checkbox" id="multiPackages">
+                  <span class="slider round"></span>
+                </label>
+              </div>
+              <div class="parent-switch">
+                <span class="status-text not-colored" data-active-text="تنشيط المتجر تلقائيا عند الانشاء"
+                  data-inactive-text=" تعطيل المتجر تلقائيا عند الانشاء"></span>
+                <label class="switch">
+                  <input type="checkbox" id="autoActivateStore" checked>
+                  <span class="slider round"></span>
+                </label>
+              </div>
+              <div class="form-field">
+                <label for="packagePolicy">سياسة تغيير الباقة</label>
+                <div class="custom-dropdown">
+                  <div class="dropdown-trigger btn-white">
+                    <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+                    <span>الترقية الفورية مع دفع الفرق</span>
+                  </div>
+                  <ul class="dropdown-options">
+                    <li>الترقية الفورية مع دفع الفرق</li>
+                    <li>تأجيل الترقية لنهاية الفترة</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="card white-card y-u-flex  y-u-flex-col y-u-justify-between">
+            <h2 class="card-title y-u-m-b-32">الفواتير والمدفوعات</h2>
+            <div class="y-u-flex y-u-flex-col y-u-gap-16">
+              <div class="form-field">
+                <label for="invoicePaymentDays">فترة سداد الفاتورة (أيام)</label>
+                <input type="number" id="invoicePaymentDays" value="4" min="1">
+              </div>
+              <div class="parent-switch">
+                <div class="status-text-container">
+                  <span class="status-text not-colored"
+                  data-active-text="الموافقة اليدوية علي التحويلات"
+                  data-inactive-text="عدم الموافقة اليدوية علي التحويلات"></span>
+                  <div class="input-helper">يتطلب موافقة المدير علي التحويلات البنكية قبل التفعيل</div>
+                </div>
+                
+                <label class="switch">
+                  <input type="checkbox" id="autoRenew" checked>
+                  <span class="slider round"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="card white-card y-u-flex  y-u-flex-col y-u-justify-between">
+            <h2 class="card-title y-u-m-b-32">قواعد المستخدمين والمتاجر</h2>
+            <div class="y-u-flex y-u-flex-col y-u-gap-16">
+              <div class="form-field">
+                <label for="maxStoresPerUser">اقصى عدد المتاجر للمستخدم</label>
+                <input type="number" id="maxStoresPerUser" value="4" min="1">
+              </div>
+            <div class="form-row">
+              <div class="parent-switch">
+                <div class="status-text-container">
+                  <span class="status-text not-colored"
+                  data-active-text="حالة المستخدم"
+                  data-inactive-text="حالة المستخدم"></span>
+                  <div class="input-helper">نشط افتراضيا</div>
+                </div>
+                
+                <label class="switch">
+                  <input type="checkbox" id="autoRenew" checked>
+                  <span class="slider round"></span>
+                </label>
+              </div>
+              <div class="parent-switch">
+                <div class="status-text-container">
+                  <span class="status-text not-colored"
+                  data-active-text="تأكيد البريد"
+                  data-inactive-text="عدم تأكيد البريد"></span>
+                  <div class="input-helper">إلزامي للدخول</div>
+                </div>
+                
+                <label class="switch">
+                  <input type="checkbox" id="autoRenew" checked>
+                  <span class="slider round"></span>
+                </label>
+              </div>
+
+            </div>
+
+            </div>
+          </div>
+
+          <div class="card white-card y-u-flex  y-u-flex-col y-u-justify-between">
+            <h2 class="card-title y-u-m-b-32">تنبيهات النظام ولوحة التحكم</h2>
+            <div class="y-u-flex y-u-flex-col y-u-gap-16">
+              <div class="parent-switch">
+                <div class="status-text-container">
+                  <span class="status-text not-colored"
+                  data-active-text="عرض تنبيهات الديون المتأخرة"
+                  data-inactive-text="عدم عرض تنبيهات الديون المتأخرة"></span>
+                </div>
+                
+                <label class="switch">
+                  <input type="checkbox" id="autoRenew" checked>
+                  <span class="slider round"></span>
+                </label>
+              </div>
+              <div class="parent-switch">
+                <div class="status-text-container">
+                  <span class="status-text not-colored"
+                  data-active-text="إظهار المتاجر المنتهية في الرئيسية"
+                  data-inactive-text="عدم إظهار المتاجر المنتهية في الرئيسية"></span>
+                </div>
+                
+                <label class="switch">
+                  <input type="checkbox" id="expiredStoresHomepage" checked>
+                  <span class="slider round"></span>
+                </label>
+              </div>
+              <div class="form-field">
+                <label for="alertsPackagePolicy">سياسة تغيير الباقة</label>
+                <div class="custom-dropdown">
+                  <div class="dropdown-trigger btn-white">
+                    <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+                    <span>الترقية الفورية مع دفع الفرق</span>
+                  </div>
+                  <ul class="dropdown-options">
+                    <li>الترقية الفورية مع دفع الفرق</li>
+                    <li>تأجيل الترقية لنهاية الفترة</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card white-card y-u-flex  y-u-flex-col">
+            <h2 class="card-title y-u-m-b-32">قاموس حالات النظام (القراءة فقط)</h2>
+            <div class="y-u-grid y-u-grid-3 y-u-gap-16">
+              <span class="y-status-pill y-status-badge-dot y-status-delivered">تم السداد</span>
+              <span class="y-status-pill y-status-badge-dot y-status-disabled">قيد الانتظار</span>
+              <span class="y-status-pill y-status-badge-dot y-status-expired"> متأخر</span>
+              <span class="y-status-pill y-status-badge-dot y-status-active"> نشط </span>
+              <span class="y-status-pill y-status-badge-dot y-status-disabled"> غير نشط </span>
+              <span class="y-status-pill y-status-badge-dot y-status-expired"> منتهى</span>
+              <span class="y-status-pill y-status-badge-dot y-status-active"> نشط </span>
+              <span class="y-status-pill y-status-badge-dot y-status-disabled"> غير نشط </span>
+              <span class="y-status-pill y-status-badge-dot y-status-expired"> منتهى</span>
+              <span class="y-status-pill y-status-badge-dot y-status-active"> نشط </span>
+              <span class="y-status-pill y-status-badge-dot y-status-disabled"> غير نشط </span>
+              <span class="y-status-pill y-status-badge-dot y-status-expired"> منتهى</span>
+              <span class="y-status-pill y-status-badge-dot y-status-active"> نشط </span>
+              <span class="y-status-pill y-status-badge-dot y-status-disabled"> غير نشط </span>
+              <span class="y-status-pill y-status-badge-dot y-status-expired"> منتهى</span>
+            </div>
+          </div>
+
+        </div>
+        <div class="y-u-flex y-u-justify-end y-u-gap-8 y-u-items-center y-u-flex-wrap">
+          <button id="saveSettingsBtn" class="main-button">
+            حفظ التغييرات
+            <i class="fa-solid fa-save"></i>
+          </button>
+          <button id="cancelSettingsBtn" class="black-outline-button" data-confirm-reset="true">
+            إلغاء
+          </button>
+
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../../js/y-app-init.js"></script>
+  <script src="../../js/dropdown.js"></script>
+  <script src="../../js/file-upload.js"></script>
+  <script src="../../js/validation.js"></script>
+  <script src="../../js/pages/settings.js"></script>
 </body>
 
 </html>

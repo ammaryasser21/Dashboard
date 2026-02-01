@@ -25,6 +25,41 @@
   gap: 24px;
 }
 
+/* Network manager toggle — مدير الشبكة (between logo and search) */
+.network-manager-wrap {
+  flex-shrink: 0;
+}
+.network-manager-checkbox {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.network-manager-btn {
+  display: block;
+  padding: 10px 20px;
+  font-size: var(--font-s);
+  font-weight: var(--y-text-bold);
+  color: var(--y-color-txt);
+  border: 1px solid var(--y-color-border);
+  border-radius: var(--y-radius-s);
+  cursor: pointer;
+  text-align: center;
+  transition: var(--y-transition);
+  font-family: var(--y-font-sans);
+  white-space: nowrap;
+}
+.network-manager-btn:hover {
+  background: var(--y-color-border-white);
+  border-color: var(--y-color-border);
+}
+.network-manager-wrap:has(.network-manager-checkbox:checked) .network-manager-btn {
+  background: var(--y-color-primary);
+  color: var(--y-color-white);
+  border-color: var(--y-color-primary);
+}
+
 .header-logo img {
   height: 80px;
   object-fit: contain;

@@ -1,0 +1,29 @@
+
+
+<!-- file upload -->
+<div class="form-field">
+    <label>{label}</label>
+    <div class="y-file-upload" data-file-upload data-max-size="10">
+        <input type="file" id="{id}" name="{name}" accept="{accept | image/* | video/* | audio/* | application/* | text/* | pdf | doc | docx | xls | xlsx | ppt | pptx | zip | rar | tar | gz | bz2 | 7z | pdf | doc | docx | xls | xlsx | ppt | pptx | zip | rar | tar | gz | bz2 | 7z}">
+        <label for="{id}" class="y-file-upload__drop">
+            <div class="y-file-upload__icon">
+                <i class="fa-regular fa-{icon | image | video | audio | application | text | pdf | doc | docx | xls | xlsx | ppt | pptx | zip | rar | tar | gz | bz2 | 7z}"></i>
+            </div>
+            <div class="y-file-upload__text">
+                <span class="primary-text">{text | اختر ملف | اختر صورة | اختر ملف | اختر صورة}</span> أو اسحبها هنا
+            </div>
+        </label>
+        <div class="y-file-upload__meta">
+            <span class="y-file-upload__name" data-file-name>{لم يتم اختيار ملف}</span>
+            <button type="button" class="y-file-upload__remove" data-file-remove>{delete-text | حذف}</button>
+        </div>
+    </div>
+  </div>
+
+  <!-- the related css file is forms.css -->
+  <link rel="stylesheet" href="../../components/forms.css">
+  <!-- the related css file is file-upload.css -->
+<link rel="stylesheet" href="../../components/file-upload.css">
+
+<!-- the related js file is file-upload.js -->
+<script src="../../js/file-upload.js"></script>

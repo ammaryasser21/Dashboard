@@ -213,6 +213,29 @@
     });
   };
 
+  const wireNetworkManagerToggle = () => {
+    const checkbox = document.getElementById("networkManagerToggle");
+    const sidebar = document.querySelector("#mainSidebar");
+    const label = document.querySelector(".network-manager-btn");
+    if (!checkbox || !sidebar) return;
+
+    const applyMode = () => {
+      const active = checkbox.checked;
+      sidebar.classList.toggle("network-mode", active);
+      if (label) label.setAttribute("aria-pressed", active);
+      localStorage.setItem("sidebar-network-mode", active ? "true" : "false");
+    };
+
+    const stored = localStorage.getItem("sidebar-network-mode");
+    if (stored === "true") {
+      checkbox.checked = true;
+      sidebar.classList.add("network-mode");
+      if (label) label.setAttribute("aria-pressed", "true");
+    }
+
+    checkbox.addEventListener("change", applyMode);
+  };
+
   const wireSidebarSubmenus = (root = document) => {
     const submenuToggles = root.querySelectorAll(".submenu-toggle");
 
@@ -311,6 +334,7 @@
       wireSidebarToggle(sidebarHost);
       wireSidebarSubmenus(sidebarHost);
     }
+    wireNetworkManagerToggle();
 
     wireSearchToggle(document);
     addSearchCloseHandlers();

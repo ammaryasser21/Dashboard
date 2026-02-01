@@ -19,6 +19,10 @@
   <link rel="stylesheet" href="../../components/charts.css" />
   <link rel="stylesheet" href="../../components/page-header.css" />
   <link rel="stylesheet" href="../../components/tables.css" />
+  <link rel="stylesheet" href="../../components/status-cards.css" />
+  <link rel="stylesheet" href="../../components/status.css" />
+  <link rel="stylesheet" href="../../components/cards.css" />
+
   <link rel="stylesheet" href="./styles.css" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -45,14 +49,216 @@
           </div>
         </div>
 
+        <div class="stats-cards three-cards">
+          <div class="stat-card">
+            <div class="stat-info">
+              <h3 class="stat-label">اجمالى المستخدمين</h3>
+              <div class="stat-value green">1248</div>
+            </div>
+            <div class="stat-icon-container green">
+              <i class="fa-solid fa-user"></i>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-info">
+              <h3 class="stat-label">إجمالى المتاجر</h3>
+              <div class="stat-value green">3567</div>
+            </div>
+            <div class="stat-icon-container green">
+              <i class="fa-solid fa-store"></i>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-info">
+              <h3 class="stat-label">الإشتراكات النشطة</h3>
+              <div class="stat-value green">892</div>
+            </div>
+            <div class="stat-icon-container green">
+              <i class="fa-solid fa-user-check"></i>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-info">
+              <h3 class="stat-label">الإشتراكات المنتهية</h3>
+              <div class="stat-value danger">156</div>
+            </div>
+            <div class="stat-icon-container danger">
+              <i class="fa-solid fa-user-slash"></i>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-info">
+              <h3 class="stat-label">إجمالى المدفوعات</h3>
+              <div class="stat-value green">245,560 ر.س</div>
+            </div>
+            <div class="stat-icon-container green">
+              <i class="fa-solid fa-money-bill"></i>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-info">
+              <h3 class="stat-label">مدفوعات متأخرة</h3>
+              <div class="stat-value warning">23</div>
+            </div>
+            <div class="stat-icon-container warning">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="y-u-grid y-u-grid-3 y-u-gap-16 y-u-items-stretch">
+          <div class="card white-card">
+            <h2 class="card-title y-u-m-b-32">حالة الإشتراكات</h2>
+            <div class="chart-canvas-wrapper">
+              <canvas id="subscriptions-pie-chart"></canvas>
+            </div>
+          </div>
+          <div class="card white-card">
+            <h2 class="card-title y-u-m-b-32">حالة المدفوعات</h2>
+            <div class="chart-canvas-wrapper">
+              <canvas id="payments-bar-chart"></canvas>
+            </div>
+          </div>
+          <div class="card white-card">
+            <h2 class="card-title y-u-m-b-32"> رؤى سريعة</h2>
+            <div class="notes muted-text">
+              <div class="note warning">
+              <i class="fa-solid fa-exclamation-triangle"></i>
+                <span>12 اشتراك  على وشك الإنتهاء خلال ال7 أيام القادمة</span>
+              </div>
+              <div class="note success">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>نمو 15% في الاشتراكات الجديدة مقارنة بالشهر الماضي</span>
+              </div>
+              <div class="note info">
+                <i class="fa-solid fa-info-circle"></i>
+                <span>متوسط الإيرادات لكل مستخدم 200 ر.س</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card white-card">
+          <h2 class="card-title y-u-m-b-32">تنبيهات وإجراءات مطلوبة</h2>
+          <div class="links y-u-grid y-u-grid-2 y-u-gap-16">
+            <a href="#" class="action-link-card danger">
+              <div class="action-link-content">
+                <h3 class="action-link-title">
+                  <i class="fa-solid fa-clock action-link-icon"></i>
+                  مدفوعات متأخرة 
+                </h3>
+                <p class="action-link-subtitle">أكثر من 7 أيام تأخير</p>
+              </div>
+              <i class="fa-solid fa-chevron-left action-link-arrow" aria-hidden="true"></i>
+              <div class="action-link-badge">12</div>
+            </a>
+            <a href="#" class="action-link-card danger">
+              <div class="action-link-content">
+                <h3 class="action-link-title">
+                  <i class="fa-solid fa-bell action-link-icon"></i>
+                  اشتراكات منتهية 
+                </h3>
+                <p class="action-link-subtitle">تحتاج إلى متابعة وتجديد</p>
+              </div>
+              <i class="fa-solid fa-chevron-left action-link-arrow" aria-hidden="true"></i>
+              <div class="action-link-badge">24</div>
+            </a>
+            <a href="#" class="action-link-card warning">
+              <div class="action-link-content">
+                <h3 class="action-link-title">
+                  <i class="fa-solid fa-users action-link-icon"></i>
+                  مستخدمين لديهم مشاكل 
+                </h3>
+                <p class="action-link-subtitle">أكثر من متجر بحالة غير طبيعية</p>
+              </div>
+              <i class="fa-solid fa-chevron-left action-link-arrow" aria-hidden="true"></i>
+              <div class="action-link-badge">5</div>
+            </a>
+            <a href="#" class="action-link-card warning">
+              <div class="action-link-content">
+                <h3 class="action-link-title">
+                  <i class="fa-solid fa-store action-link-icon"></i>
+                  متاجر بدون باقة 
+                </h3>
+                <p class="action-link-subtitle">لا توجد باقة مفعلة</p>
+              </div>
+              <i class="fa-solid fa-chevron-left action-link-arrow" aria-hidden="true"></i>
+              <div class="action-link-badge">8</div>
+            </a>
+          </div>
+        </div>
+        <div class="card white-card">
+          <h2 class="card-title y-u-m-b-32">النشاط الأخير</h2>
+          <div class="activity-list">
+            <div class="activity-item">
+              <div class="activity-icon green">
+                <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
+              </div>
+              <div class="activity-body">
+                <h3 class="activity-title">إشتراك جديد</h3>
+                <p class="activity-desc">أحمد محمد اشترك في الباقة الشهرية</p>
+              </div>
+              <span class="activity-time">منذ 15 دقيقة</span>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon orange">
+                <i class="fa-solid fa-store" aria-hidden="true"></i>
+              </div>
+              <div class="activity-body">
+                <h3 class="activity-title">متجر جديد</h3>
+                <p class="activity-desc">فاطمة على أضافت متجر "الأناقة للأزياء"</p>
+              </div>
+              <span class="activity-time">منذ ساعة</span>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon blue">
+                <i class="fa-solid fa-box" aria-hidden="true"></i>
+              </div>
+              <div class="activity-body">
+                <h3 class="activity-title">تعديل باقة</h3>
+                <p class="activity-desc">تم ترقية الباقة المتقدمة للباقة الاساسية</p>
+              </div>
+              <span class="activity-time">منذ ساعتين</span>
+            </div>
+            <div class="activity-item">
+              <div class="activity-icon green">
+                <i class="fa-solid fa-credit-card" aria-hidden="true"></i>
+              </div>
+              <div class="activity-body">
+                <h3 class="activity-title">دفعة جديدة</h3>
+                <p class="activity-desc">تم تسجيل دفعة 500 ر.س من خالد العمري</p>
+              </div>
+              <span class="activity-time">منذ 3 ساعات</span>
+            </div>
+          </div>
+        </div>
+
+
 
 
       </div>
     </div>
   </main>
 
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="../../js/y-app-init.js"></script>
   <script src="../../js/dropdown.js"></script>
+  <script src="../../js/pages/dashboard.js"></script>
 </body>
 
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
