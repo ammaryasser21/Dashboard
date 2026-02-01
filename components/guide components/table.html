@@ -2,18 +2,28 @@
     <table class="custom-table">
         <thead>
             <tr>
-                <th><input type="checkbox" class="custom-checkbox" id="selectAllTags"></th>
-                <th> {{ column1 }}</th>
+                <th>
+                    <div>
+                        <input type="checkbox" class="custom-checkbox" id="selectAllTags">
+                        <span> {{ column1 }} </span>
+                    </div>
+                </th>
                 <th> {{ column2 }}</th>
+                <th> {{ column3 }}</th>
             </tr>
         </thead>
         <tbody>
             <tr>
-                <td><input type="checkbox" class="custom-checkbox"></td>
                 <td>
-                    <div class="col-amount"> {{ value1 }}</div>
+                    <div class="checkbox-cell">
+                        <input type="checkbox" class="custom-checkbox">
+                        <span> {{ value1 }} </span>
+                    </div>
                 </td>
-                <td> {{ value2 }}</td>
+                <td>
+                    <div class="col-amount"> {{ value2 }}</div>
+                </td>
+                <td> {{ value3 }}</td>
                 <td>
                     <span class="y-status-pill y-status-active">
                         {{ value4 }}
@@ -21,11 +31,11 @@
                 </td>
 
                 <td>
-                  <div class="actions-cell">  
-                    <button class="action-btn-icon"><i class="fa-regular fa-eye"></i></button>
-                    <button class="action-btn-icon"><i class="fa-solid fa-pen"></i></button>
-                    <button class="action-btn-icon"><i class="fa-solid fa-trash"></i></button>
-                  </div>
+                    <div class="actions-cell">
+                        <button class="action-btn-icon"><i class="fa-regular fa-eye"></i></button>
+                        <button class="action-btn-icon"><i class="fa-solid fa-pen"></i></button>
+                        <button class="action-btn-icon"><i class="fa-solid fa-trash"></i></button>
+                    </div>
                 </td>
             </tr>
         </tbody>
