@@ -250,7 +250,7 @@ input::placeholder {
 }
 
 .parent-switch .status-text {
-    font-weight: var(--y-text-bold);
+    font-weight: var(--y-text-medium);
     color: var(--y-color-txt);
     font-size: 1.25rem;
     min-width: 60px;

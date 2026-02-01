@@ -126,7 +126,7 @@
     border-bottom: none;
 }
 
-.tag-badge {
+.tag-badge, .feature-tag {
     display: inline-block;
     padding: var(--y-space-2) var(--y-space-8);
     border-radius: var(--y-radius-s);

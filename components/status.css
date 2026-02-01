@@ -57,7 +57,7 @@
 }
 
 .y-status-disabled {
-  background-color: var(--y-color-header-sidebar);
+  background-color: var(--y-color-surface);
   color: var(--y-color-muted);
 }
 .y-status-badge-dot {

@@ -15,7 +15,7 @@
   --y-color-border-white: #cbcbcb;
   --y-color-border: #9b9b9b;
   --y-color-muted: #6b7280;
-  --y-color-surface: #f3f4f6;
+  --y-color-surface: #e3e3e3;
   --y-color-card-bg: #ffffff;
   --y-color-white: #ffffff;
   --y-color-danger: #ef4444;
@@ -183,7 +183,7 @@ body.dark {
   --y-color-border-white: #5b5b5b;
   --y-color-border: #808080;
   --y-color-muted: #9ca3af;
-  --y-color-surface: #111827;
+  --y-color-surface: #2f2f2f7a;
   --y-color-card-bg: #151515;
   --y-color-white: #ffffff;
   --y-mix-blend-mode: lighten;

@@ -1,4 +1,4 @@
-/* Alert Banner Styling */
+
 .alert-banner {
     display: flex;
     align-items: center;
@@ -29,13 +29,6 @@
     gap: var(--y-space-4);
 }
 
-.feature-tag {
-    border: 1px solid var(--y-color-border);
-    padding: var(--y-space-4) var(--y-space-8);
-    border-radius: var(--y-radius-s);
-    font-size: var(--font-xs);
-    color: var(--y-color-txt);
-}
 
 .limits-info {
     display: flex;

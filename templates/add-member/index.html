@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أضف عضو - Dashboard</title>
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="icon" href="../../assets/icon.png" />
+
+  <link rel="stylesheet" href="../../base/reset.css" />
+  <link rel="stylesheet" href="../../base/tokens.css" />
+  <link rel="stylesheet" href="../../base/utilities.css" />
+  <link rel="stylesheet" href="../../base/typography.css" />
+  <link rel="stylesheet" href="../../components/header.css" />
+  <link rel="stylesheet" href="../../components/sidebar.css" />
+  <link rel="stylesheet" href="../../components/buttons.css" />
+  <link rel="stylesheet" href="../../components/filter.css" />
+  <link rel="stylesheet" href="../../components/page-header.css" />
+  <link rel="stylesheet" href="../../components/cards.css" />
+  <link rel="stylesheet" href="../../components/forms.css" />
+
+  <link rel="stylesheet" href="./styles.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+
+<body>
+  <y-navbar></y-navbar>
+
+  <main class="y-sidebar-layout">
+    <y-sidebar></y-sidebar>
+    <div class="main-content">
+      <div class="page-container add-member-page">
+        <div class="y-page-header">
+          <div class="y-page-header-content">
+            <h1 class="y-page-title">أضف عضو</h1>
+          </div>
+          <a href="../members/index.html" class="black-outline-button">
+            العودة للخلف
+            <i class="fa-solid fa-arrow-left"></i>
+          </a>
+          
+        </div>
+        <form id="addMemberForm" class="add-member-form">
+          <div class="form-row y-u-m-b-24">
+            <div class="form-field">
+              <label for="fullName">الاسم بالكامل</label>
+              <input type="text" id="fullName" name="fullName" value="احمد محمد" placeholder="الاسم بالكامل">
+            </div>
+            <div class="form-field">
+              <label for="email">البريد الإلكتروني</label>
+              <input type="email" id="email" name="email" value="Mohammed7778@gmail.com" placeholder="البريد الإلكتروني">
+            </div>
+          </div>
+          <div class="form-row y-u-m-b-24">
+            <div class="form-field">
+              <label for="mobile">رقم الجوال</label>
+              <div class="phone-input-wrap">
+                <span class="phone-prefix">+996</span>
+                <input type="tel" id="mobile" name="mobile" value="12345678" placeholder="رقم الجوال">
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="accountType">نوع الحساب</label>
+              <input type="text" id="accountType" name="accountType" value="تاجر" placeholder="نوع الحساب">
+            </div>
+          </div>
+          <div class="form-field y-u-m-b-24">
+            <label>حالة الحساب</label>
+            <div class="parent-switch">
+              <span class="status-text not-colored " data-active-text="حالة الحساب" data-inactive-text="حالة الحساب"></span>
+              <label class="switch">
+                <input type="checkbox" id="accountStatus" name="accountStatus" checked>
+                <span class="slider round"></span>
+              </label>
+            </div>
+          </div>
+          <div class="form-field y-u-m-b-24">
+            <label class="y-u-m-b-8">خطة الاشتراك</label>
+            <div class="plan-cards-grid">
+              <input type="radio" name="plan" id="plan-basic" value="basic" checked hidden>
+              <label for="plan-basic" class="plan-card">
+                <span class="plan-card-check"><i class="fa-solid fa-check"></i></span>
+                <span class="plan-card-title">اساسي</span>
+                <span class="plan-card-desc">المتاجر الناشئة</span>
+                <span class="plan-card-price">99 ريال / شهر</span>
+              </label>
+              <input type="radio" name="plan" id="plan-pro" value="pro" hidden>
+              <label for="plan-pro" class="plan-card">
+                <span class="plan-card-check"><i class="fa-solid fa-check"></i></span>
+                <span class="plan-card-title">احترافي</span>
+                <span class="plan-card-desc">المتاجر المتوسطة</span>
+                <span class="plan-card-price">299 ريال / شهر</span>
+              </label>
+              <input type="radio" name="plan" id="plan-elite" value="elite" hidden>
+              <label for="plan-elite" class="plan-card">
+                <span class="plan-card-check"><i class="fa-solid fa-check"></i></span>
+                <span class="plan-card-title">نخبة</span>
+                <span class="plan-card-desc">المتاجر الكبري</span>
+                <span class="plan-card-price">999 ريال / سنوى</span>
+              </label>
+            </div>
+          </div>
+          <div class="form-actions y-u-flex y-u-justify-end y-u-gap-8 y-u-flex-wrap">
+            <button type="submit" class="main-button">
+              إضافة عضو وإرسال رسالة
+              <i class="fa-solid fa-plus"></i>
+            </button>
+            <button type="button" class="black-outline-button" id="saveDraftBtn">
+              حفظ كمسودة
+            </button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="../../js/y-app-init.js"></script>
+</body>
+
+</html>

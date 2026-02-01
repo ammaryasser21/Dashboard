@@ -1,0 +1,109 @@
+/* Add member form — أضف عضو */
+.add-member-form {
+  padding: var(--y-space-24);
+}
+
+.phone-input-wrap {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--y-color-border-white);
+  border-radius: var(--y-radius-s);
+  background: var(--y-color-card-bg);
+  overflow: hidden;
+}
+.phone-input-wrap:focus-within {
+  border-color: var(--y-color-primary);
+  box-shadow: 0 0 0 3px var(--y-color-primary-subtle);
+}
+.phone-prefix {
+  padding: var(--y-space-16);
+  background: var(--y-color-bg);
+  color: var(--y-color-muted);
+  font-size: 1rem;
+  border-left: 1px solid var(--y-color-border-white);
+  display: flex;
+  align-items: center;
+}
+.phone-input-wrap input {
+  flex: 1;
+  border: none;
+  padding: var(--y-space-16);
+  font-size: 1rem;
+  background: transparent;
+  color: var(--y-color-txt);
+  min-width: 0;
+}
+.phone-input-wrap input:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+/* Plan cards — خطة الاشتراك */
+.plan-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--y-space-16);
+}
+.plan-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--y-space-8);
+  padding: var(--y-space-20);
+  border: 1px solid var(--y-color-border-white);
+  border-radius: var(--y-radius-s);
+  background: var(--y-color-card-bg);
+  cursor: pointer;
+  transition: var(--y-transition);
+}
+.plan-card:hover {
+  border-color: var(--y-color-border);
+}
+.plan-cards-grid input:checked + .plan-card {
+  border-color: var(--y-color-primary);
+  background: var(--y-dash-subtle-success);
+  box-shadow: 0 0 0 2px var(--y-color-primary-subtle);
+}
+.plan-card-check {
+  position: absolute;
+  top: var(--y-space-12);
+  left: var(--y-space-12);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--y-color-primary);
+  color: var(--y-color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  opacity: 0;
+  transition: var(--y-transition);
+}
+.plan-cards-grid input:checked + .plan-card .plan-card-check {
+  opacity: 1;
+}
+.plan-card-title {
+  font-size: var(--font-m);
+  font-weight: var(--y-text-bold);
+  color: var(--y-color-txt);
+}
+.plan-card-desc {
+  font-size: var(--font-s);
+  color: var(--y-color-muted);
+}
+.plan-card-price {
+  font-size: var(--font-s);
+  font-weight: var(--y-text-medium);
+  color: var(--y-color-txt);
+  margin-top: var(--y-space-4);
+}
+
+@media (max-width: 768px) {
+  .plan-cards-grid {
+    grid-template-columns: 1fr;
+  }
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
