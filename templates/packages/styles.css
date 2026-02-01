@@ -24,7 +24,6 @@
     margin: 0;
 }
 
-/* Table Specific Styles */
 .features-list {
     display: flex;
     gap: var(--y-space-4);

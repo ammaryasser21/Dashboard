@@ -143,13 +143,13 @@
 
 /* Custom Status Icon Colors (Matching the specific design shades) */
 .stat-icon-container.icon-gray {
-  background-color: #f3f4f6;
-  color: #6b7280;
+  background-color: var(--y-color-gray);
+  color: var(--y-color-txt);
 }
 
 .stat-icon-container.icon-red-light {
   background-color: #fee2e2;
-  color: #ef4444;
+  color: var(--y-color-danger);
 }
 
 @media (max-width: 992px) {
