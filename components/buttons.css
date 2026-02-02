@@ -94,6 +94,10 @@
   transition: var(--y-transition);
 }
 
+.main-button.big-sides {
+  padding: var(--y-space-8) var(--y-space-32) ;
+}
+
 .black-outline-button {
   background-color: transparent;
   color: var(--y-color-txt);

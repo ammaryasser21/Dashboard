@@ -62,8 +62,6 @@
 }
 @media (max-width: 480px) {
   .y-page-header, .page-header {
-    flex-direction: column;
-    align-items: flex-start;
     margin-bottom: var(--y-space-24);
   }
 

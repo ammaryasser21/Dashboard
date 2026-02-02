@@ -165,10 +165,33 @@
     gap: var(--y-space-16);
     padding-bottom: var(--y-space-16);
     -webkit-overflow-scrolling: touch;
+    padding: var(--y-space-16);
   }
 
   .stat-card {
     min-width: 240px;
+    padding: var(--y-space-16);
+  }
+  .stat-icon-container {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    font-size: 1.2rem;
+  }
+  .stat-label {
+    font-size: 0.9rem;
+  }
+  .stat-value {
+    font-size: 1.5rem;
+  }
+  .stat-footer {
+    font-size: 0.8rem;
+  }
+  .stat-trend {
+    font-size: 0.75rem;
+  }
+  .stat-period {
+    font-size: 0.75rem;
   }
 }
 

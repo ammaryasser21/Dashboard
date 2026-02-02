@@ -26,8 +26,8 @@
 }
 .phone-input-wrap input {
   flex: 1;
-  border: none;
-  padding: var(--y-space-16);
+  border: none !important;
+  padding: var(--y-space-16)  ;
   font-size: 1rem;
   background: transparent;
   color: var(--y-color-txt);
@@ -105,5 +105,24 @@
   }
   .form-row {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .phone-prefix {
+    padding: var(--y-space-8);
+    font-size: var(--font-xs);
+  }
+  .phone-input-wrap{
+    border-radius: var(--y-radius-xs);
+  }
+  .plan-card-title {
+    font-size: var(--font-s);
+  }
+  .plan-card {
+    gap: var(--y-space-4);
+    padding: var(--y-space-8);
+    border: 1px solid var(--y-color-border-white);
+    border-radius: var(--y-radius-xs);
   }
 }

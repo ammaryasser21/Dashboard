@@ -12,7 +12,7 @@
     font-size: 0.95rem;
   }
   
-  .form-field input,
+  .form-field input:not([type="checkbox"], [type="radio"]),
   .form-field textarea {
     padding: var(--y-space-16);
     border: 1px solid var(--y-color-border-white);
@@ -263,7 +263,7 @@ input::placeholder {
 .parent-switch .status-text {
     font-weight: var(--y-text-medium);
     color: var(--y-color-txt);
-    font-size: 1.25rem;
+    font-size: var(--font-m);
     min-width: 60px;
   }
   
@@ -355,9 +355,13 @@ input::placeholder {
     .settings-form {
         gap: var(--y-space-16);
     }
-    .form-row {
+    .form-row:not(.form-row-separated) {
         grid-template-columns: 1fr;
       }
+    .form-row-separated {
+        grid-template-columns: 1fr auto 1fr;
+        gap: var(--y-space-8);
+    }
 }
 
 @media (max-width: 480px) {
@@ -368,4 +372,33 @@ input::placeholder {
     .form-select {
         padding: var(--y-space-6) var(--y-space-10);
     }
+    .parent-switch .status-text {
+      font-size: var(--font-xs);
+      min-width: auto;
+    }
+    .parent-switch .switch {
+      position: relative;
+      display: inline-block;
+      width: 58px;
+      height: 23px;
+  }
+  .parent-switch .slider:before {
+    height: 16px;
+    width: 16px;
+  }
+  .parent-switch input:checked + .slider:before {
+    transform: translateX(32px);
+  }
+  .form-field input:not([type="checkbox"], [type="radio"]), .form-field textarea {
+    padding: var(--y-space-6);
+    border: 1px solid var(--y-color-border-white);
+    border-radius: var(--y-radius-xs);
+    font-size: var(--font-xs);
+  }
+  .form-separator {
+    font-size: 1rem;
+  }
+  .form-field label {
+    font-size: var(--font-xs);
+}
 }

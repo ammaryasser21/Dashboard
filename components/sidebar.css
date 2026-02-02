@@ -411,4 +411,10 @@ main.y-sidebar-layout {
     padding: 8px 16px 8px 40px;
     font-size: 0.85rem;
   }
+  .sidebar-toggle-btn {
+    top: 54px;
+    width: 25px;
+    height: 25px;
+    font-size: var(--font-xs);
+  }
 }

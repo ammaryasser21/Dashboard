@@ -143,33 +143,29 @@ canvas {
 .y-u-grid-12 {
   grid-template-columns: repeat(12, minmax(0, 1fr));
 }
+@media (max-width: 768px) {
+  .y-u-grid-1, .y-u-grid-2, .y-u-grid-3, .y-u-grid-4, .y-u-grid-5, .y-u-grid-6, .y-u-grid-7, .y-u-grid-8, .y-u-grid-9, .y-u-grid-10, .y-u-grid-11, .y-u-grid-12 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+}
 
 .y-u-grid-auto {
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
 }
 
+  @media (max-width: 768px) {
+    .y-u-grid-auto {
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+    }
+  }
 
 
-.y-u-place-items-start {
-  place-items: start;
-}
 .y-u-place-items-center {
   place-items: center;
 }
-.y-u-place-items-end {
-  place-items: end;
-}
-.y-u-place-content-start {
-  place-content: start;
-}
+
 .y-u-place-content-center {
   place-content: center;
-}
-.y-u-place-content-between {
-  place-content: space-between;
-}
-.y-u-place-content-end {
-  place-content: end;
 }
 
 .y-u-relative {

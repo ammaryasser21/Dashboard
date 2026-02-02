@@ -32,7 +32,7 @@
 
 @media (max-width: 768px) {
     .chart-canvas-wrapper canvas {
-        min-width: 600px;
+        min-width: auto;
     }
 }
 

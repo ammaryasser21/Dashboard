@@ -146,8 +146,29 @@
       flex-wrap: wrap;
     }
     .activity-time {
-      width: 100%;
       margin-top: var(--y-space-4);
+    }
+    .action-link-card {
+      gap: var(--y-space-6);
+      padding: var(--y-space-6) var(--y-space-8);
+    }
+    .activity-icon {
+      width: 34px;
+      height: 34px;
+      font-size: .9rem;
     }
   }
   
+    @media (max-width: 576px) {
+      .action-link-title {
+        font-size: var(--font-xs);
+      }
+      .action-link-badge {
+        width: 24px;
+        height: 24px;
+        font-size: var(--font-xs);
+      }
+      .activity-item{
+        gap: var(--y-space-8);
+      }
+    }

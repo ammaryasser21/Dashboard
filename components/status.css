@@ -84,8 +84,8 @@
 @media (max-width: 480px) {
   .y-status-pill,
   .y-status-badge {
-    padding: var(--y-space-2) var(--y-space-8);
-    font-size: 0.65rem;
+    padding: var(--y-space-4) var(--y-space-8);
+    font-size: var(--font-xs);
   }
 }
 

@@ -16,3 +16,24 @@
 .y-search-input {
     min-width: var(--y-space-300);
 }
+@media (max-width: 768px) {
+    .y-search-input {
+        min-width: auto;
+    }
+    .y-search-input::placeholder {
+        font-size: var(--font-xs);
+    }
+    .y-search-icon {
+        font-size: var(--font-xs);
+    }
+    .y-filter-bar {
+        flex-direction: column;
+        gap: var(--y-space-8);
+    }
+    .y-filter-group {
+        width: 100%;
+    }
+    .y-actions-group {
+        margin: var(--y-space-16) 0;
+    }
+}

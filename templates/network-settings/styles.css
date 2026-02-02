@@ -78,8 +78,8 @@
 
 .metrics-row {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--y-space-32);
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--y-space-20);
     border-top: 1px solid var(--y-color-bg);
     padding-top: var(--y-space-20);
 }
@@ -116,7 +116,7 @@
 
 .security-list {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: var(--y-space-24);
 }
 
@@ -143,4 +143,36 @@
 .ssl-status img {
     width: var(--y-space-50);
     height: var(--y-space-50);
+}
+@media (max-width: 480px) {
+
+    .domain-icon {
+        width: var(--y-space-32);
+        height: var(--y-space-32);
+    }
+    .domain-box {
+        display: flex;
+        align-items: center;
+        gap: var(--y-space-8);
+        padding: var(--y-space-12);
+        border-radius: var(--y-radius-xs);
+    }
+    .domain-info {
+        gap: var(--y-space-4);
+    }
+    .domain-info span {
+        font-size: var(--font-xs);
+    }
+    .domain-info span:last-child {
+        font-size: var(--font-xs);
+    }
+    .metrics-row {
+        gap: var(--y-space-8);
+    }
+    .metric-item {
+        gap: var(--y-space-4);
+    }
+    .metric-value {
+        font-size: var(--font-xs);
+    }
 }

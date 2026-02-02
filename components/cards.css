@@ -96,6 +96,14 @@
   .title-and-subtitle-parent i {
     font-size: var(--font-s);
   }
+  .card-title {
+    font-size: var(--font-s);
+  }
+  .white-card {
+    padding: var(--y-space-12);
+    
+    border-radius: var(--y-radius-s);
+  }
 }
 
 

@@ -87,6 +87,10 @@
   .y-filter-group .dropdown-trigger {
     justify-content: space-between;
   }
+  .y-search-input {
+    padding: var(--y-space-8) var(--y-space-32) var(--y-space-8) var(--y-space-16);
+    font-size: var(--font-xs);
+  }
 }
 
 .custom-dropdown {

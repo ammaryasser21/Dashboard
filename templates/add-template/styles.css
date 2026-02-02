@@ -38,16 +38,11 @@
     margin-bottom: var(--y-space-12);
     cursor: pointer;
     transition: var(--y-transition-fast);
+    gap: var(--y-space-16);
 }
 
 .package-item:hover {
     border-color: var(--y-color-border);
-}
-
-.package-item .custom-checkbox,
-.checkbox-group .custom-checkbox {
-    width: var(--y-space-16);
-    border-radius: var(--y-radius-xs);
 }
 
 .package-name {
@@ -95,4 +90,32 @@
 
 .btn-white {
     justify-content: center;
+}
+@media (max-width: 480px) {
+    .form-field .dropdown-trigger {
+        font-size: var(--font-xs);
+        padding: var(--y-space-8) var(--y-space-16);
+        border-radius: var(--y-radius-xs);
+    }
+    .pricing-container {
+        padding: var(--y-space-16);
+    }
+    .packages-group {
+        margin-bottom: var(--y-space-16);
+    }
+    .group-label {
+        font-size: var(--font-xs);
+        margin-bottom: var(--y-space-8);
+    }
+    .package-item {
+        padding: var(--y-space-8) var(--y-space-12);
+        border-radius: var(--y-radius-xs);
+        margin-bottom: var(--y-space-8);
+    }
+    .package-name {
+        font-size: var(--font-xs);
+    }
+    .package-item:hover {
+        border-color: var(--y-color-border-white);
+    }
 }

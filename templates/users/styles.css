@@ -10,3 +10,25 @@
 .y-filter-bar {
     justify-content: space-between;
 }
+
+@media (max-width: 768px) {
+    .y-primary-action-row {
+        margin-top: var(--y-space-16);
+    }
+    .y-search-container input {
+        min-width: auto;
+    }
+    .y-search-container input::placeholder {
+        font-size: var(--font-xs);
+    }
+    .y-search-icon {
+        font-size: var(--font-xs);
+    }
+    .y-filter-bar {
+        flex-direction: column;
+        gap: var(--y-space-8);
+    }
+    .y-filter-group {
+        width: 100%;
+    }
+}

@@ -4,6 +4,13 @@
     grid-template-columns: repeat(2, 1fr);
     gap: var(--y-space-24);
 }
+.y-filter-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--y-space-12);
+    flex-wrap: wrap;
+    width: 100%;
+}
 
 @media (max-width: 992px) {
     .templates-grid {
@@ -26,6 +33,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
+
 }
 
 .card-media img {
@@ -34,13 +42,11 @@
     object-fit: cover;
 }
 
-/* Positioning the status badge over the image */
 .status-overlay {
     position: absolute;
     top: var(--y-space-16);
     right: var(--y-space-16);
     background: var(--y-color-white);
-    backdrop-filter: blur(var(--y-space-4));
     box-shadow: var(--y-shadow-sm);
 }
 
@@ -97,4 +103,34 @@
     border-radius: var(--y-radius-s);
     width: fit-content;
     border: var(--y-border-width) solid var(--y-color-border-white);
+}
+@media (max-width: 480px) {
+    .t-title {
+        font-size: var(--font-s);
+    }
+    .t-category {
+        font-size: var(--font-xs);
+    }
+    .t-rating {
+        font-size: var(--font-xs);
+    }
+    .t-downloads {
+        font-size: var(--font-xs);
+    }
+    .card-footer-badge {
+        font-size: var(--font-xs);
+        padding: var(--y-space-4) var(--y-space-8);
+    }
+    .card-content {
+        padding: var(--y-space-16);
+    }
+    .card-media {
+        position: relative;
+        width: 100%;
+        height: var(--y-space-168);
+    }
+    .card-media img {
+        object-position: top;
+    }
+
 }
