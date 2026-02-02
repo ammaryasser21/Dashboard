@@ -4,20 +4,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الإعدادات الشبكية - Dashboard</title>
-  <link rel="manifest" href="../manifest.json" />
-  <link rel="icon" href="../../assets/icon.png" />
-  <script> (function(){const t=localStorage.getItem('theme');if(t==='dark')document.documentElement.classList.add('dark')})();</script>
+  <title>إعدادات الشبكة - Dashboard</title>
+
   <link rel="stylesheet" href="../../base/reset.css" />
   <link rel="stylesheet" href="../../base/tokens.css" />
   <link rel="stylesheet" href="../../base/utilities.css" />
   <link rel="stylesheet" href="../../base/typography.css" />
+
   <link rel="stylesheet" href="../../components/header.css" />
   <link rel="stylesheet" href="../../components/sidebar.css" />
   <link rel="stylesheet" href="../../components/buttons.css" />
-  <link rel="stylesheet" href="../../components/filter.css" />
   <link rel="stylesheet" href="../../components/page-header.css" />
   <link rel="stylesheet" href="../../components/cards.css" />
+  <link rel="stylesheet" href="../../components/tables.css" />
+  <link rel="stylesheet" href="../../components/forms.css" />
+  <link rel="stylesheet" href="../../components/status.css" />
+  <link rel="stylesheet" href="../../components/status-cards.css" />
 
   <link rel="stylesheet" href="./styles.css" />
 
@@ -30,19 +32,265 @@
 <body>
   <y-navbar></y-navbar>
 
-  <main class="y-sidebar-layout updates-page">
+  <main class="y-sidebar-layout">
     <y-sidebar></y-sidebar>
+
     <div class="main-content">
       <div class="page-container">
+
         <div class="y-page-header">
           <div class="y-page-header-content">
             <h1 class="y-page-title">إعدادات الشبكة</h1>
-            <p class="y-page-subtitle">دارة ومراقبة جميع إعددات الشبكة</p>
+            <p class="y-page-subtitle">إدارة ومراقبة جميع إعدادات الشبكة</p>
           </div>
           <div class="y-page-header-meta">
             <span class="y-page-date">الاثنين، 12 يناير 2026</span>
             <span class="y-page-update">آخر تحديث: منذ 10 دقائق</span>
           </div>
+        </div>
+
+        <div class="white-card">
+          <div class="card-header">
+            <div class="title-and-subtitle-parent">
+              <i class="fa-solid fa-globe text-primary"></i>
+              <div class="title-and-subtitle">
+                <h2 class="small-title">إعدادات الدومينات</h2>
+              </div>
+            </div>
+            <button class="main-button">
+              ربط دومين جديد
+              <i class="fa-solid fa-plus"></i>
+            </button>
+          </div>
+
+          <div class="domains-grid">
+            <div class="domain-box">
+              <div class="domain-icon">
+                <i class="fa-solid fa-lock"></i>
+              </div>
+              <div class="domain-info">
+                <span class="y-text-muted y-font-xs">الدومين الرئيسي</span>
+                <span class="y-text-bold">main-network.sa</span>
+              </div>
+              <span class="y-status-badge y-status-disabled">
+                <i class="fa-solid fa-lock"></i> قراءة فقط
+              </span>
+            </div>
+
+            <div class="domain-box">
+              <div class="domain-icon">
+                <i class="fa-solid fa-network-wired"></i>
+              </div>
+              <div class="domain-info">
+                <span class="y-text-muted y-font-xs">النطاقات الفرعية</span>
+                <span class="y-text-bold">مفعلة (Unlimited)</span>
+              </div>
+              <span class="y-status-badge y-status-disabled">
+                <i class="fa-solid fa-network-wired"></i> قراءة فقط
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="network-grid">
+
+          <div class="white-card">
+            <div class="card-header">
+              <div class="title-and-subtitle-parent">
+                <i class="fa-solid fa-gauge-high text-primary"></i>
+                <div class="title-and-subtitle">
+                  <h2 class="small-title">الاداء والاتصال</h2>
+                </div>
+              </div>
+            </div>
+
+            <div class="performance-content">
+              <div class="health-monitor">
+                <div class="health-header">
+                  <span class="y-text-medium">صحة السيرفر العام</span>
+                  <span class="text-success y-text-bold">98%</span>
+                </div>
+                <div class="progress-bar-bg">
+                  <div class="progress-bar-fill"></div>
+                </div>
+              </div>
+
+              <div class="metrics-row">
+                <div class="white-card metric-item">
+                  <span class="y-text-muted y-font-xs">زمن الاستجابة</span>
+                  <strong class="metric-value">23ms</strong>
+                </div>
+                <div class="white-card metric-item">
+                  <span class="y-text-muted y-font-xs">الاتصالات النشطة</span>
+                  <strong class="metric-value">17,896</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="white-card">
+            <div class="card-header">
+              <div class="title-and-subtitle-parent">
+                <i class="fa-solid fa-server text-primary"></i>
+                <div class="title-and-subtitle">
+                  <h2 class="small-title">معلومات الشبكة</h2>
+                </div>
+              </div>
+            </div>
+
+            <ul class="network-info-list">
+              <li class="info-item">
+                <span class="y-text-muted">اسم الشبكة</span>
+                <span class="y-text-medium">NetCore-Server-01</span>
+              </li>
+              <li class="info-item">
+                <span class="y-text-muted">الحالة</span>
+                <span class="y-status-pill y-status-active">متصل</span>
+              </li>
+              <li class="info-item">
+                <span class="y-text-muted">عنوان IP</span>
+                <span class="y-text-medium">192.168.10.254</span>
+              </li>
+              <li class="info-item">
+                <span class="y-text-muted">صحة DNS</span>
+                <span class="y-status-pill y-status-active">ممتازة (100%)</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="white-card table-container">
+          <div class="card-header">
+            <div class="title-and-subtitle-parent">
+              <i class="fa-solid fa-table-list text-primary"></i>
+              <div class="title-and-subtitle">
+                <h2 class="small-title">سجلات DNS</h2>
+              </div>
+            </div>
+          </div>
+
+          <table class="custom-table">
+            <thead>
+              <tr>
+                <th>النوع</th>
+                <th>المضيف</th>
+                <th>القيمة</th>
+                <th>TTL</th>
+                <th>الإجراءات</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="tag-badge">A</span></td>
+                <td>@</td>
+                <td>192.168.10.254</td>
+                <td>3600</td>
+                <td>
+                  <div class="actions-cell action-icons-colored">
+                    <button class="action-btn-icon action-view"><i class="fa-regular fa-eye"></i></button>
+                    <button class="action-btn-icon action-edit"><i class="fa-solid fa-pen"></i></button>
+                    <button class="action-btn-icon action-delete"><i class="fa-solid fa-trash"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><span class="tag-badge">CNAME</span></td>
+                <td>www</td>
+                <td>main-network.sa</td>
+                <td>3600</td>
+                <td>
+                  <div class="actions-cell action-icons-colored">
+                    <button class="action-btn-icon action-view"><i class="fa-regular fa-eye"></i></button>
+                    <button class="action-btn-icon action-edit"><i class="fa-solid fa-pen"></i></button>
+                    <button class="action-btn-icon action-delete"><i class="fa-solid fa-trash"></i></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td><span class="tag-badge">MX</span></td>
+                <td>@</td>
+                <td>mail.network.sa</td>
+                <td>3600</td>
+                <td>
+                  <div class="actions-cell action-icons-colored">
+                    <button class="action-btn-icon action-view"><i class="fa-regular fa-eye"></i></button>
+                    <button class="action-btn-icon action-edit"><i class="fa-solid fa-pen"></i></button>
+                    <button class="action-btn-icon action-delete"><i class="fa-solid fa-trash"></i></button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="white-card">
+          <div class="card-header">
+            <div class="title-and-subtitle-parent">
+              <i class="fa-solid fa-shield-halved text-primary"></i>
+              <div class="title-and-subtitle">
+                <h2 class="small-title">الامان والشبكة (Firewall)</h2>
+              </div>
+            </div>
+          </div>
+
+          <div class="security-list">
+            <div class="security-item">
+              <div class="security-info">
+                <h3>جدار الحماية</h3>
+                <p>تفعيل جدار الحماية الأساسي للشبكة</p>
+              </div>
+              <div class="parent-switch">
+                <label class="switch">
+                  <input type="checkbox" checked>
+                  <span class="slider round"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="security-item">
+              <div class="security-info">
+                <h3>حماية DDOS</h3>
+                <p>حماية متقدمة ضد هجمات الحجب</p>
+              </div>
+              <div class="parent-switch">
+                <label class="switch">
+                  <input type="checkbox" checked>
+                  <span class="slider round"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="security-item">
+              <div class="security-info">
+                <h3>القائمة البيضاء لعناوين IP</h3>
+                <p>السماح فقط لعناوين IP محددة</p>
+              </div>
+              <div class="parent-switch">
+                <label class="switch">
+                  <input type="checkbox" checked>
+                  <span class="slider round"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="security-item">
+              <div class="security-info">
+                <h3>SSL (Auto-renew)</h3>
+                <p>تجديد شهادات الأمان تلقائياً</p>
+              </div>
+              <div class="ssl-status">
+                <img src="../../assets/shield-tick.svg" alt="">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="y-u-flex y-u-justify-end y-u-gap-8 y-u-items-center y-u-flex-wrap">
+          <button class="main-button">
+            حفظ التغييرات
+            <i class="fa-solid fa-save"></i>
+          </button><button class="black-outline-button">إلغاء</button>
+
         </div>
 
       </div>
