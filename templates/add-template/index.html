@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="../../components/page-header.css" />
   <link rel="stylesheet" href="../../components/cards.css" />
   <link rel="stylesheet" href="../../components/forms.css" />
+  <link rel="stylesheet" href="../../components/file-upload.css" />
 
   <link rel="stylesheet" href="./styles.css" />
 
@@ -35,16 +36,291 @@
     <y-sidebar></y-sidebar>
     <div class="main-content">
       <div class="page-container add-template-page">
+
         <div class="y-page-header">
           <div class="y-page-header-content">
             <h1 class="y-page-title">أضف قالب</h1>
-            <p class="y-page-subtitle">إضافة قالب جديد للشبكة</p>
+            <p class="y-page-subtitle">املأ جميع المعلومات المطلوبة لإضافة القالب</p>
           </div>
           <a href="../templates/index.html" class="black-outline-button">
-            العودة للخلف
-            <i class="fa-solid fa-arrow-left"></i>
+            <i class="fa-solid fa-arrow-right"></i>
+            العودة للقوالب
           </a>
-          
+        </div>
+
+        <div class="white-card">
+          <div class="card-header">
+            <div class="title-and-subtitle">
+              <h3 class="small-title">معلومات أساسية</h3>
+              <p class="small-subtitle">قم بإدارة وتخصيص إعدادات متجرك الإلكتروني</p>
+            </div>
+          </div>
+
+          <form class="settings-form">
+            <div class="form-field">
+              <label>اسم القالب <span class="danger">*</span></label>
+              <input type="text" placeholder="مثال: قالب ديليش للمطاعم والكافيهات">
+            </div>
+
+            <div class="form-field">
+              <label>وصف مختصر <span class="danger">*</span></label>
+              <textarea placeholder="اكتب وصفاً مختصراً عن القالب ومميزاته ..."></textarea>
+            </div>
+
+            <div class="form-field">
+              <label>الفئة <span class="danger">*</span></label>
+              <div class="custom-dropdown">
+                <div class="dropdown-trigger">
+                  <span>اختر الفئة</span>
+                  <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+                </div>
+                <ul class="dropdown-options">
+                  <li>مطاعم</li>
+                  <li>تجزئة</li>
+                  <li>خدمات</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label>نوع التسعير <span class="danger">*</span></label>
+              <div class="pricing-container">
+                <h4 class="pricing-subtitle">الباقات المتاحة</h4>
+                <div class="packages-group">
+                  <h5 class="group-label">الباقات الشهرية</h5>
+                  <label class="package-item">
+                    <input type="checkbox" class="custom-checkbox">
+                    <span class="package-name">باقة شهرية - 1</span>
+                  </label>
+                  <label class="package-item">
+                    <input type="checkbox" class="custom-checkbox">
+                    <span class="package-name">باقة شهرية - 2</span>
+                  </label>
+                </div>
+                <div class="packages-group">
+                  <h5 class="group-label">الباقات السنوية</h5>
+                  <label class="package-item">
+                    <input type="checkbox" class="custom-checkbox">
+                    <span class="package-name">باقة سنوية - 1</span>
+                  </label>
+                  <label class="package-item">
+                    <input type="checkbox" class="custom-checkbox">
+                    <span class="package-name">باقة سنوية - 2</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="white-card">
+          <div class="card-header">
+            <div class="title-and-subtitle">
+              <h3 class="small-title">الوسائط</h3>
+            </div>
+          </div>
+
+          <form class="settings-form">
+            <div class="form-field">
+              <label>صورة الغلاف <span class="danger">*</span></label>
+              <div class="y-file-upload" data-file-upload data-max-size="2">
+                <input type="file" id="cover-img" name="cover_image" accept="image/jpeg, image/png, image/webp">
+                <label for="cover-img" class="y-file-upload__drop">
+                  <div class="y-file-upload__icon">
+                    <i class="fa-regular fa-image"></i>
+                  </div>
+                  <div class="y-file-upload__text">
+                    <span class="primary-text">انقر لرفع صورة الغلاف</span>
+                    <div class="input-helper y-u-m-0 y-u-text-center">JPG, PNG, WEBP الحد الأقصى: (2MB)</div>
+                  </div>
+                </label>
+                <div class="y-file-upload__meta">
+                  <span class="y-file-upload__name" data-file-name>لم يتم اختيار ملف</span>
+                  <button type="button" class="y-file-upload__remove" data-file-remove>حذف</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label>صورة المعاينة (Slider)</label>
+              <div class="y-file-upload" data-file-upload>
+                <input type="file" id="preview-img" name="preview_images[]" multiple accept="image/*">
+                <label for="preview-img" class="y-file-upload__drop y-u-p-24">
+                  <div class="y-file-upload__icon upload-icon-large">
+                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                  </div>
+                  <div class="y-file-upload__text">
+                    <span class="primary-text">رفع صور معاينة متعددة</span>
+                  </div>
+                </label>
+                <div class="y-file-upload__meta">
+                  <span class="y-file-upload__name" data-file-name>لم يتم اختيار ملف</span>
+                  <button type="button" class="y-file-upload__remove" data-file-remove>حذف</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label>رابط Live Demo <span class="danger">*</span></label>
+              <input type="url" placeholder="https://demo.example.com">
+            </div>
+
+            <div class="form-field">
+              <label>رابط فيديو قصير (اختياري)</label>
+              <input type="url" placeholder="https://demo.example.com">
+            </div>
+          </form>
+        </div>
+
+        <div class="white-card">
+          <div class="card-header">
+            <div class="title-and-subtitle">
+              <h3 class="small-title">التفاصيل التقنية</h3>
+            </div>
+          </div>
+
+          <form class="settings-form">
+            <div class="form-field">
+              <label>التوافق <span class="danger">*</span></label>
+              <div class="y-u-flex y-u-flex-col y-u-gap-12">
+                <div class="checkbox-group">
+                  <input type="checkbox" class="custom-checkbox" id="comp-desktop">
+                  <label for="comp-desktop" class="clickable-label">ديسكتوب</label>
+                </div>
+                <div class="checkbox-group">
+                  <input type="checkbox" class="custom-checkbox" id="comp-tablet">
+                  <label for="comp-tablet" class="clickable-label">تابلت</label>
+                </div>
+                <div class="checkbox-group">
+                  <input type="checkbox" class="custom-checkbox" id="comp-mobile">
+                  <label for="comp-mobile" class="clickable-label">موبايل</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label>الأدوات المستخدمة <span class="danger">*</span></label>
+              <div class="y-u-flex y-u-gap-12">
+                <input type="text" placeholder="مثال: React, Tailwind CSS" class="y-u-flex-1">
+                <button type="button" class="main-button">إضافة</button>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label>إصدار القالب <span class="danger">*</span></label>
+                <input type="text" placeholder="1.0.1">
+              </div>
+              <div class="form-field">
+                <label>آخر تحديث <span class="danger">*</span></label>
+                <input type="date" placeholder="MM/DD/YYYY">
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="white-card">
+          <div class="card-header">
+            <div class="title-and-subtitle">
+              <h3 class="small-title">المحتوى والتخصيص</h3>
+            </div>
+          </div>
+
+          <form class="settings-form">
+            <div class="form-field">
+              <label>المميزات <span class="danger">*</span></label>
+              <div class="y-u-flex y-u-flex-col y-u-gap-12 y-u-mb-16">
+                <div class="checkbox-group">
+                  <input type="checkbox" class="custom-checkbox" id="feat-responsive" checked>
+                  <label for="feat-responsive" class="clickable-label">تصميم ريسيونسيف</label>
+                </div>
+                <div class="checkbox-group">
+                  <input type="checkbox" class="custom-checkbox" id="feat-customization" checked>
+                  <label for="feat-customization" class="clickable-label">سهولة التخصيص</label>
+                </div>
+                <div class="checkbox-group">
+                  <input type="checkbox" class="custom-checkbox" id="feat-rtl" checked>
+                  <label for="feat-rtl" class="clickable-label">دعم RTL</label>
+                </div>
+                <div class="checkbox-group">
+                  <input type="checkbox" class="custom-checkbox" id="feat-seo">
+                  <label for="feat-seo" class="clickable-label">تحسين محركات البحث SEO</label>
+                </div>
+                <div class="checkbox-group">
+                  <input type="checkbox" class="custom-checkbox" id="feat-speed">
+                  <label for="feat-speed" class="clickable-label">سرعة تحميل عالية</label>
+                </div>
+              </div>
+
+              <div class="y-u-flex y-u-gap-12">
+                <input type="text" placeholder="... إضافة ميزة مخصصة" class="y-u-flex-1">
+                <button type="button" class="main-button">إضافة</button>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label>الأقسام المتاحة في القالب <span class="danger">*</span></label>
+              <div class="y-u-flex y-u-flex-col y-u-gap-12 y-u-mb-16">
+                <div class="checkbox-group">
+                  <input type="checkbox" class="custom-checkbox" id="sec-home" checked>
+                  <label for="sec-home" class="clickable-label">الصفحة الرئيسية</label>
+                </div>
+                <div class="checkbox-group">
+                  <input type="checkbox" class="custom-checkbox" id="sec-about">
+                  <label for="sec-about" class="clickable-label">من نحن</label>
+                </div>
+                <div class="checkbox-group">
+                  <input type="checkbox" class="custom-checkbox" id="sec-services">
+                  <label for="sec-services" class="clickable-label">الخدمات</label>
+                </div>
+                <div class="checkbox-group">
+                  <input type="checkbox" class="custom-checkbox" id="sec-products">
+                  <label for="sec-products" class="clickable-label">المنتجات</label>
+                </div>
+                <div class="checkbox-group">
+                  <input type="checkbox" class="custom-checkbox" id="sec-contact">
+                  <label for="sec-contact" class="clickable-label">تواصل معنا</label>
+                </div>
+              </div>
+
+              <div class="y-u-flex y-u-gap-12">
+                <input type="text" placeholder="... إضافة قسم مخصص" class="y-u-flex-1">
+                <button type="button" class="main-button">إضافة</button>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="white-card">
+          <div class="card-header">
+            <div class="title-and-subtitle">
+              <h3 class="small-title">الحالة والنشر</h3>
+            </div>
+          </div>
+
+          <form class="settings-form">
+            <div class="form-field">
+              <label>الحالة <span class="danger">*</span></label>
+              <div class="y-u-flex y-u-flex-col y-u-gap-12 y-u-mb-16">
+                <div class="checkbox-group">
+                  <input type="radio" name="template_status" class="custom-checkbox" id="status-draft">
+                  <label for="status-draft" class="clickable-label">مسودة</label>
+                </div>
+                <div class="checkbox-group">
+                  <input type="radio" name="template_status" class="custom-checkbox" id="status-active" checked>
+                  <label for="status-active" class="clickable-label">مفعل</label>
+                </div>
+                <div class="checkbox-group">
+                  <input type="radio" name="template_status" class="custom-checkbox" id="status-review">
+                  <label for="status-review" class="clickable-label">قيد المراجعة</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="y-u-grid y-u-grid-2 y-u-gap-16 y-u-mt-24">
+              <button type="button" class="main-button ">نشر القالب</button>
+              <button type="button" class="btn-white">حفظ كمسودة</button>
+            </div>
+          </form>
         </div>
 
       </div>
@@ -52,6 +328,8 @@
   </main>
 
   <script src="../../js/y-app-init.js"></script>
+  <script src="../../js/dropdown.js"></script>
+  <script src="../../js/file-upload.js"></script>
 </body>
 
 </html>

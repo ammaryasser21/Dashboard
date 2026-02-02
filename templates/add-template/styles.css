@@ -1,0 +1,98 @@
+.pricing-container {
+    background-color: var(--y-color-bg);
+    border: 1px dashed var(--y-color-border);
+    border-radius: var(--y-radius-s);
+    padding: var(--y-space-24);
+}
+
+.pricing-subtitle {
+    font-size: var(--font-s);
+    font-weight: var(--y-text-bold);
+    color: var(--y-color-txt);
+    margin-bottom: var(--y-space-16);
+}
+
+.packages-group {
+    margin-bottom: var(--y-space-24);
+}
+
+.packages-group:last-child {
+    margin-bottom: 0;
+}
+
+.group-label {
+    font-size: var(--font-xs);
+    font-weight: var(--y-text-bold);
+    color: var(--y-color-txt);
+    margin-bottom: var(--y-space-12);
+}
+
+.package-item {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    background-color: var(--y-color-white);
+    padding: var(--y-space-12) var(--y-space-16);
+    border: 1px solid var(--y-color-border-white);
+    border-radius: var(--y-radius-s);
+    margin-bottom: var(--y-space-12);
+    cursor: pointer;
+    transition: var(--y-transition-fast);
+}
+
+.package-item:hover {
+    border-color: var(--y-color-border);
+}
+
+.package-item .custom-checkbox,
+.checkbox-group .custom-checkbox {
+    width: var(--y-space-16);
+    border-radius: var(--y-radius-xs);
+}
+
+.package-name {
+    font-size: var(--font-s);
+    color: var(--y-color-txt);
+    font-weight: var(--y-text-medium);
+}
+
+.form-field .dropdown-trigger {
+    padding: var(--y-space-16);
+    border: 1px solid var(--y-color-border-white);
+    border-radius: var(--y-radius-s);
+    font-size: 1rem;
+    background: var(--y-color-card-bg);
+    color: var(--y-color-txt);
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: var(--y-transition);
+}
+
+.form-field .dropdown-trigger:hover {
+    border-color: var(--y-color-border);
+}
+
+.dropdown-options {
+    width: 100%;
+}
+
+.upload-icon-large {
+    font-size: var(--font-xxl);
+    width: var(--y-space-50);
+    height: var(--y-space-50);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.clickable-label {
+    cursor: pointer;
+    user-select: none;
+}
+
+.btn-white {
+    justify-content: center;
+}
