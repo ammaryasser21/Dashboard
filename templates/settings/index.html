@@ -7,7 +7,7 @@
   <title>الإعدادات - Dashboard</title>
   <link rel="manifest" href="../manifest.json" />
   <link rel="icon" href="../../assets/icon.png" />
-
+  <script> (function(){const t=localStorage.getItem('theme');if(t==='dark')document.documentElement.classList.add('dark')})();</script>
   <link rel="stylesheet" href="../../base/reset.css" />
   <link rel="stylesheet" href="../../base/tokens.css" />
   <link rel="stylesheet" href="../../base/utilities.css" />
@@ -227,7 +227,7 @@
             <h2 class="card-title y-u-m-b-32">قاموس حالات النظام (القراءة فقط)</h2>
             <div class="y-u-grid y-u-grid-3 y-u-gap-16">
               <span class="y-status-pill y-status-badge-dot y-status-delivered">تم السداد</span>
-              <span class="y-status-pill y-status-badge-dot y-status-disabled">قيد الانتظار</span>
+              <span class="y-status-pill y-status-badge-dot y-status-processing">قيد الانتظار</span>
               <span class="y-status-pill y-status-badge-dot y-status-expired"> متأخر</span>
               <span class="y-status-pill y-status-badge-dot y-status-active"> نشط </span>
               <span class="y-status-pill y-status-badge-dot y-status-disabled"> غير نشط </span>
