@@ -1,0 +1,121 @@
+
+.website-card {
+  position: relative;
+  padding: var(--y-space-20);
+  display: flex;
+  flex-direction: column;
+  gap: var(--y-space-16);
+}
+
+.website-card .y-status-pill {
+  position: absolute;
+  top: var(--y-space-34);
+  left: var(--y-space-16);
+}
+
+.website-card-header {
+  margin-top: var(--y-space-8);
+}
+
+.website-card-title {
+  font-size: var(--font-m);
+  font-weight: var(--y-text-bold);
+  color: var(--y-color-txt);
+  margin: 0;
+}
+
+.website-card-url {
+  margin-top: var(--y-space-4);
+}
+
+.website-link {
+  color: var(--y-dash-blue);
+  text-decoration: none;
+  font-size: var(--font-s);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--y-space-4);
+  transition: var(--y-transition);
+}
+
+.website-link:hover {
+  text-decoration: underline;
+}
+
+.website-link i {
+  font-size: 0.75rem;
+}
+
+.website-card-template {
+  margin-top: var(--y-space-4);
+}
+
+.template-btn {
+  background: var(--y-dash-blue);
+  color: var(--y-color-white);
+  border: none;
+  padding: var(--y-space-8) var(--y-space-12);
+  border-radius: var(--y-radius-s);
+  font-size: var(--font-xs);
+  font-weight: var(--y-text-medium);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--y-space-6);
+  cursor: pointer;
+  transition: var(--y-transition);
+}
+
+.template-btn:hover {
+  background: var(--y-dash-blue);
+  opacity: 0.9;
+}
+
+.template-btn i {
+  font-size: 0.875rem;
+}
+
+.website-card-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--y-space-8);
+  padding-top: var(--y-space-16);
+  border-top: 1px solid var(--y-color-border-white);
+}
+
+.card-actions-left {
+  display: flex;
+  align-items: center;
+  gap: var(--y-space-8);
+}
+
+.card-actions-left.actions-cell {
+  width: auto;
+  justify-content: flex-start;
+}
+
+.change-template-btn {
+  padding: var(--y-space-6) var(--y-space-16);
+  font-size: var(--font-xs);
+  white-space: nowrap;
+}
+
+.website-card-date {
+  font-size: var(--font-xs);
+  color: var(--y-color-muted);
+}
+
+@media (max-width: 768px) {
+  .websites-grid {
+    grid-template-columns: 1fr;
+  }
+  .website-card-actions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--y-space-12);
+  }
+  .card-actions-left {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

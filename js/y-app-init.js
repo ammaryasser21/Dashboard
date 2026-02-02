@@ -262,39 +262,49 @@
       searchForm.classList.toggle("active");
     });
   };
-
   const wireThemeToggle = (root = document) => {
     const themeToggle = root.querySelector("#themeToggle");
     if (!themeToggle) return;
-
+  
     const icon = themeToggle.querySelector("i");
-
-    const setTheme = (isDark) => {
+  
+    const setTheme = (isDark, skipTransition = false) => {
+      if (skipTransition) {
+        document.body.classList.add('no-transition');
+      }
+  
       if (isDark) {
-        document.body.classList.add("dark");
+        document.documentElement.classList.add("dark");
         if (icon) {
           icon.classList.remove("fa-moon");
           icon.classList.add("fa-sun");
         }
         localStorage.setItem("theme", "dark");
       } else {
-        document.body.classList.remove("dark");
+        document.documentElement.classList.remove("dark");
         if (icon) {
           icon.classList.remove("fa-sun");
           icon.classList.add("fa-moon");
         }
         localStorage.setItem("theme", "light");
       }
+  
+      if (skipTransition) {
+        setTimeout(() => {
+          document.body.classList.remove('no-transition');
+        }, 50);
+      }
     };
-
+  
     themeToggle.addEventListener("click", (e) => {
       e.preventDefault();
-      const isDark = !document.body.classList.contains("dark");
-      setTheme(isDark);
+      const isDark = !document.documentElement.classList.contains("dark");
+      setTheme(isDark, false);
     });
-
-    if (localStorage.getItem("theme") === "dark") {
-      setTheme(true);
+  
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme === "dark") {
+      setTheme(true, true);
     }
   };
 

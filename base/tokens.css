@@ -167,7 +167,7 @@
   --y-dash-txt-ret-cust: #701a75;
 }
 
-body.dark {
+:root.dark {
   --y-color-primary: #10B981;
   --y-color-primary-light: #50cea4;
   --y-color-primary-subtle: rgba(16, 185, 129, 0.3);
