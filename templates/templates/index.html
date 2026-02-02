@@ -5,19 +5,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>القوالب - Dashboard</title>
-  <link rel="manifest" href="../manifest.json" />
-  <link rel="icon" href="../../assets/icon.png" />
 
   <link rel="stylesheet" href="../../base/reset.css" />
   <link rel="stylesheet" href="../../base/tokens.css" />
   <link rel="stylesheet" href="../../base/utilities.css" />
   <link rel="stylesheet" href="../../base/typography.css" />
+
   <link rel="stylesheet" href="../../components/header.css" />
   <link rel="stylesheet" href="../../components/sidebar.css" />
   <link rel="stylesheet" href="../../components/buttons.css" />
   <link rel="stylesheet" href="../../components/filter.css" />
   <link rel="stylesheet" href="../../components/page-header.css" />
   <link rel="stylesheet" href="../../components/cards.css" />
+  <link rel="stylesheet" href="../../components/status.css" />
 
   <link rel="stylesheet" href="./styles.css" />
 
@@ -30,26 +30,256 @@
 <body>
   <y-navbar></y-navbar>
 
-  <main class="y-sidebar-layout templates-page">
+  <main class="y-sidebar-layout">
     <y-sidebar></y-sidebar>
+
     <div class="main-content">
       <div class="page-container">
+
         <div class="y-page-header">
           <div class="y-page-header-content">
             <h1 class="y-page-title">القوالب الفعالة</h1>
             <p class="y-page-subtitle">القوالب المتاحة حاليًا والمفعّلة على المنصة</p>
           </div>
           <div class="y-page-header-meta">
-            <span class="y-page-date">الاثنين، 12 يناير 2026</span>
-            <span class="y-page-update">آخر تحديث: منذ 10 دقائق</span>
+            <span>الاثنين، 12 يناير 2026</span>
+            <span>آخر تحديث: منذ 10 دقائق</span>
           </div>
         </div>
 
+        <div class="page-actions-toolbar y-u-m-b-24">
+          <a href="../add-template/index.html" class="btn-primary main-button">
+            إضافة قالب جديد
+            <i class="fa-solid fa-plus"></i>
+          </a>
+        </div>
+
+        <div class="y-filter-bar ">
+
+          <div class="y-filter-group">
+            <div class="y-search-container">
+              <input type="text" class="y-search-input" placeholder="بحث باسم القالب..." />
+              <i class="fas fa-search y-search-icon"></i>
+            </div>
+
+            <div class="custom-dropdown">
+              <div class="dropdown-trigger btn-white">
+                <span>جميع الأنواع</span>
+                <i class="fas fa-chevron-down dropdown-arrow"></i>
+              </div>
+              <ul class="dropdown-options">
+                <li>مطاعم وكافيهات</li>
+                <li>متاجر إلكترونية</li>
+                <li>شركات</li>
+              </ul>
+            </div>
+
+            <div class="custom-dropdown">
+              <div class="dropdown-trigger btn-white">
+                <span>جميع الحالات</span>
+                <i class="fas fa-chevron-down dropdown-arrow"></i>
+              </div>
+              <ul class="dropdown-options">
+                <li>مفعل</li>
+                <li>قيد المراجعة</li>
+                <li>معطل</li>
+              </ul>
+            </div>
+
+            <button class="btn-filter">بحث</button>
+          </div>
+
+        </div>
+
+        <div class="templates-grid">
+
+          <div class="white-card template-card">
+            <div class="card-media">
+              <img src="../../assets/template.png" alt="Delish Template" />
+              <span class="y-status-badge y-status-active status-overlay">مفعل</span>
+            </div>
+            <div class="card-content">
+              <div class="card-row">
+                <h3 class="t-title">قالب مطعم ومقهى ديليش</h3>
+                <div class="t-rating">
+                  <span>
+                    4.8
+                  </span>
+                  <i class="fas fa-star text-warning"></i>
+                </div>
+              </div>
+              <div class="card-row">
+                <span class="t-category">مطاعم وكافيهات</span>
+                <div class="t-downloads">
+                  <span>
+                    250
+                  </span>
+                  <i class="fas fa-download"></i>
+                </div>
+              </div>
+              <div class="card-footer-badge">
+                متوافق مع جميع الأجهزة
+              </div>
+            </div>
+          </div>
+
+          <div class="white-card template-card">
+            <div class="card-media">
+              <img src="../../assets/template.png" alt="Delish Template" />
+              <span class="y-status-badge y-status-active status-overlay">مفعل</span>
+            </div>
+            <div class="card-content">
+              <div class="card-row">
+                <h3 class="t-title">قالب مطعم ومقهى ديليش</h3>
+                <div class="t-rating">
+                  <span>
+                    4.8
+                  </span>
+                  <i class="fas fa-star text-warning"></i>
+                </div>
+              </div>
+              <div class="card-row">
+                <span class="t-category">مطاعم وكافيهات</span>
+                <div class="t-downloads">
+                  <span>
+                    250
+                  </span>
+                  <i class="fas fa-download"></i>
+                </div>
+              </div>
+              <div class="card-footer-badge">
+                متوافق مع جميع الأجهزة
+              </div>
+            </div>
+          </div>
+
+          <div class="white-card template-card">
+            <div class="card-media">
+              <img src="../../assets/template.png" alt="Delish Template" />
+              <span class="y-status-badge y-status-pending status-overlay">قيد المراجعة</span>
+            </div>
+            <div class="card-content">
+              <div class="card-row">
+                <h3 class="t-title">قالب مطعم ومقهى ديليش</h3>
+                <div class="t-rating">
+                  <span>
+                    4.8
+                  </span>
+                  <i class="fas fa-star text-warning"></i>
+                </div>
+              </div>
+              <div class="card-row">
+                <span class="t-category">مطاعم وكافيهات</span>
+                <div class="t-downloads">
+                  <span>
+                    250
+                  </span>
+                  <i class="fas fa-download"></i>
+                </div>
+              </div>
+              <div class="card-footer-badge">
+                متوافق مع جميع الأجهزة
+              </div>
+            </div>
+          </div>
+
+          <div class="white-card template-card">
+            <div class="card-media">
+              <img src="../../assets/template.png" alt="Delish Template" />
+              <span class="y-status-badge y-status-pending status-overlay">قيد المراجعة</span>
+            </div>
+            <div class="card-content">
+              <div class="card-row">
+                <h3 class="t-title">قالب مطعم ومقهى ديليش</h3>
+                <div class="t-rating">
+                  <span>
+                    4.8
+                  </span>
+                  <i class="fas fa-star text-warning"></i>
+                </div>
+              </div>
+              <div class="card-row">
+                <span class="t-category">مطاعم وكافيهات</span>
+                <div class="t-downloads">
+                  <span>
+                    250
+                  </span>
+                  <i class="fas fa-download"></i>
+                </div>
+              </div>
+              <div class="card-footer-badge">
+                متوافق مع جميع الأجهزة
+              </div>
+            </div>
+          </div>
+
+          <div class="white-card template-card">
+            <div class="card-media">
+              <img src="../../assets/template.png" alt="Delish Template" />
+              <span class="y-status-badge y-status-disabled status-overlay">معطل</span>
+            </div>
+            <div class="card-content">
+              <div class="card-row">
+                <h3 class="t-title">قالب مطعم ومقهى ديليش</h3>
+                <div class="t-rating">
+                  <span>
+                    4.8
+                  </span>
+                  <i class="fas fa-star text-warning"></i>
+                </div>
+              </div>
+              <div class="card-row">
+                <span class="t-category">مطاعم وكافيهات</span>
+                <div class="t-downloads">
+                  <span>
+                    250
+                  </span>
+                  <i class="fas fa-download"></i>
+                </div>
+              </div>
+              <div class="card-footer-badge">
+                متوافق مع جميع الأجهزة
+              </div>
+            </div>
+          </div>
+
+          <div class="white-card template-card">
+            <div class="card-media">
+              <img src="../../assets/template.png" alt="Delish Template" />
+              <span class="y-status-badge y-status-disabled status-overlay">معطل</span>
+            </div>
+            <div class="card-content">
+              <div class="card-row">
+                <h3 class="t-title">قالب مطعم ومقهى ديليش</h3>
+                <div class="t-rating">
+                  <span>
+                    4.8
+                  </span>
+                  <i class="fas fa-star text-warning"></i>
+                </div>
+              </div>
+              <div class="card-row">
+                <span class="t-category">مطاعم وكافيهات</span>
+                <div class="t-downloads">
+                  <span>
+                    250
+                  </span>
+                  <i class="fas fa-download"></i>
+                </div>
+              </div>
+              <div class="card-footer-badge">
+                متوافق مع جميع الأجهزة
+              </div>
+            </div>
+          </div>
+
+        </div>
       </div>
     </div>
   </main>
 
   <script src="../../js/y-app-init.js"></script>
+  <script src="../../js/dropdown.js"></script>
 </body>
 
 </html>
