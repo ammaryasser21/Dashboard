@@ -40,7 +40,18 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: var(--y-space-24);
+    align-items: center;
   }
+  .form-row-separated {
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  .form-separator {
+    font-size: 2rem;
+    color: var(--y-color-muted);
+    font-weight: var(--y-text-medium);
+  }
+
 
   .field-help {
     font-size: 0.85rem;

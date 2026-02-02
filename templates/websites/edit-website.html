@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تعديل الموقع - Dashboard</title>
+  <link rel="manifest" href="../manifest.json" />
+  <link rel="icon" href="../../assets/icon.png" />
+  <script> (function(){const t=localStorage.getItem('theme');if(t==='dark')document.documentElement.classList.add('dark')})();</script>
+  <link rel="stylesheet" href="../../base/reset.css" />
+  <link rel="stylesheet" href="../../base/tokens.css" />
+  <link rel="stylesheet" href="../../base/utilities.css" />
+  <link rel="stylesheet" href="../../base/typography.css" />
+  <link rel="stylesheet" href="../../components/header.css" />
+  <link rel="stylesheet" href="../../components/sidebar.css" />
+  <link rel="stylesheet" href="../../components/buttons.css" />
+  <link rel="stylesheet" href="../../components/filter.css" />
+  <link rel="stylesheet" href="../../components/page-header.css" />
+  <link rel="stylesheet" href="../../components/cards.css" />
+  <link rel="stylesheet" href="../../components/status.css" />
+
+  <link rel="stylesheet" href="./styles.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+
+<body>
+  <y-navbar></y-navbar>
+
+  <main class="y-sidebar-layout websites-page">
+    <y-sidebar></y-sidebar>
+    <div class="main-content">
+      <div class="page-container">
+        <div class="y-page-header">
+          <div class="y-page-header-content">
+            <h1 class="y-page-title">تغيير قالب: موقع عيادة النور الطبية</h1>
+            <p class="y-page-subtitle">إدارة مواقع الشبكة</p>
+          </div>
+          <div class="y-page-header-meta">
+            <span class="y-page-date">الاثنين، 12 يناير 2026</span>
+            <span class="y-page-update">آخر تحديث: منذ 10 دقائق</span>
+          </div>
+        </div>
+
+        <div class="note warning">
+          <i class="fa-solid fa-exclamation-triangle"></i>
+          
+          <span><strong>ملاحظة مهمة:</strong>
+            عند تغيير القالب، سيتم تغيير تصميم الموقع والمحتوى بالكامل، لكن اسم الموقع والرابط سيبقيان كما هما. يمكنك التبديل بين الثيمات في أي وقت.
+          </span>
+        </div>
+
+        <form action="">
+            <div class="y-u-grid y-u-grid-2 y-u-gap-16 y-u-items-stretch">
+
+                <label class="template-option">
+                  <input type="radio" name="template" checked>
+                  <div class="white-card template-card">
+                    <span class="template-badge">القالب الحالي</span>
+              
+                    <div class="website-img">
+                      <img src="../../assets/website-1.png" alt="MY Clinic">
+                    </div>
+              
+                    <div class="website-body">
+                      <h3 class="small-title">عيادتي - MY Clinic</h3>
+                      <p class="small-subtitle">قالب مخصص للعيادات والمراكز الطبية</p>
+                    </div>
+                  </div>
+                </label>
+              
+                <label class="template-option">
+                  <input type="radio" name="template">
+                  <div class="white-card template-card">
+                    <span class="template-badge">القالب الحالي</span>
+              
+                    <div class="website-img">
+                      <img src="../../assets/website-2.png" alt="Delish">
+                    </div>
+              
+                    <div class="website-body">
+                      <h3 class="small-title">ديليش - Delish</h3>
+                      <p class="small-subtitle">قالب مخصص للمطاعم والمقاهي</p>
+                    </div>
+                  </div>
+                </label>
+                <label class="template-option">
+                  <input type="radio" name="template" checked>
+                  <div class="white-card template-card">
+                    <span class="template-badge">القالب الحالي</span>
+              
+                    <div class="website-img">
+                      <img src="../../assets/website-1.png" alt="MY Clinic">
+                    </div>
+              
+                    <div class="website-body">
+                      <h3 class="small-title">عيادتي - MY Clinic</h3>
+                      <p class="small-subtitle">قالب مخصص للعيادات والمراكز الطبية</p>
+                    </div>
+                  </div>
+                </label>
+              
+                <label class="template-option">
+                  <input type="radio" name="template">
+                  <div class="white-card template-card">
+                    <span class="template-badge">القالب الحالي</span>
+              
+                    <div class="website-img">
+                      <img src="../../assets/website-2.png" alt="Delish">
+                    </div>
+              
+                    <div class="website-body">
+                      <h3 class="small-title">ديليش - Delish</h3>
+                      <p class="small-subtitle">قالب مخصص للمطاعم والمقاهي</p>
+                    </div>
+                  </div>
+                </label>
+              
+              </div>
+
+              <div class="form-actions y-u-flex y-u-gap-8 y-u-flex-wrap">
+                <button type="submit" class="main-button">
+                    تأكيد التغيير
+                  
+                </button>
+                <a href="../websites/index.html" class="black-outline-button">
+                    إلغاء
+                </a>
+              </div>
+        </form>
+
+
+      </div>
+    </div>
+  </main>
+
+  <script src="../../js/y-app-init.js"></script>
+</body>
+
+</html>

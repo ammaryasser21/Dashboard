@@ -15,9 +15,11 @@
   <link rel="stylesheet" href="../../components/header.css" />
   <link rel="stylesheet" href="../../components/sidebar.css" />
   <link rel="stylesheet" href="../../components/buttons.css" />
-  <link rel="stylesheet" href="../../components/filter.css" />
   <link rel="stylesheet" href="../../components/page-header.css" />
   <link rel="stylesheet" href="../../components/cards.css" />
+  <link rel="stylesheet" href="../../components/status-cards.css" />
+  <link rel="stylesheet" href="../../components/status.css" />
+  <link rel="stylesheet" href="../../components/tables.css" />
 
   <link rel="stylesheet" href="./styles.css" />
 
@@ -36,12 +38,181 @@
       <div class="page-container">
         <div class="y-page-header">
           <div class="y-page-header-content">
-            <h1 class="y-page-title">المواقع</h1>
-            <p class="y-page-subtitle">إدارة مواقع الشبكة</p>
+            <h1 class="y-page-title">كافة المواقع</h1>
+            <p class="y-page-subtitle">إدارة جميع المواقع والقوالب الخاصة بك</p>
           </div>
           <div class="y-page-header-meta">
             <span class="y-page-date">الاثنين، 12 يناير 2026</span>
             <span class="y-page-update">آخر تحديث: منذ 10 دقائق</span>
+          </div>
+        </div>
+
+        <div class="stats-cards three-cards">
+          <div class="stat-card">
+            <div class="stat-info">
+              <h3 class="stat-label">إجمالي المواقع</h3>
+              <div class="stat-value green">2</div>
+            </div>
+            <div class="stat-icon-container green">
+              <i class="fa-solid fa-globe"></i>
+            </div>
+          </div>
+          
+          <div class="stat-card">
+            <div class="stat-info">
+              <h3 class="stat-label">المواقع النشطة</h3>
+              <div class="stat-value green">2</div>
+            </div>
+            <div class="stat-icon-container green">
+              <i class="fa-solid fa-globe"></i>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-info">
+              <h3 class="stat-label">القوالب المستخدمة</h3>
+              <div class="stat-value green">2</div>
+            </div>
+            <div class="stat-icon-container green">
+              <i class="fa-solid fa-file-lines"></i>
+            </div>
+          </div>
+        </div>
+
+        <div class="y-u-flex  y-u-m-t-16">
+          <a href="../add-website/index.html" class="main-button">
+            <i class="fa-solid fa-plus"></i>
+            إضافة موقع
+          </a>
+        </div>
+
+        <div class="websites-grid y-u-grid y-u-grid-2 y-u-gap-16">
+          <div class="website-card white-card">
+            <span class="y-status-pill y-status-badge-dot y-status-active">نشط</span>
+            <div class="website-card-header">
+              <h3 class="website-card-title">عيادة النور الطبية</h3>
+            </div>
+            <div class="website-card-url">
+              <a href="#" class="website-link">myplatform.com/alnoor-clinic <i class="fa-solid fa-arrow-left"></i></a>
+            </div>
+            <div class="website-card-template">
+              <button type="button" class="template-btn">
+                <i class="fa-solid fa-display"></i>
+                القالب: عيادتي - My Clinic
+              </button>
+            </div>
+            <div class="website-card-actions">
+              <div class="card-actions-left actions-cell action-icons-colored">
+                <button type="button" class="action-btn-icon action-delete" aria-label="حذف">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+                <button type="button" class="action-btn-icon action-edit" aria-label="تعديل">
+                  <i class="fa-solid fa-pen"></i>
+                </button>
+                <a href="../websites/edit-website.html" class="black-outline-button change-template-btn">
+                  <i class="fa-solid fa-display"></i>
+                  تغيير القالب
+                </a>
+              </div>
+              <div class="website-card-date">
+                تم الإنشاء: 20/1/2026
+              </div>
+            </div>
+          </div>
+          <div class="website-card white-card">
+            <span class="y-status-pill y-status-badge-dot y-status-active">نشط</span>
+            <div class="website-card-header">
+              <h3 class="website-card-title">عيادة النور الطبية</h3>
+            </div>
+            <div class="website-card-url">
+              <a href="#" class="website-link">myplatform.com/alnoor-clinic <i class="fa-solid fa-arrow-left"></i></a>
+            </div>
+            <div class="website-card-template">
+              <button type="button" class="template-btn">
+                <i class="fa-solid fa-display"></i>
+                القالب: عيادتي - My Clinic
+              </button>
+            </div>
+            <div class="website-card-actions">
+              <div class="card-actions-left actions-cell action-icons-colored">
+                <button type="button" class="action-btn-icon action-delete" aria-label="حذف">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+                <button type="button" class="action-btn-icon action-edit" aria-label="تعديل">
+                  <i class="fa-solid fa-pen"></i>
+                </button>
+                <a href="../websites/edit-website.html" class="black-outline-button change-template-btn">
+                  <i class="fa-solid fa-display"></i>
+                  تغيير القالب
+                </a>
+              </div>
+              <div class="website-card-date">
+                تم الإنشاء: 20/1/2026
+              </div>
+            </div>
+          </div>
+          <div class="website-card white-card">
+            <span class="y-status-pill y-status-badge-dot y-status-active">نشط</span>
+            <div class="website-card-header">
+              <h3 class="website-card-title">عيادة النور الطبية</h3>
+            </div>
+            <div class="website-card-url">
+              <a href="#" class="website-link">myplatform.com/alnoor-clinic <i class="fa-solid fa-arrow-left"></i></a>
+            </div>
+            <div class="website-card-template">
+              <button type="button" class="template-btn">
+                <i class="fa-solid fa-display"></i>
+                القالب: عيادتي - My Clinic
+              </button>
+            </div>
+            <div class="website-card-actions">
+              <div class="card-actions-left actions-cell action-icons-colored">
+                <button type="button" class="action-btn-icon action-delete" aria-label="حذف">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+                <button type="button" class="action-btn-icon action-edit" aria-label="تعديل">
+                  <i class="fa-solid fa-pen"></i>
+                </button>
+                <a href="../websites/edit-website.html" class="black-outline-button change-template-btn">
+                  <i class="fa-solid fa-display"></i>
+                  تغيير القالب
+                </a>
+              </div>
+              <div class="website-card-date">
+                تم الإنشاء: 20/1/2026
+              </div>
+            </div>
+          </div>
+          <div class="website-card white-card">
+            <span class="y-status-pill y-status-badge-dot y-status-active">نشط</span>
+            <div class="website-card-header">
+              <h3 class="website-card-title">عيادة النور الطبية</h3>
+            </div>
+            <div class="website-card-url">
+              <a href="#" class="website-link">myplatform.com/alnoor-clinic <i class="fa-solid fa-arrow-left"></i></a>
+            </div>
+            <div class="website-card-template">
+              <button type="button" class="template-btn">
+                <i class="fa-solid fa-display"></i>
+                القالب: عيادتي - My Clinic
+              </button>
+            </div>
+            <div class="website-card-actions">
+              <div class="card-actions-left actions-cell action-icons-colored">
+                <button type="button" class="action-btn-icon action-delete" aria-label="حذف">
+                  <i class="fa-solid fa-trash"></i>
+                </button>
+                <button type="button" class="action-btn-icon action-edit" aria-label="تعديل">
+                  <i class="fa-solid fa-pen"></i>
+                </button>
+                <a href="../websites/edit-website.html" class="black-outline-button change-template-btn">
+                  <i class="fa-solid fa-display"></i>
+                  تغيير القالب
+                </a>
+              </div>
+              <div class="website-card-date">
+                تم الإنشاء: 20/1/2026
+              </div>
+            </div>
           </div>
         </div>
 
