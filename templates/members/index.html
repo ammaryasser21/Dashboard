@@ -1,12 +1,10 @@
-
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>لوحة التحكم - Dashboard</title>
+  <title>كافة الأعضاء - Dashboard</title>
   <link rel="manifest" href="../manifest.json" />
   <link rel="icon" href="../../assets/icon.png" />
 
@@ -14,6 +12,7 @@
   <link rel="stylesheet" href="../../base/tokens.css" />
   <link rel="stylesheet" href="../../base/utilities.css" />
   <link rel="stylesheet" href="../../base/typography.css" />
+
   <link rel="stylesheet" href="../../components/header.css" />
   <link rel="stylesheet" href="../../components/sidebar.css" />
   <link rel="stylesheet" href="../../components/buttons.css" />
@@ -24,6 +23,8 @@
   <link rel="stylesheet" href="../../components/status-cards.css" />
   <link rel="stylesheet" href="../../components/status.css" />
   <link rel="stylesheet" href="../../components/cards.css" />
+  <link rel="stylesheet" href="../../components/forms.css" />
+  <link rel="stylesheet" href="../../components/action-bar.css" />
 
   <link rel="stylesheet" href="./styles.css" />
 
@@ -40,23 +41,249 @@
     <y-sidebar></y-sidebar>
     <div class="main-content">
       <div class="page-container">
+
         <div class="y-page-header">
           <div class="y-page-header-content">
             <h1 class="y-page-title">كافة الأعضاء</h1>
-            <p class="y-page-subtitle">مرحبًا بك، إليك نظرة عامة على متجرك</p>
+            <p class="y-page-subtitle">إدارة الاعضاء ومستخدمي المنصة</p>
           </div>
           <div class="y-page-header-meta">
-            <span class="y-page-date">الاثنين، 12 يناير 2026</span>
-            <span class="y-page-update">آخر تحديث: منذ 10 دقائق</span>
+            <a href="../stores/index.html" class="black-outline-button">
+              العودة للخلف
+              <i class="fa-solid fa-arrow-left"></i>
+            </a>
           </div>
         </div>
 
+        <div class="y-primary-action-row">
+          <button class="main-button">
+            إضافة عضو جديد
+            <i class="fa-solid fa-plus"></i>
+          </button>
+        </div>
+
+        <div class="y-filter-bar y-u-justify-between">
+
+          <div class="y-filter-group">
+
+            <div class="custom-dropdown">
+              <div class="dropdown-trigger btn-white">
+                <span>نوع الباقة</span>
+                <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+              </div>
+              <ul class="dropdown-options">
+                <li>اليمامة</li>
+                <li>الذهبية</li>
+              </ul>
+            </div>
+
+            <div class="custom-dropdown">
+              <div class="dropdown-trigger btn-white">
+                <span>الحالة</span>
+                <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+              </div>
+              <ul class="dropdown-options">
+                <li>نشط</li>
+                <li>معلق</li>
+              </ul>
+            </div>
+
+            <button class="btn-filter">تطبيق</button>
+
+          </div>
+
+          <div class="y-filter-group">
+            <div class="y-search-container">
+              <input type="text" placeholder="البحث..." class="y-search-input">
+              <i class="fa-solid fa-magnifying-glass y-search-icon"></i>
+            </div>
+            <button class="btn-filter">بحث</button>
+          </div>
+
+        </div>
+
+        <div class="card table-container white-card">
+          <table class="custom-table">
+            <thead>
+              <tr>
+                <th>اسم العضو</th>
+                <th>البريد الإلكتروني</th>
+                <th>نوع الحساب</th>
+                <th>الباقة</th>
+                <th>المتاجر</th>
+                <th>الحالة</th>
+                <th>تاريخ الإنضمام</th>
+                <th>الإجراءات</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>أحمد محمد</td>
+                <td>
+                  <div class="y-u-flex y-u-flex-col">
+                    <span>khaled.mohamed99</span>
+                    <span>@gmail.com</span>
+                  </div>
+                </td>
+                <td>تاجر</td>
+                <td>اليمامة</td>
+                <td>3</td>
+                <td>
+                  <span class="y-status-pill y-status-active">
+                    نشط
+                  </span>
+                </td>
+                <td>2/4/2024</td>
+                <td>
+                  <div class="actions-cell action-icons-colored">
+                    <button class="action-btn-icon action-view"><i class="fa-regular fa-eye"></i></button>
+                    <button class="action-btn-icon action-edit"><i class="fa-solid fa-pen"></i></button>
+                    <button class="action-btn-icon action-delete"><i class="fa-solid fa-trash"></i></button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+
+                <td>أحمد محمد</td>
+                <td>
+                  <div class="y-u-flex y-u-flex-col">
+                    <span>khaled.mohamed99</span>
+                    <span>@gmail.com</span>
+                  </div>
+                </td>
+                <td>تاجر</td>
+                <td>اليمامة</td>
+                <td>3</td>
+                <td>
+                  <span class="y-status-pill y-status-active">
+                    نشط
+                  </span>
+                </td>
+                <td>2/4/2024</td>
+                <td>
+                  <div class="actions-cell action-icons-colored">
+                    <button class="action-btn-icon action-view"><i class="fa-regular fa-eye"></i></button>
+                    <button class="action-btn-icon action-edit"><i class="fa-solid fa-pen"></i></button>
+                    <button class="action-btn-icon action-delete"><i class="fa-solid fa-trash"></i></button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td>أحمد محمد</td>
+                <td>
+                  <div class="y-u-flex y-u-flex-col">
+                    <span>khaled.mohamed99</span>
+                    <span>@gmail.com</span>
+                  </div>
+                </td>
+                <td>تاجر</td>
+                <td>اليمامة</td>
+                <td>3</td>
+                <td>
+                  <span class="y-status-pill y-status-expired">
+                    معلق
+                  </span>
+                </td>
+                <td>2/4/2024</td>
+                <td>
+                  <div class="actions-cell action-icons-colored">
+                    <button class="action-btn-icon action-view"><i class="fa-regular fa-eye"></i></button>
+                    <button class="action-btn-icon action-edit"><i class="fa-solid fa-pen"></i></button>
+                    <button class="action-btn-icon action-delete"><i class="fa-solid fa-trash"></i></button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td>أحمد محمد</td>
+                <td>
+                  <div class="y-u-flex y-u-flex-col">
+                    <span>khaled.mohamed99</span>
+                    <span>@gmail.com</span>
+                  </div>
+                </td>
+                <td>تاجر</td>
+                <td>اليمامة</td>
+                <td>3</td>
+                <td>
+                  <span class="y-status-pill y-status-expired">
+                    معلق
+                  </span>
+                </td>
+                <td>2/4/2024</td>
+                <td>
+                  <div class="actions-cell action-icons-colored">
+                    <button class="action-btn-icon action-view"><i class="fa-regular fa-eye"></i></button>
+                    <button class="action-btn-icon action-edit"><i class="fa-solid fa-pen"></i></button>
+                    <button class="action-btn-icon action-delete"><i class="fa-solid fa-trash"></i></button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td>أحمد محمد</td>
+                <td>
+                  <div class="y-u-flex y-u-flex-col">
+                    <span>khaled.mohamed99</span>
+                    <span>@gmail.com</span>
+                  </div>
+                </td>
+                <td>تاجر</td>
+                <td>اليمامة</td>
+                <td>3</td>
+                <td>
+                  <span class="y-status-pill y-status-active">
+                    نشط
+                  </span>
+                </td>
+                <td>2/4/2024</td>
+                <td>
+                  <div class="actions-cell action-icons-colored">
+                    <button class="action-btn-icon action-view"><i class="fa-regular fa-eye"></i></button>
+                    <button class="action-btn-icon action-edit"><i class="fa-solid fa-pen"></i></button>
+                    <button class="action-btn-icon action-delete"><i class="fa-solid fa-trash"></i></button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td>أحمد محمد</td>
+                <td>
+                  <div class="y-u-flex y-u-flex-col">
+                    <span>khaled.mohamed99</span>
+                    <span>@gmail.com</span>
+                  </div>
+                </td>
+                <td>تاجر</td>
+                <td>اليمامة</td>
+                <td>3</td>
+                <td>
+                  <span class="y-status-pill y-status-active">
+                    نشط
+                  </span>
+                </td>
+                <td>2/4/2024</td>
+                <td>
+                  <div class="actions-cell action-icons-colored">
+                    <button class="action-btn-icon action-view"><i class="fa-regular fa-eye"></i></button>
+                    <button class="action-btn-icon action-edit"><i class="fa-solid fa-pen"></i></button>
+                    <button class="action-btn-icon action-delete"><i class="fa-solid fa-trash"></i></button>
+                  </div>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
 
       </div>
     </div>
   </main>
 
   <script src="../../js/y-app-init.js"></script>
+  <script src="../../js/dropdown.js"></script>
 </body>
 
 </html>
