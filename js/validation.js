@@ -100,7 +100,6 @@ window.formSchemas = {
         { selector: '#siteDomain', rules: [window.validationRules.required] },
 
         // تم تعليق هذه الحقول لأنها غير موجودة في HTML صفحة الإضافة حالياً
-        // قم بإلغاء التعليق إذا أضفت حقول المالك
         // { selector: '#ownerName', rules: [window.validationRules.required] },
         // { selector: '#ownerEmail', rules: [window.validationRules.required, window.validationRules.email] }
     ]
