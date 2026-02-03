@@ -30,7 +30,7 @@
 .package-item {
     display: flex;
     justify-content: flex-start;
-    align-items: center;
+    align-items: flex-start;
     background-color: var(--y-color-white);
     padding: var(--y-space-12) var(--y-space-16);
     border: 1px solid var(--y-color-border-white);
@@ -49,6 +49,31 @@
     font-size: var(--font-s);
     color: var(--y-color-txt);
     font-weight: var(--y-text-medium);
+}
+
+.package-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--y-space-8);
+    flex: 1;
+}
+
+.package-extra-fields {
+    display: none;
+    margin-top: var(--y-space-8);
+    padding-top: var(--y-space-8);
+    border-top: 1px solid var(--y-color-border-white);
+}
+
+.package-item:has(.custom-checkbox:checked) {
+    border-color: var(--y-color-primary);
+    box-shadow: 0 0 0 2px var(--y-color-primary-subtle);
+}
+
+.package-item:has(.custom-checkbox:checked) .package-extra-fields {
+    display: flex;
+    flex-direction: column;
+    gap: var(--y-space-8);
 }
 
 .form-field .dropdown-trigger {

@@ -90,22 +90,86 @@
                   <h5 class="group-label">الباقات الشهرية</h5>
                   <label class="package-item">
                     <input type="checkbox" class="custom-checkbox">
-                    <span class="package-name">باقة شهرية - 1</span>
+                    <div class="package-body">
+                      <span class="package-name">باقة شهرية - 1</span>
+                      <div class="package-extra-fields">
+                        <div class="form-field">
+                          <label>اسم الباقة</label>
+                          <input type="text" placeholder="مثال: الباقة الأساسية الشهرية">
+                        </div>
+                        <div class="form-field">
+                          <label>السعر الشهري (ريال) <span class="danger">*</span></label>
+                          <input type="number" min="0" placeholder="مثال: 99">
+                        </div>
+                        <div class="form-field">
+                          <label>المميزات <span class="danger">*</span></label>
+                          <input type="text" placeholder="اكتب المميزات (سطر لكل ميزة)">
+                        </div>
+                      </div>
+                    </div>
                   </label>
                   <label class="package-item">
                     <input type="checkbox" class="custom-checkbox">
-                    <span class="package-name">باقة شهرية - 2</span>
+                    <div class="package-body">
+                      <span class="package-name">باقة شهرية - 2</span>
+                      <div class="package-extra-fields">
+                        <div class="form-field">
+                          <label>اسم الباقة</label>
+                          <input type="text" placeholder="مثال: الباقة المتقدمة الشهرية">
+                        </div>
+                        <div class="form-field">
+                          <label>السعر الشهري (ريال) <span class="danger">*</span></label>
+                          <input type="number" min="0" placeholder="مثال: 199">
+                        </div>
+                        <div class="form-field">
+                          <label>المميزات <span class="danger">*</span></label>
+                          <input type="text" placeholder="اكتب المميزات (سطر لكل ميزة)">
+                        </div>
+                      </div>
+                    </div>
                   </label>
                 </div>
                 <div class="packages-group">
                   <h5 class="group-label">الباقات السنوية</h5>
                   <label class="package-item">
                     <input type="checkbox" class="custom-checkbox">
-                    <span class="package-name">باقة سنوية - 1</span>
+                    <div class="package-body">
+                      <span class="package-name">باقة سنوية - 1</span>
+                      <div class="package-extra-fields">
+                        <div class="form-field">
+                          <label>اسم الباقة</label>
+                          <input type="text" placeholder="مثال: الباقة الأساسية السنوية">
+                        </div>
+                        <div class="form-field">
+                          <label>السعر السنوي (ريال) <span class="danger">*</span></label>
+                          <input type="number" min="0" placeholder="مثال: 999">
+                        </div>
+                        <div class="form-field">
+                          <label>المميزات <span class="danger">*</span></label>
+                          <input type="text" placeholder="اكتب المميزات (سطر لكل ميزة)">
+                        </div>
+                      </div>
+                    </div>
                   </label>
                   <label class="package-item">
                     <input type="checkbox" class="custom-checkbox">
-                    <span class="package-name">باقة سنوية - 2</span>
+                    <div class="package-body">
+                      <span class="package-name">باقة سنوية - 2</span>
+                      <div class="package-extra-fields">
+                        <div class="form-field">
+                          <label>اسم الباقة</label>
+                          <input type="text" placeholder="مثال: الباقة المتقدمة السنوية">
+                        </div>
+                        <div class="form-field">
+                          <label>السعر السنوي (ريال) <span class="danger">*</span></label>
+                          <input type="number" min="0" placeholder="مثال: 1499">
+                        </div>
+                        <div class="form-field">
+                          <label>المميزات <span class="danger">*</span></label>
+                          <input type="text" placeholder="اكتب المميزات (سطر لكل ميزة)">
+                        </div>
+                      </div>
+                    </div>
                   </label>
                 </div>
               </div>
@@ -181,7 +245,7 @@
 
           <form class="settings-form">
             <div class="form-field">
-              <label>التوافق <span class="danger">*</span></label>
+              <label>التوافق مع الأجهزة <span class="danger">*</span></label>
               <div class="y-u-flex y-u-flex-col y-u-gap-12">
                 <div class="checkbox-group">
                   <input type="checkbox" class="custom-checkbox" id="comp-desktop">
@@ -231,7 +295,7 @@
               <div class="y-u-flex y-u-flex-col y-u-gap-12 y-u-mb-16">
                 <div class="checkbox-group">
                   <input type="checkbox" class="custom-checkbox" id="feat-responsive" checked>
-                  <label for="feat-responsive" class="clickable-label">تصميم ريسيونسيف</label>
+                  <label for="feat-responsive" class="clickable-label"> تصميم متجاوب مع جميع الأجهزة</label>
                 </div>
                 <div class="checkbox-group">
                   <input type="checkbox" class="custom-checkbox" id="feat-customization" checked>

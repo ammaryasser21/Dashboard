@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="../../components/cards.css" />
   <link rel="stylesheet" href="../../components/forms.css" />
   <link rel="stylesheet" href="../../components/status.css" />
-
+  <link rel="stylesheet" href="../../components/filter.css" />
   <link rel="stylesheet" href="./styles.css" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -45,38 +45,25 @@
             <span class="y-page-update">آخر تحديث: منذ 10 دقائق</span>
           </div>
         </div>
-
         <div class="white-card">
-            <div class="card-header">
-                <h2 class="card-title"> تفاصيل الموقع</h2>
-            </div>
-
-            <form action="">
-                <div class="form-field">
-                    <label for="website-name">اسم الموقع </label>
-                    <input type="text" id="website-name" name="website-name" placeholder="مثال: عيادتي">
-                    <div class="field-help">اسم الموقع الذى سيظهر للمستخدمين</div>
-                </div>
-                <div class="form-field">
-                    <label for="website-url">رابط الموقع</label>
-                    <div class=" form-row form-row-separated">
-                        <div class="form-field">
-                            <input type="text" id="website-url" name="website-url" placeholder="my-clinic">
-                        </div>
-                        <span class="form-separator">/</span>
-                        <div class="form-field">
-                            <input type="text" id="website-url" name="website-url" placeholder="myplatform.com">
-                        </div>
-                    </div>
-                    <div class="field-help">الرابط الكامل سيكون: myplatform.com/subdomain</div>
-                </div>
-            </form>
-
-
+          <div class="note info">
+            <i class="fa-solid fa-info-circle"></i>
+            
+            <span>
+              <strong>ملاحظة: </strong>
+                يمكنك تغيير القالب في أي وقت بعد إنشاء الموقع. اسم الموقع يبقى كما هو، ولكن المحتوى والتصميم يتغيران حسب القالب المختار.
+            </span>
         </div>
-        <div class="white-card">
-            <div class="card-header">
+            <div class="y-filter-bar y-u-p-16">
                 <h2 class="card-title">اختر القالب</h2>
+
+                <div class="y-filter-group">
+                  <div class="y-search-container">
+                      <input type="text" placeholder="بحث باسم القالب..." class="y-search-input">
+                      <i class="fa-solid fa-magnifying-glass y-search-icon"></i>
+                  </div>
+                  <button class="btn-filter">بحث</button>
+              </div>
             </div>
 
             <div class="y-u-grid y-u-grid-2 y-u-gap-16 y-u-items-stretch">
@@ -147,15 +134,37 @@
               </div>
 
 
-            <div class="note info">
-                <i class="fa-solid fa-info-circle"></i>
-                
-                <span>
-                  <strong>ملاحظة: </strong>
-                    يمكنك تغيير القالب في أي وقت بعد إنشاء الموقع. اسم الموقع يبقى كما هو، ولكن المحتوى والتصميم يتغيران حسب القالب المختار.
-                </span>
-            </div>
+
         </div>
+        <div class="white-card">
+            <div class="card-header">
+                <h2 class="card-title"> تفاصيل الموقع</h2>
+            </div>
+
+            <form action="">
+                <div class="form-field">
+                    <label for="website-name">اسم الموقع </label>
+                    <input type="text" id="website-name" name="website-name" placeholder="مثال: عيادتي">
+                    <div class="field-help">اسم الموقع الذى سيظهر للمستخدمين</div>
+                </div>
+                <div class="form-field">
+                    <label for="website-url">رابط الموقع</label>
+                    <div class=" form-row form-row-separated">
+                        <div class="form-field">
+                            <input type="text" id="website-url" name="website-url" placeholder="my-clinic">
+                        </div>
+                        <span class="form-separator">/</span>
+                        <div class="form-field">
+                            <input type="text" id="website-url" name="website-url" placeholder="myplatform.com">
+                        </div>
+                    </div>
+                    <div class="field-help">الرابط الكامل سيكون: myplatform.com/subdomain</div>
+                </div>
+            </form>
+
+
+        </div>
+
         <div class="form-actions y-u-flex y-u-gap-8 y-u-flex-wrap">
             <button type="submit" class="main-button">
                 إنشاء الموقع
