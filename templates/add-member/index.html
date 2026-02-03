@@ -8,8 +8,8 @@
   <link rel="manifest" href="../manifest.json" />
   <link rel="icon" href="../../assets/icon.png" />
   <script>
-    (function(){const t=localStorage.getItem('theme');if(t==='dark')document.documentElement.classList.add('dark')})();
-    </script>
+    (function () { const t = localStorage.getItem('theme'); if (t === 'dark') document.documentElement.classList.add('dark') })();
+  </script>
 
   <link rel="stylesheet" href="../../base/reset.css" />
   <link rel="stylesheet" href="../../base/tokens.css" />
@@ -46,7 +46,7 @@
             العودة للخلف
             <i class="fa-solid fa-arrow-left"></i>
           </a>
-          
+
         </div>
         <form id="addMemberForm" class="add-member-form">
           <div class="form-row y-u-m-b-24">
@@ -56,7 +56,8 @@
             </div>
             <div class="form-field">
               <label for="email">البريد الإلكتروني</label>
-              <input type="email" id="email" name="email" value="Mohammed7778@gmail.com" placeholder="البريد الإلكتروني">
+              <input type="email" id="email" name="email" value="Mohammed7778@gmail.com"
+                placeholder="البريد الإلكتروني">
             </div>
           </div>
           <div class="form-row y-u-m-b-24">
@@ -75,7 +76,8 @@
           <div class="form-field y-u-m-b-24">
             <label>حالة الحساب</label>
             <div class="parent-switch">
-              <span class="status-text not-colored " data-active-text="حالة الحساب" data-inactive-text="حالة الحساب"></span>
+              <span class="status-text not-colored " data-active-text="حالة الحساب"
+                data-inactive-text="حالة الحساب"></span>
               <label class="switch">
                 <input type="checkbox" id="accountStatus" name="accountStatus" checked>
                 <span class="slider round"></span>
@@ -124,6 +126,9 @@
   </main>
 
   <script src="../../js/y-app-init.js"></script>
+  <script src="../../js/validation.js"></script>
+  <script src="../../js/pages/add-member.js"></script>
+
 </body>
 
 </html>

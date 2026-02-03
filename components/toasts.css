@@ -2,11 +2,13 @@
     position: fixed;
     top: 24px;
     left: 24px;
-    z-index: 9999;
+    z-index: 10000;
+    /* Increased z-index */
     display: flex;
     flex-direction: column;
     gap: 12px;
     pointer-events: none;
+    max-width: 100%;
 }
 
 .toast {
@@ -23,6 +25,22 @@
     pointer-events: auto;
     animation: toast-in 0.3s ease forwards;
     transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 480px) {
+    .toast-container {
+        left: 12px;
+        right: 12px;
+        top: 12px;
+        width: auto;
+    }
+
+    .toast {
+        min-width: 0;
+        width: 100%;
+    }
 }
 
 .toast.removing {
@@ -37,9 +55,29 @@
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    background-color: var(--y-color-success);
+    /* Background color removed here; handled by specific classes below */
     color: white;
     font-size: 14px;
+}
+
+/* --- Type Colors --- */
+.toast-success .toast-icon {
+    background-color: var(--y-color-success);
+}
+
+.toast-error .toast-icon {
+    background-color: var(--y-color-danger);
+}
+
+.toast-warning .toast-icon {
+    background-color: var(--y-color-warning);
+    color: #000;
+    /* Dark icon for yellow background */
+}
+
+.toast-info .toast-icon {
+    background-color: var(--y-color-info, #2196F3);
+    /* Fallback blue if variable missing */
 }
 
 .toast-text {
@@ -72,6 +110,7 @@
         transform: translateX(-100%);
         opacity: 0;
     }
+
     to {
         transform: translateX(0);
         opacity: 1;
@@ -83,15 +122,24 @@
         transform: translateX(0);
         opacity: 1;
     }
+
     to {
         transform: translateX(-100%);
         opacity: 0;
     }
 }
 
+/* --- RTL Support --- */
 [dir="rtl"] .toast-container {
     left: auto;
     right: 24px;
+}
+
+@media (max-width: 480px) {
+    [dir="rtl"] .toast-container {
+        right: 12px;
+        left: 12px;
+    }
 }
 
 [dir="rtl"] @keyframes toast-in {
@@ -99,6 +147,7 @@
         transform: translateX(100%);
         opacity: 0;
     }
+
     to {
         transform: translateX(0);
         opacity: 1;
@@ -110,6 +159,7 @@
         transform: translateX(0);
         opacity: 1;
     }
+
     to {
         transform: translateX(100%);
         opacity: 0;

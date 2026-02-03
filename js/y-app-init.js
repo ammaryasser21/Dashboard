@@ -179,7 +179,7 @@
       }
     };
 
-    
+
     const stored = localStorage.getItem("sidebar-collapsed");
     if (stored === "true" || (stored === null && window.innerWidth <= 800)) {
       sidebar.classList.add("collapsed");
@@ -187,14 +187,14 @@
     updateOverlay();
 
     toggleBtn.addEventListener("click", () => {
-      
+
       sidebar.classList.toggle("collapsed");
       const isCollapsed = sidebar.classList.contains("collapsed");
       localStorage.setItem("sidebar-collapsed", isCollapsed);
       updateOverlay();
     });
 
-    
+
     if (overlay) {
       overlay.addEventListener("click", () => {
         sidebar.classList.add("collapsed");
@@ -203,7 +203,7 @@
       });
     }
 
-    
+
     window.addEventListener("resize", () => {
       if (window.innerWidth <= 800 && !sidebar.classList.contains("collapsed")) {
         sidebar.classList.add("collapsed");
@@ -265,14 +265,14 @@
   const wireThemeToggle = (root = document) => {
     const themeToggle = root.querySelector("#themeToggle");
     if (!themeToggle) return;
-  
+
     const icon = themeToggle.querySelector("i");
-  
+
     const setTheme = (isDark, skipTransition = false) => {
       if (skipTransition) {
         document.body.classList.add('no-transition');
       }
-  
+
       if (isDark) {
         document.documentElement.classList.add("dark");
         if (icon) {
@@ -288,20 +288,20 @@
         }
         localStorage.setItem("theme", "light");
       }
-  
+
       if (skipTransition) {
         setTimeout(() => {
           document.body.classList.remove('no-transition');
         }, 50);
       }
     };
-  
+
     themeToggle.addEventListener("click", (e) => {
       e.preventDefault();
       const isDark = !document.documentElement.classList.contains("dark");
       setTheme(isDark, false);
     });
-  
+
     const savedTheme = localStorage.getItem("theme");
     if (savedTheme === "dark") {
       setTheme(true, true);
@@ -352,6 +352,7 @@
   };
 
   const initStatusPopups = () => {
+    // 1. Ensure CSS is loaded (Added check to prevent duplicates)
     if (!document.querySelector('link[href*="toasts.css"]')) {
       const link = document.createElement("link");
       link.rel = "stylesheet";
@@ -366,9 +367,8 @@
       document.head.appendChild(link);
     }
 
-    const triggers = document.querySelectorAll("[data-status-popup]");
-
-          const createToastContainer = () => {
+    // 2. Helper to get/create container
+    const createToastContainer = () => {
       let container = document.querySelector(".toast-container");
       if (!container) {
         container = document.createElement("div");
@@ -378,14 +378,27 @@
       return container;
     };
 
-    const showToast = (message, duration = 3000) => {
+    // 3. The Main Toast Function (Now supports 'type')
+    const showToast = (message, duration = 3000, type = 'success') => {
       const container = createToastContainer();
-      
       const toast = document.createElement("div");
-      toast.className = "toast";
+
+      // Configuration for different types
+      const types = {
+        success: { icon: 'fa-check', class: 'toast-success' },
+        error: { icon: 'fa-xmark', class: 'toast-error' },
+        warning: { icon: 'fa-exclamation', class: 'toast-warning' },
+        info: { icon: 'fa-info', class: 'toast-info' }
+      };
+
+      const currentType = types[type] || types.success;
+
+      // Add specific class for styling
+      toast.className = `toast ${currentType.class}`;
+
       toast.innerHTML = `
         <div class="toast-icon">
-          <i class="fa-solid fa-check"></i>
+          <i class="fa-solid ${currentType.icon}"></i>
         </div>
         <p class="toast-text">${message}</p>
         <button class="toast-close">
@@ -395,8 +408,19 @@
 
       container.appendChild(toast);
 
+      // Timeout ID to allow clearing it later
+      let timeoutId;
+
       const closeToast = () => {
+        // Prevent multiple removals
+        if (toast.classList.contains("removing")) return;
+
+        // Clear the auto-close timer if this was triggered manually
+        if (timeoutId) clearTimeout(timeoutId);
+
         toast.classList.add("removing");
+
+        // Wait for animation to finish then remove from DOM
         toast.addEventListener("animationend", () => {
           toast.remove();
           if (container.children.length === 0) {
@@ -405,101 +429,24 @@
         }, { once: true });
       };
 
-      toast.querySelector(".toast-close").addEventListener("click", closeToast);
+      // Auto-close timer
+      if (duration > 0) {
+        timeoutId = setTimeout(closeToast, duration);
+      }
 
-      setTimeout(closeToast, duration);
+      // Manual close listener
+      toast.querySelector(".toast-close").addEventListener("click", closeToast);
     };
 
+    // Expose to window
     window.showYStatusPopup = showToast;
 
-    const createConfirmModal = () => {
-      let modal = document.getElementById("globalConfirmModal");
-      if (!modal) {
-        modal = document.createElement("div");
-        modal.id = "globalConfirmModal";
-        modal.className = "status-popup-overlay";
-        modal.innerHTML = `
-          <div class="status-popup-card confirmation-card">
-            <div class="modal-danger-header">
-              <i class="fa-solid fa-triangle-exclamation"></i>
-            </div>
-            <div class="modal-content-area">
-              <h3 class="status-popup-text" id="confirmTitle">تأكيد الإجراء</h3>
-              <p class="confirmation-desc" id="confirmDesc">هل أنت متأكد من رغبتك في الاستمرار؟ لا يمكن التراجع عن هذا الإجراء.</p>
-              <div class="confirmation-actions">
-                <button type="button" class="main-button danger-btn" id="confirmActionBtn">تأكيد</button>
-                <button type="button" class="black-outline-button" id="cancelActionBtn">إلغاء</button>
-              </div>
-            </div>
-          </div>
-        `;
-        document.body.appendChild(modal);
-
-        modal.querySelector("#cancelActionBtn").addEventListener("click", () => {
-          modal.classList.remove("active");
-        });
-        modal.addEventListener("click", (e) => {
-          if (e.target === modal) modal.classList.remove("active");
-        });
-      }
-      return modal;
-    };
-
-    window.showYConfirmation = (options = {}) => {
-      const modal = createConfirmModal();
-      const title = modal.querySelector("#confirmTitle");
-      const desc = modal.querySelector("#confirmDesc");
-      const actionBtn = modal.querySelector("#confirmActionBtn");
-
-      title.textContent = options.title || "تأكيد الإجراء";
-      desc.textContent = options.desc || "هل أنت متأكد من رغبتك في الاستمرار؟";
-      actionBtn.textContent = options.confirmText || "تأكيد";
-      
-      const newActionBtn = actionBtn.cloneNode(true);
-      actionBtn.parentNode.replaceChild(newActionBtn, actionBtn);
-
-      newActionBtn.addEventListener("click", () => {
-        if (options.onConfirm) options.onConfirm();
-        modal.classList.remove("active");
-      });
-
-      modal.classList.add("active");
-    };
-
-    const resetTriggers = document.querySelectorAll("[data-confirm-reset]");
-    resetTriggers.forEach(trigger => {
-      trigger.addEventListener("click", (e) => {
-        if (trigger.dataset.confirmed === "true") {
-          return;
-        }
-
-        e.preventDefault();
-        e.stopPropagation();
-
-        window.showYConfirmation({
-          title: "تأكيد إعادة التعيين",
-          desc: "هل أنت متأكد من رغبتك في إعادة تعيين كافة الإعدادات إلى القيم الافتراضية؟",
-          confirmText: "إعادة تعيين",
-          onConfirm: () => {  
-            if (trigger.onclick) {
-              trigger.onclick();
-            } else if (trigger.type === "submit") {
-              const form = trigger.closest("form");
-              if (form) {
-                form.submit();
-              }
-            } else {
-              trigger.dataset.confirmed = "true";
-              trigger.click();
-            }
-          }
-        });
-      });
-    });
-
+    // 4. Bind to HTML triggers
+    const triggers = document.querySelectorAll("[data-status-popup]");
     if (triggers.length > 0) {
       triggers.forEach((trigger) => {
         trigger.addEventListener("click", (event) => {
+          // Prevent default if it's a submit button (unless handled elsewhere)
           if (
             trigger.matches("button[type='submit'], input[type='submit']") ||
             (trigger.tagName === "BUTTON" && !trigger.getAttribute("type"))
@@ -507,10 +454,12 @@
             event.preventDefault();
           }
 
-          const message =
-            trigger.dataset.statusPopupMessage?.trim() || "تم الحفظ بنجاح";
+          const message = trigger.dataset.statusPopupMessage?.trim() || "تم الإجراء بنجاح";
           const duration = Number(trigger.dataset.statusPopupDuration) || 3000;
-          showToast(message, duration);
+          // New: Allow setting type via data attribute (e.g., data-status-type="error")
+          const type = trigger.dataset.statusType || 'success';
+
+          showToast(message, duration, type);
         });
       });
     }

@@ -1,6 +1,9 @@
 /**
- * Yamamah Dashboard Validation Utility
- * Powered by Just-Validate
+ * Yamamah Dashboard Validation Engine
+ * -----------------------------------
+ * - Auto-loads JustValidate library
+ * - Contains central Schemas for all forms
+ * - Handles custom dropdowns automatically
  */
 
 const validationConfig = {
@@ -15,65 +18,134 @@ const validationConfig = {
     },
 };
 
-window.initFormValidation = function(form, rules, onSuccess) {
-    if (!window.JustValidate) {
-        console.error('JustValidate library not loaded');
+// --- 1. Auto-Load Library ---
+function loadJustValidateLib(callback) {
+    if (window.JustValidate) {
+        callback();
         return;
     }
+    const script = document.createElement('script');
+    script.src = 'https://unpkg.com/just-validate@latest/dist/just-validate.production.min.js';
+    script.onload = callback;
+    script.onerror = () => console.error('Error loading JustValidate library');
+    document.head.appendChild(script);
+}
 
-    const validator = new JustValidate(form, validationConfig);
-
-    rules.forEach(rule => {
-        validator.addField(rule.selector, rule.rules, rule.config);
-    });
-
-    if (onSuccess) {
-        validator.onSuccess(onSuccess);
-    }
-
-    return validator;
-};
-
-const messages = {
+// --- 2. Common Rules ---
+const msg = {
     required: 'هذا الحقل مطلوب',
     email: 'البريد الإلكتروني غير صحيح',
-    number: 'يجب أن يكون رقماً',
-    minLength: (min) => `يجب أن يكون على الأقل ${min} حروف`,
-    maxLength: (max) => `يجب أن لا يتجاوز ${max} حروف`,
-    url: 'رابط غير صحيح',
+    number: 'يجب أن يكون رقماً صحيحاً',
+    url: 'الرابط غير صحيح',
 };
 
 window.validationRules = {
-    required: {
-        rule: 'required',
-        errorMessage: messages.required,
-    },
-    email: {
-        rule: 'email',
-        errorMessage: messages.email,
-    },
-    number: {
-        rule: 'number',
-        errorMessage: messages.number,
-    },
+    required: { rule: 'required', errorMessage: msg.required },
+    email: { rule: 'email', errorMessage: msg.email },
+    number: { rule: 'number', errorMessage: msg.number },
     url: {
         rule: 'customRegexp',
-        value: /^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(\/\S*)?$/i,
-        errorMessage: messages.url,
+        value: /^(https?:\/\/)?([\da-z\.-]+)\.([a-z\.]{2,6})([\/\w \.-]*)*\/?$/,
+        errorMessage: msg.url
     },
-    minLength: (min) => ({
-        rule: 'minLength',
-        value: min,
-        errorMessage: messages.minLength(min),
-    }),
-    maxLength: (max) => ({
-        rule: 'maxLength',
-        value: max,
-        errorMessage: messages.maxLength(max),
-    }),
-    minFilesCount: (count, message) => ({
-        rule: 'minFilesCount',
-        value: count,
-        errorMessage: message || `يرجى اختيار على الأقل ${count} ملفات`,
-    }),
+    saudiMobile: {
+        rule: 'customRegexp',
+        value: /^(009665|9665|\+9665|05|5)([0-9]{8})$/,
+        errorMessage: 'رقم الجوال غير صحيح'
+    }
+};
+
+// --- 3. Central Schemas (المخططات الموحدة) ---
+window.formSchemas = {
+    //  تسجيل الدخول
+    login: [
+        { selector: '#email', rules: [window.validationRules.required, window.validationRules.email] },
+        { selector: '#password', rules: [window.validationRules.required] }
+    ],
+    //  تعديل مستخدم
+    user: [
+        { selector: '#userName', rules: [window.validationRules.required] },
+        { selector: '#userEmail', rules: [window.validationRules.required, window.validationRules.email] },
+        { selector: '#userPass', rules: [window.validationRules.required] },
+        { selector: '#userRole', rules: [window.validationRules.required] }
+    ],
+    //  تعديل عضو
+    member: [
+        { selector: '#fullName', rules: [window.validationRules.required] },
+        { selector: '#email', rules: [window.validationRules.required, window.validationRules.email] },
+        { selector: '#mobile', rules: [window.validationRules.required, window.validationRules.saudiMobile] },
+        { selector: '#accountType', rules: [window.validationRules.required] }
+    ],
+    //  تعديل قالب
+    template: [
+        { selector: '#templateName', rules: [window.validationRules.required] },
+        { selector: '#templateDesc', rules: [window.validationRules.required] },
+        { selector: '#templateCategory', rules: [window.validationRules.required] },
+        { selector: '#templatePriceMonth', rules: [window.validationRules.required, window.validationRules.number] },
+        { selector: '#templatePriceYear', rules: [window.validationRules.required, window.validationRules.number] },
+        { selector: '#templateVersion', rules: [window.validationRules.required] },
+        { selector: '#previewUrl', rules: [window.validationRules.required, window.validationRules.url] }
+    ],
+    //  (Addon)
+    addon: [
+        { selector: '#addonName', rules: [window.validationRules.required] },
+        { selector: '#addonDesc', rules: [window.validationRules.required] },
+        { selector: '#addonPrice', rules: [window.validationRules.required, window.validationRules.number] },
+        { selector: '#addonCategory', rules: [window.validationRules.required] }
+    ],
+    //  تعديل موقع
+    website: [
+        { selector: '#siteName', rules: [window.validationRules.required] },
+        // تم الاكتفاء بـ required لأن الحقل هو subdomain وليس رابط كامل
+        { selector: '#siteDomain', rules: [window.validationRules.required] },
+
+        // تم تعليق هذه الحقول لأنها غير موجودة في HTML صفحة الإضافة حالياً
+        // قم بإلغاء التعليق إذا أضفت حقول المالك
+        // { selector: '#ownerName', rules: [window.validationRules.required] },
+        // { selector: '#ownerEmail', rules: [window.validationRules.required, window.validationRules.email] }
+    ]
+};
+
+// --- 4. Main Init Function ---
+window.initFormValidation = function (formSelector, schemaNameOrRules, onSuccess) {
+    loadJustValidateLib(() => {
+        const form = document.querySelector(formSelector);
+        if (!form) return;
+
+        const validator = new JustValidate(formSelector, validationConfig);
+
+        let rulesToApply = [];
+        if (typeof schemaNameOrRules === 'string') {
+            rulesToApply = window.formSchemas[schemaNameOrRules] || [];
+        } else {
+            rulesToApply = schemaNameOrRules;
+        }
+
+        rulesToApply.forEach(item => {
+            const field = document.querySelector(item.selector);
+            // إضافة التحقق فقط إذا كان الحقل موجوداً في الصفحة
+            if (field) {
+                validator.addField(item.selector, item.rules, item.config);
+            }
+        });
+
+        if (onSuccess) validator.onSuccess(onSuccess);
+
+        form.querySelectorAll('.custom-dropdown').forEach(dropdown => {
+            const input = dropdown.parentElement.querySelector('input[type="hidden"]');
+            if (input) {
+                const options = dropdown.querySelectorAll('.dropdown-options li');
+                options.forEach(opt => {
+                    opt.addEventListener('click', () => {
+                        input.value = opt.getAttribute('data-value');
+                        // إعادة التحقق يدوياً عند اختيار قيمة من القائمة
+                        validator.revalidateField('#' + input.id);
+
+                        const trigger = dropdown.querySelector('.dropdown-trigger span');
+                        if (trigger) trigger.textContent = opt.textContent;
+                    });
+                });
+            }
+        });
+    });
 };
