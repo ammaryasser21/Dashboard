@@ -1,8 +1,4 @@
 document.addEventListener('DOMContentLoaded', function () {
-
-
-
-
     let THEME = {};
 
     function updateThemeColors() {
@@ -431,7 +427,7 @@ document.addEventListener('DOMContentLoaded', function () {
                                 size: 12
                             },
                             color: THEME.colors.text,
-                            generateLabels: function(chart) {
+                            generateLabels: function (chart) {
                                 const data = chart.data;
                                 if (data.labels.length && data.datasets.length) {
                                     return data.labels.map((label, i) => {
@@ -459,7 +455,7 @@ document.addEventListener('DOMContentLoaded', function () {
                         cornerRadius: 8,
                         displayColors: true,
                         callbacks: {
-                            label: function(context) {
+                            label: function (context) {
                                 const label = context.label || '';
                                 const value = context.parsed || 0;
                                 const total = context.dataset.data.reduce((a, b) => a + b, 0);
@@ -470,18 +466,18 @@ document.addEventListener('DOMContentLoaded', function () {
                     },
                     centerText: {
                         id: 'centerText',
-                        beforeDraw: function(chart) {
+                        beforeDraw: function (chart) {
                             const ctx = chart.ctx;
                             const centerX = chart.chartArea.left + (chart.chartArea.right - chart.chartArea.left) / 2;
                             const centerY = chart.chartArea.top + (chart.chartArea.bottom - chart.chartArea.top) / 2;
-                            
+
                             ctx.save();
                             ctx.font = 'bold 20px ' + THEME.fonts.family;
                             ctx.fillStyle = THEME.colors.text;
                             ctx.textAlign = 'center';
                             ctx.textBaseline = 'middle';
                             ctx.fillText('﷼ 200,000', centerX, centerY - 10);
-                            
+
                             ctx.font = '12px ' + THEME.fonts.family;
                             ctx.fillStyle = THEME.colors.text;
                             ctx.fillText('إجمالي الإيرادات', centerX, centerY + 15);

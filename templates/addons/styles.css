@@ -144,3 +144,9 @@
         font-size: 0.75rem;
     }
 }
+
+@media (max-width: 480px) {
+    .addons-dashboard .btn-white {
+        width: auto;
+    }
+}

@@ -17,6 +17,9 @@
     min-width: var(--y-space-300);
 }
 @media (max-width: 768px) {
+    .btn-white {
+        width: auto;
+    }
     .y-search-input {
         min-width: auto;
     }

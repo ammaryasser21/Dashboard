@@ -29,6 +29,7 @@
 .network-manager-wrap {
   flex-shrink: 0;
 }
+
 .network-manager-checkbox {
   position: absolute;
   width: 0;
@@ -36,6 +37,7 @@
   opacity: 0;
   pointer-events: none;
 }
+
 .network-manager-btn {
   display: inline-flex;
   align-items: center;
@@ -53,19 +55,23 @@
   font-family: var(--y-font-sans);
   white-space: nowrap;
 }
+
 .network-manager-btn:hover {
   background: var(--y-color-border-white);
   border-color: var(--y-color-border);
 }
+
 .network-manager-wrap:has(.network-manager-checkbox:checked) .network-manager-btn {
   background: var(--y-color-primary);
   color: var(--y-color-white);
   border-color: var(--y-color-primary);
 }
+
 .network-manager-icon {
   font-size: 1.1rem;
   display: none;
 }
+
 @media (max-width: 768px) {
   .network-manager-btn {
     width: 42px;
@@ -74,9 +80,11 @@
     border-radius: 50%;
     min-width: 42px;
   }
+
   .network-manager-text {
     display: none;
   }
+
   .network-manager-icon {
     display: block;
   }
@@ -304,7 +312,7 @@
 
   .menu-toggle-btn {
     display: flex;
-    
+
   }
 }
 
@@ -327,8 +335,9 @@
 
   .header-logo img {
     height: 60px;
-    
+
   }
+
   .user-profile {
 
     padding: 0px;

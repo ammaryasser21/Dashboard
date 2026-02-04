@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
         trigger.addEventListener('click', () => {
             const targetId = trigger.getAttribute('data-target');
             const target = document.getElementById(targetId);
-            
+
             if (target) {
                 target.classList.toggle('is-open');
                 trigger.classList.toggle('is-active');
@@ -55,13 +55,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const nationalAddressFileInput = document.getElementById('national-address');
     const nationalAddressWrapper = nationalAddressFileInput?.closest('[data-file-upload]');
     const nationalAddressRemoveBtn = nationalAddressWrapper?.querySelector('[data-file-remove]');
-    
+
     const hasFileUploaded = () => {
-        return nationalAddressFileInput && 
-               nationalAddressFileInput.files && 
-               nationalAddressFileInput.files.length > 0;
+        return nationalAddressFileInput &&
+            nationalAddressFileInput.files &&
+            nationalAddressFileInput.files.length > 0;
     };
-    
+
     const hasAddressFieldsFilled = () => {
         const building = document.getElementById('national-address-building')?.value?.trim();
         const district = document.getElementById('national-address-district')?.value?.trim();
@@ -69,38 +69,38 @@ document.addEventListener('DOMContentLoaded', () => {
         const postal = document.getElementById('national-address-postal')?.value?.trim();
         return !!(building && district && city && postal);
     };
-    
+
     const updateNationalAddressFieldsValidation = () => {
         const hasFile = hasFileUploaded();
-        
+
         nationalAddressFields.forEach(({ selector, rules }) => {
             try {
                 validator.removeField(selector);
             } catch (_) {
             }
-            
+
             if (!hasFile) {
                 validator.addField(selector, rules);
             }
         });
     };
-    
+
     const updateNationalAddressFileValidation = () => {
         const hasFile = hasFileUploaded();
         const hasFields = hasAddressFieldsFilled();
-        
+
         try {
             validator.removeField('#national-address');
         } catch (_) {
         }
-        
+
         if (!hasFields) {
             validator.addField('#national-address', [
                 validationRules.minFilesCount(1, 'يرجى إرفاق ملف العنوان الوطني أو ملء الحقول')
             ]);
         }
     };
-    
+
     const updateNationalAddressValidation = () => {
         updateNationalAddressFieldsValidation();
         updateNationalAddressFileValidation();
@@ -115,11 +115,11 @@ document.addEventListener('DOMContentLoaded', () => {
             }, 100);
         });
     }
-    
+
     validator.addField('#iban-number', [
         validationRules.minFilesCount(1, 'يرجى إرفاق ملف رقم الآيبان')
     ]);
-    
+
     ['#national-address-building', '#national-address-district', '#national-address-city', '#national-address-postal'].forEach(selector => {
         const field = document.querySelector(selector);
         if (field) {
@@ -131,7 +131,7 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
     });
-    
+
     if (nationalAddressFileInput) {
         nationalAddressFileInput.addEventListener('change', () => {
             updateNationalAddressValidation();

@@ -119,3 +119,12 @@
     justify-content: space-between;
   }
 }
+@media (max-width: 480px) {
+  .sp-websites-bar {
+    flex-direction: column;
+    gap: var(--y-space-8);
+  }
+  .sp-websites-bar > a{
+    width: fit-content;
+  }
+}

@@ -97,7 +97,7 @@
               color: theme.text,
               generateLabels: function (chart) {
                 var data = chart.data;
-                var t = getTheme(); 
+                var t = getTheme();
                 if (!data.labels.length || !data.datasets.length) return [];
                 return data.labels.map(function (label, i) {
                   var value = data.datasets[0].data[i];
@@ -137,10 +137,10 @@
     var observer = new MutationObserver(function (mutations) {
       mutations.forEach(function (m) {
         if (m.attributeName === 'class') {
-            setTimeout(function () {
-              applyThemeToSubscriptionsChart();
-              applyThemeToPaymentsChart();
-            }, 50);
+          setTimeout(function () {
+            applyThemeToSubscriptionsChart();
+            applyThemeToPaymentsChart();
+          }, 50);
         }
       });
     });

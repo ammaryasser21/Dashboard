@@ -29,14 +29,17 @@
                 <td>
                     <span class="tag-badge"> {{ value3 }}</span>
                 </td>
-                <td> <div class="{class-name}">{{ value5 }}</div> </td>
+                <td>
+                    <div class="{class-name}">{{ value5 }}</div>
+                </td>
                 <td>
                     <div class="actions-cell action-{icons-colored | icons-muted | text-icon-muted}">
-                        <button type="button" class="action-btn action-{view | edit | delete}" aria-label="{view | edit | delete}">
-                          <i class="fa-regular fa-{eye | pen | trash}"></i>
-                          {<span>{text}</span> | ---- }
+                        <button type="button" class="action-btn action-{view | edit | delete}"
+                            aria-label="{view | edit | delete}">
+                            <i class="fa-regular fa-{eye | pen | trash}"></i>
+                            {<span>{text}</span> | ---- }
                         </button>
-                      </div>
+                    </div>
 
                 </td>
             </tr>
