@@ -225,6 +225,22 @@
   width: 100%;
 }
 
+.submenu-only-active {
+  display: none;
+}
+
+.sidebar .submenu-only-active:has(.submenu-link.active) {
+  display: block;
+}
+.submenu-only-active-wrapper button.submenu-toggle
+{
+  display: none;
+
+}
+.submenu-only-active-wrapper:has(.submenu-link.active) button.submenu-toggle{
+  display: block;
+}
+
 .submenu-link {
   display: block;
   padding: 10px 24px 10px 48px;

@@ -42,7 +42,7 @@
 
 .stat-label {
   font-size: 1rem;
-  color: var(--y-color-border);
+  color: var(--y-color-txt);
   font-weight: var(--y-text-medium);
   margin: 0;
 }

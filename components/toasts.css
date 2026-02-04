@@ -128,7 +128,6 @@
         opacity: 0;
     }
 }
-
 /* --- RTL Support --- */
 [dir="rtl"] .toast-container {
     left: auto;

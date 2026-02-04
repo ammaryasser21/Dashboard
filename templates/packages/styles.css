@@ -44,6 +44,77 @@
     font-size: var(--font-xs);
 }
 
+.action-btn.action-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--y-space-6);
+    border: 1px solid var(--y-color-danger);
+    color: var(--y-color-danger);
+    background: transparent;
+    padding: var(--y-space-6) var(--y-space-12);
+    border-radius: var(--y-radius-s);
+    cursor: pointer;
+    transition: var(--y-transition);
+    font-size: var(--font-s);
+}
+
+.action-btn.action-toggle i {
+    font-size: 1rem;
+}
+
+.action-btn.action-toggle:hover {
+    background: var(--y-dash-subtle-danger);
+}
+
+.action-btn.action-toggle:not(:has(.template-status-toggle:checked)) {
+    border-color: var(--y-color-border-white);
+    color: var(--y-color-muted);
+}
+
+.action-btn.action-toggle:has(.template-status-toggle:checked):hover {
+    background: var(--y-dash-subtle-danger);
+    color: var(--y-color-danger);
+    border-color: var(--y-color-danger);
+}
+.action-btn.action-toggle:not(:has(.template-status-toggle:checked)):hover {
+        background: var(--y-dash-subtle-success);
+            color: var(--y-color-success);
+            border-color: var(--y-color-success);
+}
+.action-btn.action-toggle::after {
+    content: '';
+    margin-inline-start: var(--y-space-4);
+}
+
+.action-btn.action-toggle:has(.template-status-toggle:checked)::after {
+    content: attr(data-enabled-text);
+}
+
+.action-btn.action-toggle:not(:has(.template-status-toggle:checked))::after {
+    content: attr(data-disabled-text);
+}
+
+/* Toggle status badge text & colors based on checkbox (CSS-only) */
+.package-status-badge::after {
+    content: attr(data-active-text);
+}
+
+tr:has(.template-status-toggle:not(:checked)) .package-status-badge::after {
+    content: attr(data-inactive-text);
+}
+
+.package-status-badge {
+    /* افتراضياً: نشط (أخضر) باستخدام نفس ألوان status */
+    background-color: var(--y-dash-bg-delivered);
+    color: var(--y-dash-txt-delivered);
+}
+
+tr:has(.template-status-toggle:not(:checked)) .package-status-badge {
+    /* عندما يكون toggle غير مفعّل: معطل (أحمر) */
+    background-color: var(--y-dash-bg-cancelled);
+    color: var(--y-dash-txt-cancelled);
+}
 /* Responsive adjustments */
 @media (max-width: 768px) {
 

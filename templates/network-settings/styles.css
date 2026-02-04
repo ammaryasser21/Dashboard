@@ -116,7 +116,7 @@
 
 .security-list {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
     gap: var(--y-space-24);
 }
 
@@ -127,6 +127,9 @@
     padding: var(--y-space-16);
     background-color: var(--y-color-bg);
     border-radius: var(--y-radius-s);
+}
+.security-item .parent-switch {
+    width: fit-content;
 }
 
 .security-info h3 {

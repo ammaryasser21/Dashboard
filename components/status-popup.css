@@ -165,7 +165,7 @@
 .field-icon {
   position: absolute;
   left: var(--y-space-12);
-  top: 50%;
+  top: 27px;
   transform: translateY(-50%);
   background: none;
   border: none;
