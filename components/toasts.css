@@ -142,7 +142,15 @@
     }
 }
 
-[dir="rtl"] @keyframes toast-in {
+[dir="rtl"] .toast {
+    animation: toast-in-rtl 0.3s ease forwards;
+}
+
+[dir="rtl"] .toast.removing {
+    animation: toast-out-rtl 0.3s ease forwards;
+}
+
+@keyframes toast-in-rtl {
     from {
         transform: translateX(100%);
         opacity: 0;
@@ -154,7 +162,7 @@
     }
 }
 
-[dir="rtl"] @keyframes toast-out {
+@keyframes toast-out-rtl {
     from {
         transform: translateX(0);
         opacity: 1;
