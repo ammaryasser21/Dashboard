@@ -10,28 +10,29 @@
           <span class="sidebar-text">الرئيسية</span>
         </a>
       </li>
-      <li class="sidebar-item sidebar-item-default">
-        <a href="../users/index.html" class="sidebar-link">
-          <i class="fa-solid fa-users sidebar-icon"></i>
-          <span class="sidebar-text">إدارة المستخدمين</span>
-        </a>
-      </li>
-      <li class="sidebar-item sidebar-item-default">
-        <a href="../stores/index.html" class="sidebar-link">
-          <i class="fa-solid fa-store sidebar-icon"></i>
-          <span class="sidebar-text"> إدارة المتاجر</span>
-        </a>
+      <li class="sidebar-item sidebar-item-default has-submenu submenu-only-active-wrapper">
+        <div class="sidebar-link-wrapper">
+          <a href="../users/index.html" class="sidebar-link">
+            <i class="fa-solid fa-users sidebar-icon"></i>
+            <span class="sidebar-text"> إدارة المستخدمين</span>
+          </a>
+          <button class="submenu-toggle" aria-label="Toggle Submenu">
+            <i class="fa-solid fa-chevron-down"></i>
+          </button>
+        </div>
+        <ul class="sidebar-submenu">
+          <li class="submenu-item submenu-only-active">
+            <a href="../stores/index.html" class="submenu-link"> ادارة المتاجر</a>
+          </li>
+          <li class="submenu-item submenu-only-active">
+            <a href="../packages/index.html" class="submenu-link">اداراة الباقات</a>
+          </li>
+        </ul>
       </li>
       <li class="sidebar-item sidebar-item-default">
         <a href="../subscriptions/index.html" class="sidebar-link">
-          <i class="fa-solid fa-dollar-sign sidebar-icon"></i>
+          <i class="fa-solid fa-user-check sidebar-icon"></i>
           <span class="sidebar-text"> الإشتراكات</span>
-        </a>
-      </li>
-      <li class="sidebar-item sidebar-item-default">
-        <a href="../packages/index.html" class="sidebar-link">
-          <i class="fa-solid fa-box sidebar-icon"></i>
-          <span class="sidebar-text"> الباقات</span>
         </a>
       </li>
       <li class="sidebar-item sidebar-item-default">
@@ -40,21 +41,11 @@
           <span class="sidebar-text"> المدفوعات</span>
         </a>
       </li>
-      <li class="sidebar-item sidebar-item-default has-submenu">
-        <div class="sidebar-link-wrapper">
-          <a href="../settings/index.html" class="sidebar-link">
-            <i class="fa-solid fa-clipboard-list sidebar-icon"></i>
-            <span class="sidebar-text"> الإعدادات</span>
-          </a>
-          <button class="submenu-toggle" aria-label="Toggle Submenu">
-            <i class="fa-solid fa-chevron-down"></i>
-          </button>
-        </div>
-        <ul class="sidebar-submenu">
-          <li class="submenu-item">
-            <a href="../settings/index.html" class="submenu-link">الإعدادات</a>
-          </li>
-        </ul>
+      <li class="sidebar-item sidebar-item-default">
+        <a href="../settings/index.html" class="sidebar-link">
+          <i class="fa-solid fa-gear sidebar-icon"></i>
+          <span class="sidebar-text"> الإعدادات</span>
+        </a>
       </li>
       <li class="sidebar-item sidebar-item-network has-submenu">
         <div class="sidebar-link-wrapper">

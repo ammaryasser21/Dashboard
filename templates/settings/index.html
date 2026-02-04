@@ -40,7 +40,7 @@
         <div class="page-header">
           <div class="page-header-content">
             <h1 class="page-title">الإعدادات</h1>
-            <p class="page-subtitle">قم بإدارة وتخصيص إعدادات متجرك الإلكتروني</p>
+            <p class="page-subtitle">إدارة ومراقبة جميع الاعدادات</p>
           </div>
           <div class="page-header-meta">
             <span class="page-date">الاثنين، 12 يناير 2026</span>
@@ -102,18 +102,13 @@
                   <span class="slider round"></span>
                 </label>
               </div>
-              <div class="form-field">
-                <label for="packagePolicy">سياسة تغيير الباقة</label>
-                <div class="custom-dropdown">
-                  <div class="dropdown-trigger btn-white">
-                    <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
-                    <span>الترقية الفورية مع دفع الفرق</span>
-                  </div>
-                  <ul class="dropdown-options">
-                    <li>الترقية الفورية مع دفع الفرق</li>
-                    <li>تأجيل الترقية لنهاية الفترة</li>
-                  </ul>
-                </div>
+              <div class="parent-switch">
+                <span class="status-text not-colored" data-active-text="سياسة تغيير الباقة"
+                  data-inactive-text=" تعطيل سياسة تغيير الباقة"></span>
+                <label class="switch">
+                  <input type="checkbox" id="packagePolicy" checked>
+                  <span class="slider round"></span>
+                </label>
               </div>
             </div>
           </div>
