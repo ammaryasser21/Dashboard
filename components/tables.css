@@ -126,7 +126,8 @@
     border-bottom: none;
 }
 
-.tag-badge, .feature-tag {
+.tag-badge,
+.feature-tag {
     display: inline-block;
     padding: var(--y-space-2) var(--y-space-8);
     border-radius: var(--y-radius-s);
@@ -136,6 +137,7 @@
     font-size: var(--font-xs);
     margin-left: var(--y-space-4);
 }
+
 .custom-checkbox {
     appearance: none;
     -webkit-appearance: none;

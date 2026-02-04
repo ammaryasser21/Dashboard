@@ -58,26 +58,26 @@
 
 @media (max-width: 768px) {
 
-    
+
     .chart-header {
         flex-wrap: wrap;
         align-items: flex-start;
         gap: var(--y-space-16);
     }
 
-    
+
     .h-300,
     .h-350,
     .h-400,
     .h-450,
     .h-500 {
         height: 250px;
-        
+
     }
 
-    
+
     .chart-card-container {
         padding: var(--y-space-16);
-        
+
     }
 }

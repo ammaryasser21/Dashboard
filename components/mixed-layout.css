@@ -1,4 +1,3 @@
-
 .categories-dashboard .categories-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -75,7 +74,7 @@
     justify-content: space-between;
     align-items: flex-start;
     flex-direction: row-reverse;
-    
+
     margin-bottom: var(--y-space-8);
 }
 
@@ -126,7 +125,7 @@
     color: var(--y-color-primary-dark);
     padding: var(--y-space-4) var(--y-space-12);
     border-radius: var(--y-radius-l);
-    
+
     font-size: var(--font-xs);
     font-weight: var(--y-text-medium);
 }
@@ -135,14 +134,17 @@
     .categories-dashboard .cat-title {
         font-size: var(--font-s);
     }
+
     .categories-dashboard .cat-desc {
         font-size: 0.85rem;
         margin-bottom: var(--y-space-16);
     }
+
     .categories-dashboard .category-card {
         padding: var(--y-space-16);
         min-height: auto;
     }
+
     .categories-dashboard .icon-btn {
         font-size: var(--font-s);
     }
@@ -152,12 +154,13 @@
     .categories-dashboard .cat-title {
         font-size: 0.9rem;
     }
+
     .categories-dashboard .cat-desc {
         font-size: 0.8rem;
     }
+
     .categories-dashboard .count-badge {
         font-size: 0.7rem;
         padding: var(--y-space-2) var(--y-space-10);
     }
 }
-

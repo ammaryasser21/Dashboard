@@ -1,5 +1,3 @@
-
-
 .y-status-pill,
 .y-status-badge {
   padding: var(--y-space-4) var(--y-space-12);
@@ -53,13 +51,14 @@
 .y-status-warned {
   background-color: var(--y-dash-bg-pending);
   color: var(--y-dash-txt-pending);
-  
+
 }
 
 .y-status-disabled {
   background-color: var(--y-color-surface);
   color: var(--y-color-muted);
 }
+
 .y-status-badge-dot {
   gap: var(--y-space-8);
 }
@@ -74,6 +73,7 @@
 }
 
 @media (max-width: 768px) {
+
   .y-status-pill,
   .y-status-badge {
     padding: var(--y-space-4) var(--y-space-10);
@@ -82,6 +82,7 @@
 }
 
 @media (max-width: 480px) {
+
   .y-status-pill,
   .y-status-badge {
     padding: var(--y-space-4) var(--y-space-8);
@@ -95,6 +96,7 @@
   flex-direction: column;
   gap: var(--y-space-16);
 }
+
 .note {
   padding: var(--y-space-8) var(--y-space-16);
   border-radius: var(--y-radius-m);
@@ -108,31 +110,37 @@
 .note.full {
   width: 100%;
 }
+
 .note.inline {
   width: fit-content;
 }
+
 .note.success {
   background-color: var(--y-dash-subtle-success);
   color: var(--y-color-success);
   border: 1px solid var(--y-color-success);
 }
+
 .note.warning {
   background-color: var(--y-dash-subtle-warning);
   color: var(--y-color-warning);
   border: 1px solid var(--y-color-warning);
 }
+
 .note.danger {
   background-color: var(--y-dash-subtle-danger);
   color: var(--y-color-danger);
   border: 1px solid var(--y-color-danger);
 }
+
 .note.info {
   background-color: var(--y-dash-subtle-blue);
   color: var(--y-dash-blue);
   border: 1px solid var(--y-dash-blue);
 }
+
 .note.muted {
-    background-color: var(--y-color-header-sidebar);
+  background-color: var(--y-color-header-sidebar);
   color: var(--y-color-txt);
   border: 1px solid var(--y-color-txt);
 }
@@ -140,9 +148,11 @@
 .note i {
   font-size: var(--font-s);
 }
-.notes.muted-text .note span{
+
+.notes.muted-text .note span {
   color: var(--y-color-muted) !important;
 }
+
 @media (max-width: 768px) {
   .note {
     padding: var(--y-space-4) var(--y-space-10);
