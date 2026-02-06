@@ -93,6 +93,9 @@
   .title-and-subtitle-parent i {
     font-size: var(--font-l);
   }
+  .card-header {
+    margin-bottom: var(--y-space-12);
+  }
 }
 
 @media (max-width: 480px) {
@@ -108,6 +111,9 @@
     padding: var(--y-space-12);
 
     border-radius: var(--y-radius-s);
+  }
+  .card-header {
+    margin-bottom: var(--y-space-8);
   }
 }
 

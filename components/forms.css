@@ -418,4 +418,10 @@ input::placeholder {
   .form-field label {
     font-size: var(--font-xs);
   }
+  .field-help {
+    font-size: var(--font-xs);
+  }
+  .input-helper {
+    font-size: var(--font-xs);
+  }
 }
