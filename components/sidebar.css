@@ -240,6 +240,9 @@
 .submenu-only-active-wrapper:has(.submenu-link.active) button.submenu-toggle{
   display: block;
 }
+.sidebar.collapsed .submenu-only-active-wrapper button.submenu-toggle{
+  display: none;
+}
 
 .submenu-link {
   display: block;
