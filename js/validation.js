@@ -42,6 +42,16 @@ const msg = {
 window.validationRules = {
     required: { rule: 'required', errorMessage: msg.required },
     email: { rule: 'email', errorMessage: msg.email },
+    emailEnglishOnly: {
+        rule: 'customRegexp',
+        value: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/,
+        errorMessage: 'يجب أن يحتوي البريد الإلكتروني على أحرف إنجليزية فقط'
+    },
+    strongPassword: {
+        rule: 'customRegexp',
+        value: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
+        errorMessage: 'كلمة المرور يجب أن تحتوي على حرف كبير وحرف صغير ورقم ورمز على الأقل'
+    },
     number: { rule: 'number', errorMessage: msg.number },
     url: {
         rule: 'customRegexp',
@@ -65,8 +75,8 @@ window.formSchemas = {
     //  تعديل مستخدم
     user: [
         { selector: '#userName', rules: [window.validationRules.required] },
-        { selector: '#userEmail', rules: [window.validationRules.required, window.validationRules.email] },
-        { selector: '#userPass', rules: [window.validationRules.required] },
+        { selector: '#userEmail', rules: [window.validationRules.required, window.validationRules.emailEnglishOnly] },
+        { selector: '#userPass', rules: [window.validationRules.required, window.validationRules.strongPassword] },
         { selector: '#userRole', rules: [window.validationRules.required] }
     ],
     //  تعديل عضو
