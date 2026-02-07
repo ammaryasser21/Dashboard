@@ -103,8 +103,9 @@
                           </div>
                           <div class="form-field">
                             <label>السعر الشهري (ريال) <span class="danger">*</span></label>
-                            <input type="number" id="templatePriceMonth" min="0" placeholder="مثال: 99"
-                              data-package-field="monthly-1">
+                            <input type="number" id="templatePriceMonth" min="1" placeholder="مثال: 99"
+                              data-package-field="monthly-1"
+                              oninput="this.value = this.value.replace(/[^0-9]/g, ''); if(this.value && parseInt(this.value) <= 0) this.value = '';">
                           </div>
                           <div class="form-field">
                             <label>المميزات <span class="danger">*</span></label>
@@ -126,7 +127,8 @@
                           </div>
                           <div class="form-field">
                             <label>السعر الشهري (ريال) <span class="danger">*</span></label>
-                            <input type="number" min="0" placeholder="مثال: 199" data-package-field="monthly-2">
+                            <input type="number" min="1" placeholder="مثال: 199" data-package-field="monthly-2"
+                              oninput="this.value = this.value.replace(/[^0-9]/g, ''); if(this.value && parseInt(this.value) <= 0) this.value = '';">
                           </div>
                           <div class="form-field">
                             <label>المميزات <span class="danger">*</span></label>
@@ -151,8 +153,9 @@
                           </div>
                           <div class="form-field">
                             <label>السعر السنوي (ريال) <span class="danger">*</span></label>
-                            <input type="number" id="templatePriceYear" min="0" placeholder="مثال: 999"
-                              data-package-field="yearly-1">
+                            <input type="number" id="templatePriceYear" min="1" placeholder="مثال: 999"
+                              data-package-field="yearly-1"
+                              oninput="this.value = this.value.replace(/[^0-9]/g, ''); if(this.value && parseInt(this.value) <= 0) this.value = '';">
                           </div>
                           <div class="form-field">
                             <label>المميزات <span class="danger">*</span></label>
@@ -173,7 +176,8 @@
                           </div>
                           <div class="form-field">
                             <label>السعر السنوي (ريال) <span class="danger">*</span></label>
-                            <input type="number" min="0" placeholder="مثال: 1499" data-package-field="yearly-2">
+                            <input type="number" min="1" placeholder="مثال: 1499" data-package-field="yearly-2"
+                              oninput="this.value = this.value.replace(/[^0-9]/g, ''); if(this.value && parseInt(this.value) <= 0) this.value = '';">
                           </div>
                           <div class="form-field">
                             <label>المميزات <span class="danger">*</span></label>
