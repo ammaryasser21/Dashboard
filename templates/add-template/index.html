@@ -61,12 +61,12 @@
             <div class="settings-form">
               <div class="form-field">
                 <label>اسم القالب <span class="danger">*</span></label>
-                <input type="text" id="templateName" placeholder="مثال: قالب ديليش للمطاعم والكافيهات">
+                <input type="text" id="templateName" placeholder="مثال: قالب ديليش للمطاعم والكافيهات" required>
               </div>
 
               <div class="form-field">
                 <label>وصف مختصر <span class="danger">*</span></label>
-                <textarea id="templateDesc" placeholder="اكتب وصفاً مختصراً عن القالب ومميزاته ..."></textarea>
+                <textarea id="templateDesc" placeholder="اكتب وصفاً مختصراً عن القالب ومميزاته ..." required></textarea>
               </div>
 
               <div class="form-field">
@@ -81,7 +81,7 @@
                     <li data-value="retail">تجزئة</li>
                     <li data-value="services">خدمات</li>
                   </ul>
-                  <input type="hidden" id="templateCategory" name="category">
+                  <input type="hidden" id="templateCategory" name="category" required>
                 </div>
               </div>
 
@@ -92,41 +92,46 @@
                   <div class="packages-group">
                     <h5 class="group-label">الباقات الشهرية</h5>
                     <label class="package-item">
-                      <input type="checkbox" class="custom-checkbox">
+                      <input type="radio" name="selected_package" class="custom-checkbox" value="monthly-1" required>
                       <div class="package-body">
                         <span class="package-name">باقة شهرية - 1</span>
                         <div class="package-extra-fields">
                           <div class="form-field">
                             <label>اسم الباقة</label>
-                            <input type="text" placeholder="مثال: الباقة الأساسية الشهرية">
+                            <input type="text" placeholder="مثال: الباقة الأساسية الشهرية"
+                              data-package-field="monthly-1">
                           </div>
                           <div class="form-field">
                             <label>السعر الشهري (ريال) <span class="danger">*</span></label>
-                            <input type="number" id="templatePriceMonth" min="0" placeholder="مثال: 99">
+                            <input type="number" id="templatePriceMonth" min="0" placeholder="مثال: 99"
+                              data-package-field="monthly-1">
                           </div>
                           <div class="form-field">
                             <label>المميزات <span class="danger">*</span></label>
-                            <input type="text" placeholder="اكتب المميزات (سطر لكل ميزة)">
+                            <input type="text" placeholder="اكتب المميزات (سطر لكل ميزة)"
+                              data-package-field="monthly-1">
                           </div>
                         </div>
                       </div>
                     </label>
                     <label class="package-item">
-                      <input type="checkbox" class="custom-checkbox">
+                      <input type="radio" name="selected_package" class="custom-checkbox" value="monthly-2">
                       <div class="package-body">
                         <span class="package-name">باقة شهرية - 2</span>
                         <div class="package-extra-fields">
                           <div class="form-field">
                             <label>اسم الباقة</label>
-                            <input type="text" placeholder="مثال: الباقة المتقدمة الشهرية">
+                            <input type="text" placeholder="مثال: الباقة المتقدمة الشهرية"
+                              data-package-field="monthly-2">
                           </div>
                           <div class="form-field">
                             <label>السعر الشهري (ريال) <span class="danger">*</span></label>
-                            <input type="number" min="0" placeholder="مثال: 199">
+                            <input type="number" min="0" placeholder="مثال: 199" data-package-field="monthly-2">
                           </div>
                           <div class="form-field">
                             <label>المميزات <span class="danger">*</span></label>
-                            <input type="text" placeholder="اكتب المميزات (سطر لكل ميزة)">
+                            <input type="text" placeholder="اكتب المميزات (سطر لكل ميزة)"
+                              data-package-field="monthly-2">
                           </div>
                         </div>
                       </div>
@@ -135,41 +140,44 @@
                   <div class="packages-group">
                     <h5 class="group-label">الباقات السنوية</h5>
                     <label class="package-item">
-                      <input type="checkbox" class="custom-checkbox">
+                      <input type="radio" name="selected_package" class="custom-checkbox" value="yearly-1">
                       <div class="package-body">
                         <span class="package-name">باقة سنوية - 1</span>
                         <div class="package-extra-fields">
                           <div class="form-field">
                             <label>اسم الباقة</label>
-                            <input type="text" placeholder="مثال: الباقة الأساسية السنوية">
+                            <input type="text" placeholder="مثال: الباقة الأساسية السنوية"
+                              data-package-field="yearly-1">
                           </div>
                           <div class="form-field">
                             <label>السعر السنوي (ريال) <span class="danger">*</span></label>
-                            <input type="number" id="templatePriceYear" min="0" placeholder="مثال: 999">
+                            <input type="number" id="templatePriceYear" min="0" placeholder="مثال: 999"
+                              data-package-field="yearly-1">
                           </div>
                           <div class="form-field">
                             <label>المميزات <span class="danger">*</span></label>
-                            <input type="text" placeholder="اكتب المميزات (سطر لكل ميزة)">
+                            <input type="text" placeholder="اكتب المميزات (سطر لكل ميزة)" data-package-field="yearly-1">
                           </div>
                         </div>
                       </div>
                     </label>
                     <label class="package-item">
-                      <input type="checkbox" class="custom-checkbox">
+                      <input type="radio" name="selected_package" class="custom-checkbox" value="yearly-2">
                       <div class="package-body">
                         <span class="package-name">باقة سنوية - 2</span>
                         <div class="package-extra-fields">
                           <div class="form-field">
                             <label>اسم الباقة</label>
-                            <input type="text" placeholder="مثال: الباقة المتقدمة السنوية">
+                            <input type="text" placeholder="مثال: الباقة المتقدمة السنوية"
+                              data-package-field="yearly-2">
                           </div>
                           <div class="form-field">
                             <label>السعر السنوي (ريال) <span class="danger">*</span></label>
-                            <input type="number" min="0" placeholder="مثال: 1499">
+                            <input type="number" min="0" placeholder="مثال: 1499" data-package-field="yearly-2">
                           </div>
                           <div class="form-field">
                             <label>المميزات <span class="danger">*</span></label>
-                            <input type="text" placeholder="اكتب المميزات (سطر لكل ميزة)">
+                            <input type="text" placeholder="اكتب المميزات (سطر لكل ميزة)" data-package-field="yearly-2">
                           </div>
                         </div>
                       </div>
@@ -191,7 +199,8 @@
               <div class="form-field">
                 <label>صورة الغلاف <span class="danger">*</span></label>
                 <div class="y-file-upload" data-file-upload data-max-size="2">
-                  <input type="file" id="cover-img" name="cover_image" accept="image/jpeg, image/png, image/webp">
+                  <input type="file" id="cover-img" name="cover_image" accept="image/jpeg, image/png, image/webp"
+                    required>
                   <label for="cover-img" class="y-file-upload__drop">
                     <div class="y-file-upload__icon">
                       <i class="fa-regular fa-image"></i>
@@ -229,7 +238,7 @@
 
               <div class="form-field">
                 <label>رابط Live Demo <span class="danger">*</span></label>
-                <input type="url" id="previewUrl" placeholder="https://demo.example.com">
+                <input type="url" id="previewUrl" placeholder="https://demo.example.com" required>
               </div>
 
               <div class="form-field">
@@ -276,11 +285,11 @@
               <div class="form-row">
                 <div class="form-field">
                   <label>إصدار القالب <span class="danger">*</span></label>
-                  <input type="text" id="templateVersion" placeholder="1.0.1">
+                  <input type="text" id="templateVersion" placeholder="1.0.1" required>
                 </div>
                 <div class="form-field">
                   <label>آخر تحديث <span class="danger">*</span></label>
-                  <input type="date" placeholder="MM/DD/YYYY">
+                  <input type="date" id="lastUpdate" placeholder="MM/DD/YYYY" required>
                 </div>
               </div>
             </div>
@@ -370,7 +379,7 @@
                 <label>الحالة <span class="danger">*</span></label>
                 <div class="y-u-flex y-u-flex-col y-u-gap-12 y-u-mb-16">
                   <div class="checkbox-group">
-                    <input type="radio" name="template_status" class="custom-checkbox" id="status-draft">
+                    <input type="radio" name="template_status" class="custom-checkbox" id="status-draft" required>
                     <label for="status-draft" class="clickable-label">مسودة</label>
                   </div>
                   <div class="checkbox-group">

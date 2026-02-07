@@ -132,13 +132,32 @@ window.initFormValidation = function (formSelector, schemaNameOrRules, onSuccess
 
         rulesToApply.forEach(item => {
             const field = document.querySelector(item.selector);
-            // إضافة التحقق فقط إذا كان الحقل موجوداً في الصفحة
             if (field) {
                 validator.addField(item.selector, item.rules, item.config);
             }
         });
 
         if (onSuccess) validator.onSuccess(onSuccess);
+
+        validator.onFail((fields) => {
+            const firstErrorField = Object.keys(fields)[0];
+            if (firstErrorField) {
+                const element = document.querySelector(firstErrorField);
+                if (element) {
+                    const container = element.closest('.form-field') || element;
+                    container.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+                    setTimeout(() => {
+                        if (element.type !== 'hidden') {
+                            element.focus();
+                        } else {
+                            const dropdown = element.closest('.form-field')?.querySelector('.dropdown-trigger');
+                            if (dropdown) dropdown.focus();
+                        }
+                    }, 500);
+                }
+            }
+        });
 
         form.querySelectorAll('.custom-dropdown').forEach(dropdown => {
             const input = dropdown.parentElement.querySelector('input[type="hidden"]');
