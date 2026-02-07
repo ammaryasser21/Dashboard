@@ -243,6 +243,11 @@
 .sidebar.collapsed .submenu-only-active-wrapper button.submenu-toggle{
   display: none;
 }
+.sidebar.collapsed .sidebar-item:has(.submenu-link.active){
+  background-color: var(--y-color-primary-light);
+  color: var(--y-color-primary-dark);
+  border-right: 4px solid var(--y-color-primary-dark);
+}
 
 .submenu-link {
   display: block;
